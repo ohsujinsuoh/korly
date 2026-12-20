@@ -1,7 +1,7 @@
 ---
-// 코스 동선 지도: OpenStreetMap 실제 지도 위에 장소 번호와 걷는 길을 그립니다.
+// 코스 동선 지도 (B 잉크 선화, 결정 12-20): 실제 길(OpenStreetMap 데이터)을 펜 선처럼 그리고, 번호 옆에 장소 이름.
 // 한눈에 보는 용도라 끌기·확대는 막아 둡니다(페이지 스크롤 방해 방지). 길찾기는 장소별 네이버지도 버튼으로.
-import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { SITE } from '../config/site';
 import { UI, type Lang } from '../i18n/ui';
 import { routeMapData } from '../lib/map';
@@ -9,47 +9,84 @@ import type { ResolvedCourse } from '../lib/course';
 interface Props { c: ResolvedCourse; lang: Lang }
 const { c, lang } = Astro.props;
 const t = UI[lang];
-const data = routeMapData(c);
-const config = data && JSON.stringify({ ...data, tiles: SITE.mapTiles, attribution: SITE.mapAttribution });
+const data = routeMapData(c, lang);
+const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
 ---
 {data && (
   <figure class="routemap">
-    <div class="map" data-routemap={config} role="img" aria-label={t.routeMapLabel}></div>
+    <div class="frame">
+      <div class="map" data-routemap={config} role="img" aria-label={t.routeMapLabel}></div>
+      <small class="credit">{SITE.mapAttribution}</small>
+    </div>
     <figcaption><span class="key scenic"></span>{t.scenicWalk} <span class="key"></span>{t.walkLeg}</figcaption>
   </figure>
 )}
 <script>
-  import L from 'leaflet';
-  document.querySelectorAll<HTMLElement>('[data-routemap]').forEach((el) => {
-    const d = JSON.parse(el.dataset.routemap!);
-    const map = L.map(el, {
-      zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false,
-      doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: true,
+  import { inkStyle } from '../lib/mapStyle';
+
+  type Data = { style: string; stops: { at: [number, number]; label: string }[]; legs: { scenic: boolean; points: [number, number][] }[] };
+  const lngLat = ([lat, lng]: [number, number]): [number, number] => [lng, lat];
+  const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // 이름표가 지도 밖으로 나가거나 서로 겹치지 않게 좌우·위아래를 정합니다.
+  function placeLabels(map: import('maplibre-gl').Map, pins: HTMLElement[], d: Data) {
+    const width = map.getContainer().clientWidth;
+    const pts = d.stops.map((s) => map.project(lngLat(s.at)));
+    pins.forEach((pin, i) => {
+      const label = pin.querySelector<HTMLElement>('.label')!;
+      const w = label.offsetWidth;
+      const left = pts[i].x + 18 + w > width - 4 && pts[i].x - 18 - w > 4;
+      pin.classList.toggle('left', left);
+      const near = pts.findIndex((p, j) => j !== i && Math.abs(p.x - pts[i].x) < 60 && Math.abs(p.y - pts[i].y) < 30);
+      label.style.translate = near < 0 ? '' : `0 ${pts[i].y <= pts[near].y ? -12 : 12}px`;
     });
-    map.attributionControl.setPrefix(false);
-    L.tileLayer(d.tiles, { attribution: d.attribution, maxZoom: 19 }).addTo(map);
-    const all: [number, number][] = [];
-    for (const leg of d.legs) {
-      L.polyline(leg.points, { className: leg.scenic ? 'leg scenic' : 'leg' }).addTo(map);
-      all.push(...leg.points);
-    }
-    d.stops.forEach((p: [number, number], i: number) => {
-      const icon = L.divIcon({ className: 'pin', html: `<a href="#stop-${i + 1}">${i + 1}</a>`, iconSize: [24, 24] });
-      L.marker(p, { icon, keyboard: false }).addTo(map);
+  }
+
+  async function draw(el: HTMLElement) {
+    const d: Data = JSON.parse(el.dataset.routemap!);
+    const [{ default: maplibregl }, base] = await Promise.all([import('maplibre-gl'), fetch(d.style).then((r) => r.json())]);
+    const style = inkStyle(base, { paper: css('--paper'), road: css('--map-road'), roadMajor: css('--map-road-major'), water: css('--map-water') });
+    const all = d.legs.flatMap((l) => l.points.map(lngLat));
+    const bounds = all.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(all[0], all[0]));
+    const map = new maplibregl.Map({ container: el, style, bounds, fitBoundsOptions: { padding: 36 }, interactive: false, attributionControl: false });
+    map.on('load', () => {
+      const accent = css('--accent');
+      d.legs.forEach((leg, i) => {
+        map.addSource(`leg${i}`, { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: leg.points.map(lngLat) } } });
+        map.addLayer({
+          id: `leg${i}`, type: 'line', source: `leg${i}`, layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': accent, 'line-width': leg.scenic ? 4 : 3, ...(leg.scenic ? {} : { 'line-dasharray': [0.1, 2] }) },
+        });
+      });
+      const pins = d.stops.map((s, i) => {
+        const pin = document.createElement('a');
+        pin.className = 'pin';
+        pin.href = `#stop-${i + 1}`;
+        pin.innerHTML = `<span class="num">${i + 1}</span><span class="label"></span>`;
+        pin.querySelector('.label')!.textContent = s.label;
+        new maplibregl.Marker({ element: pin }).setLngLat(lngLat(s.at)).addTo(map);
+        return pin;
+      });
+      placeLabels(map, pins, d);
     });
-    map.fitBounds(L.latLngBounds(all), { padding: [24, 24] });
-  });
+  }
+
+  // 지도가 화면 가까이 왔을 때만 지도 프로그램을 불러옵니다 (첫 화면을 가볍게).
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); draw(e.target as HTMLElement); }
+  }, { rootMargin: '300px' });
+  document.querySelectorAll<HTMLElement>('[data-routemap]').forEach((el) => io.observe(el));
 </script>
 <style>
   .routemap { margin: 0 0 20px; }
-  .map { height: 320px; border: 1px solid var(--line); background: var(--paper-2); }
-  /* 지도 색을 종이 톤으로 눌러서 동선이 먼저 보이게 */
-  .map :global(.leaflet-tile-pane) { filter: grayscale(0.85) sepia(0.12) contrast(0.95); }
-  .map :global(.leg) { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; stroke-linejoin: round; }
-  .map :global(.leg.scenic) { stroke-width: 6; stroke-dasharray: none; opacity: 0.9; }
-  .map :global(.pin a) { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper-2); border: 2px solid var(--paper-2); font: 600 13px var(--serif); text-decoration: none; }
-  .map :global(.leaflet-control-attribution) { font-size: 10px; background: color-mix(in srgb, var(--paper-2) 85%, transparent); }
+  .frame { position: relative; }
+  .map { height: 320px; border: 1px solid var(--line); background: var(--paper); }
+  .credit { position: absolute; right: 4px; bottom: 3px; font-size: 9.5px; color: var(--muted); background: color-mix(in srgb, var(--paper) 85%, transparent); padding: 0 4px; }
+  .map :global(.pin) { position: relative; display: block; width: 26px; height: 26px; text-decoration: none; }
+  .map :global(.pin .num) { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); font: italic 600 14px var(--serif); box-sizing: border-box; }
+  .map :global(.pin .label) { position: absolute; top: 50%; left: 31px; transform: translateY(-50%); white-space: nowrap; font: italic 600 13px var(--serif); color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent); padding: 0 4px; }
+  .map :global(.pin.left .label) { left: auto; right: 31px; }
   figcaption { font-size: 12px; color: var(--muted); padding: 6px 2px 0; display: flex; align-items: center; gap: 6px; }
   .key { display: inline-block; width: 22px; border-top: 3px dotted var(--accent); margin-left: 10px; }
-  .key.scenic { border-top: 6px solid var(--accent); margin-left: 0; }
+  .key.scenic { border-top: 4px solid var(--accent); margin-left: 0; }
 </style>

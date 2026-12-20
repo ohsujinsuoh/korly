@@ -2,6 +2,9 @@
 name:
   ko: 명동성당
   en: Myeongdong Cathedral
+mapLabel:
+  ko: 명동성당
+  en: Myeongdong Cathedral
 kind:
   ko: 랜드마크
   en: Landmark

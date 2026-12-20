@@ -2,6 +2,9 @@
 name:
   ko: 열린송현 녹지광장
   en: Songhyeon Green Plaza
+mapLabel:
+  ko: 송현광장
+  en: Songhyeon Plaza
 kind:
   ko: 도심 공원
   en: City park

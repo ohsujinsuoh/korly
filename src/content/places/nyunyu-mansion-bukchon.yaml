@@ -2,6 +2,9 @@
 name:
   ko: 뉴뉴 맨션 (북촌)
   en: nyunyu mansion, Bukchon
+mapLabel:
+  ko: 뉴뉴 맨션
+  en: nyunyu mansion
 kind:
   ko: 옷·소품 편집숍
   en: Clothes & lifestyle store

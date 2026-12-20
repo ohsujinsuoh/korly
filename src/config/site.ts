@@ -5,9 +5,10 @@ export const SITE = {
   tiktok: '',
   contactEmail: 'korlytrip@gmail.com', // 협업 문의용 (2026-12-20 수진 님 생성)
   themeColor: '#FAF7F0', // 브라우저 상단 색. styles/tokens.css 의 --paper 와 같게 유지
-  // 코스 지도 바탕: OpenStreetMap 기본 타일(무료, 출처 표기 필수, 사용 정책 https://operations.osmfoundation.org/policies/tiles/)
-  mapTiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  mapAttribution: '© OpenStreetMap contributors',
+  // 코스 지도 바탕: OpenFreeMap 벡터 지도(무료·키 없음·상업 사용 가능, 출처 표기 필수 https://openfreemap.org/quick_start/)
+  // 색은 lib/mapStyle.ts가 tokens.css의 --map-* 값으로 바꿔 칠합니다 (결정 12-20: B 잉크 선화).
+  mapStyle: 'https://tiles.openfreemap.org/styles/positron',
+  mapAttribution: 'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
   // Umami Cloud(korlytrip@gmail.com) 사이트 ID. 공개 값(페이지 소스에 보임)이라 여기에 둡니다.
   umamiWebsiteId: import.meta.env.PUBLIC_UMAMI_ID || '5a4c9ca1-b825-4fd9-b773-5f933c1a0019',
   umamiDomains: 'ohsujinsuoh.github.io', // 이 주소에서만 측정 (로컬 미리보기 제외)

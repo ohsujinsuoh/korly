@@ -2,6 +2,9 @@
 name:
   ko: 대장장이화덕피자
   en: Daejangjangi Wood-fired Pizza
+mapLabel:
+  ko: 대장장이 피자
+  en: Daejangjangi Pizza
 kind:
   ko: 화덕피자 (한옥)
   en: Wood-fired pizza in a hanok

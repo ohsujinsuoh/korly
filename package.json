@@ -11,9 +11,8 @@
     "photos:check": "node scripts/photos.mjs --check"
   },
   "dependencies": {
-    "@types/leaflet": "^1.9.23",
     "astro": "^7.5.2",
-    "leaflet": "^1.9.4",
+    "maplibre-gl": "^5.24.2",
     "sharp": "^0.35.6"
   }
 }

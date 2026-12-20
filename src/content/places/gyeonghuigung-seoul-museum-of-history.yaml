@@ -2,6 +2,9 @@
 name:
   ko: 경희궁·서울역사박물관
   en: Gyeonghuigung Palace & Seoul Museum of History
+mapLabel:
+  ko: 경희궁
+  en: Gyeonghuigung
 kind:
   ko: 궁궐·박물관
   en: Palace & museum

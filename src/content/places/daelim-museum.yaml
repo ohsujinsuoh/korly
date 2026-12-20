@@ -2,6 +2,9 @@
 name:
   ko: 대림미술관
   en: Daelim Museum
+mapLabel:
+  ko: 대림미술관
+  en: Daelim Museum
 kind:
   ko: 미술관
   en: Art museum

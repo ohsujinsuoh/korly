@@ -2,6 +2,9 @@
 name:
   ko: 파티스리 데시데
   en: Pâtisserie Décidé
+mapLabel:
+  ko: 데시데
+  en: Décidé
 kind:
   ko: 디저트 카페
   en: Patisserie

@@ -44,6 +44,7 @@ const places = defineCollection({
     z
       .object({
         name: text, // ko는 한글 상호(외국인에게도 같이 보여 줌)
+        mapLabel: text.optional(), // 코스 지도에 번호 옆으로 적는 짧은 이름 (없으면 name)
         kind: text, // 카페, 편집숍 등
         neighborhood: text, // 동네 (필터용)
         about: text, // 어떤 곳인지, 왜 가는지
