@@ -1,0 +1,189 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+import { totals, addMin, hoursLabel, krw, fmtDate, visible } from '../../lib/course';
+
+export async function getStaticPaths() {
+  const all = await getCollection('courses', (c) => visible(c.data.status));
+  return all.map((c) => ({ params: { id: c.id }, props: { course: c } }));
+}
+const { course } = Astro.props;
+const c = course.data;
+const t = totals(c);
+
+// 시간표 계산
+let clock = c.startTime;
+const schedule = c.stops.map((s) => {
+  const start = clock;
+  const end = addMin(start, s.stayMin);
+  clock = addMin(end, s.walkToNextMin);
+  return { start, end };
+});
+const endTime = addMin(c.startTime, t.total);
+
+const label = {
+  reservation: { 'not-needed': 'Not needed', recommended: 'Recommended', required: 'Required' },
+  foreignCard: { yes: 'Accepted', no: 'Not accepted', 'cash-only': 'Cash only' },
+  englishMenu: { yes: 'Yes', partial: 'Partly', no: 'No', 'n/a': '—' },
+} as const;
+const ev = (name: string) => ({ 'data-umami-event': name, 'data-umami-event-course': course.id });
+---
+<Base title={`${c.title} · ${SITE.name}`} description={c.hook}>
+  {c.sample && <p class="banner">SAMPLE ROUTE: placeholder places to preview the layout. Not a real recommendation.</p>}
+
+  <section class="head">
+    <div class="row">
+      <span class="chip">{c.category}</span>
+      {c.mood.map((m) => <span class="chip soft">{m}</span>)}
+    </div>
+    <h1>{c.title}</h1>
+    <p class="hook">{c.hook}</p>
+    <dl class="facts">
+      <div><dt>Time</dt><dd>{hoursLabel(t.total)}</dd></div>
+      <div><dt>Start</dt><dd>{c.startTime}–{endTime}</dd></div>
+      <div><dt>Budget</dt><dd>~{krw(t.budget)}</dd></div>
+      <div><dt>Walking</dt><dd>{t.move} min total</dd></div>
+      <div class="wide"><dt>Start at</dt><dd>{c.startPoint}</dd></div>
+      <div class="wide"><dt>Best days</dt><dd>{c.bestDays}</dd></div>
+    </dl>
+    <p class={c.testedInPerson ? 'verify tested' : 'verify'}>
+      {c.testedInPerson ? '✓ Tested in person' : '✓ Checked remotely'} on {fmtDate(c.checkedOn)}: hours, days off, booking, recent reviews, card &amp; English menu.
+    </p>
+    <div class="actions">
+      <button class="btn primary" id="share" {...ev('share-course')}>Share this route</button>
+      <button class="btn" id="copy" {...ev('copy-link')}>Copy link</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Timeline</h2>
+    <ol class="timeline">
+      {c.stops.map((s, i) => (
+        <>
+          <li><a href={`#stop-${i + 1}`}><span class="tm">{schedule[i].start}</span><span><b>{s.name}</b> · {s.stayMin} min</span></a></li>
+          {s.walkToNextMin > 0 && <li class="walk"><span class="tm"></span><span>🚶 {s.walkToNextMin} min walk</span></li>}
+        </>
+      ))}
+      <li class="end"><span class="tm">{endTime}</span><span>Done. Back to your trip.</span></li>
+    </ol>
+  </section>
+
+  {c.stops.map((s, i) => (
+    <section class="stop" id={`stop-${i + 1}`}>
+      <p class="num">{i + 1} · {schedule[i].start}–{schedule[i].end} · {s.kind}</p>
+      <h2>{s.name}</h2>
+      <p class="ko" lang="ko">{s.nameKo}</p>
+
+      {s.photo && (
+        <figure class="photo">
+          <img src={s.photo.src.startsWith('http') ? s.photo.src : `${import.meta.env.BASE_URL}${s.photo.src}`} alt={s.name} loading="lazy" />
+          <figcaption>Photo: {s.photo.credit} (used with permission)</figcaption>
+        </figure>
+      )}
+      <p class="todo">{s.whatToDo}</p>
+      {s.whatToOrder && <p class="order"><b>Order:</b> {s.whatToOrder}</p>}
+
+      <dl class="info">
+        <div><dt>Budget</dt><dd>~{krw(s.budgetKrw)}</dd></div>
+        <div><dt>Booking</dt><dd>{s.reservationLink ? <a href={s.reservationLink} {...ev('reserve')}>{label.reservation[s.reservation]}</a> : label.reservation[s.reservation]}</dd></div>
+        <div><dt>Foreign card</dt><dd>{label.foreignCard[s.foreignCard]}</dd></div>
+        <div><dt>English menu</dt><dd>{label.englishMenu[s.englishMenu]}</dd></div>
+        <div><dt>Hours</dt><dd>{s.hours}</dd></div>
+        <div><dt>Closed</dt><dd>{s.closed}</dd></div>
+      </dl>
+      <p class="exit">🚇 {s.nearestExit}</p>
+
+      <div class="actions">
+        <a class="btn naver" href={s.naverMap} target="_blank" rel="noopener" data-umami-event="naver-map" data-umami-event-course={course.id} data-umami-event-stop={String(i + 1)}>Map &amp; photos (Naver)</a>
+        <button class="btn kcard-open" data-ko={s.koreanCard} data-en={s.koreanCardEn} data-umami-event="korean-card" data-umami-event-course={course.id} data-umami-event-stop={String(i + 1)}>Korean card</button>
+      </div>
+
+      <details class="planb">
+        <summary>Closed or full? Plan B</summary>
+        <p><b>{s.alternative.name}</b> <span lang="ko">{s.alternative.nameKo}</span></p>
+        <p>{s.alternative.why}</p>
+        <a class="btn" href={s.alternative.naverMap} target="_blank" rel="noopener" {...ev('planb-map')}>Plan B on Naver Map</a>
+      </details>
+    </section>
+  ))}
+
+  <section class="tips">
+    <h2 class="sec">Before you go</h2>
+    <ul>
+      <li>Download <b>Naver Map</b> (English mode available). Google Maps walking directions are limited in Korea.</li>
+      <li>Tap <b>Korean card</b> and show your screen to staff or a taxi driver.</li>
+    </ul>
+    <p class="src">How we picked: {c.sources}</p>
+  </section>
+
+  <div class="kcard" id="kcard" hidden>
+    <button class="close" aria-label="Close">✕</button>
+    <p class="big" lang="ko"></p>
+    <p class="en"></p>
+  </div>
+</Base>
+
+<script>
+  const url = location.href;
+  document.getElementById('share')?.addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch {} }
+    else { await navigator.clipboard?.writeText(url); }
+  });
+  const copyBtn = document.getElementById('copy');
+  copyBtn?.addEventListener('click', async () => {
+    await navigator.clipboard?.writeText(url);
+    copyBtn.textContent = 'Copied ✓';
+    setTimeout(() => (copyBtn.textContent = 'Copy link'), 1500);
+  });
+  const k = document.getElementById('kcard')!;
+  document.querySelectorAll<HTMLButtonElement>('.kcard-open').forEach((b) => b.addEventListener('click', () => {
+    k.querySelector('.big')!.textContent = b.dataset.ko || '';
+    k.querySelector('.en')!.textContent = b.dataset.en || '';
+    k.hidden = false;
+  }));
+  k.addEventListener('click', () => (k.hidden = true));
+</script>
+
+<style>
+  .banner { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff3cd; color: var(--warn); font-size: 14px; font-weight: 600; }
+  .head { padding: 20px 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 12px 0 6px; }
+  .hook { color: var(--muted); margin: 0 0 16px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .facts .wide { grid-column: span 2; }
+  dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  dd { margin: 2px 0 0; font-weight: 600; }
+  .verify { font-size: 13px; color: var(--ok); background: #e8f4ee; border-radius: 10px; padding: 8px 10px; margin: 0 0 12px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sec { font-size: 18px; margin: 28px 0 10px; }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li a, .timeline li > span:first-child + span, .timeline li { text-decoration: none; }
+  .timeline li a, .timeline li.walk, .timeline li.end { display: flex; gap: 12px; padding: 8px 0 8px 14px; }
+  .timeline .tm { width: 48px; flex: none; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .timeline .walk { color: var(--muted); font-size: 14px; }
+  .timeline .end { color: var(--muted); }
+  .stop { margin-top: 20px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); scroll-margin-top: 64px; }
+  .num { margin: 0; font-size: 13px; color: var(--accent); font-weight: 700; }
+  .stop h2 { margin: 6px 0 0; font-size: 21px; }
+  .ko { margin: 0 0 10px; color: var(--muted); }
+  .todo { margin: 0 0 8px; }
+  .photo { margin: 0 0 12px; }
+  .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+  .photo figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .order { margin: 0 0 12px; padding: 10px 12px; background: var(--accent-soft); border-radius: 10px; }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 0 0 12px; }
+  .exit { margin: 0 0 12px; font-size: 14px; }
+  .planb { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .planb summary { cursor: pointer; font-weight: 600; color: var(--warn); min-height: 32px; }
+  .planb p { margin: 6px 0; }
+  .tips ul { padding-left: 20px; margin: 0; }
+  .src { color: var(--muted); font-size: 13px; }
+  .kcard { position: fixed; inset: 0; z-index: 50; background: #fff; display: flex; flex-direction: column; justify-content: center; padding: 32px 24px; }
+  .kcard[hidden] { display: none; }
+  .kcard .big { font-size: 34px; line-height: 1.35; font-weight: 700; margin: 0 0 20px; word-break: keep-all; }
+  .kcard .en { color: var(--muted); margin: 0; }
+  .kcard .close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 18px; }
+</style>

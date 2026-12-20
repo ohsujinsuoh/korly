@@ -1,0 +1,109 @@
+# 템플릿 예시 코스입니다. 장소 이름은 자리표시용이며 실제 추천이 아닙니다.
+# 새 코스는 이 파일을 복사해 파일 이름(=주소)만 바꿔 채우면 됩니다.
+# status: draft 는 공개 안 됨, published 만 웹에 올라갑니다.
+status: published
+sample: true
+title: "Seongsu: concept stores & a slow coffee"
+hook: "The Saturday afternoon loop Seoul girls do in Seongsu: pop-ups, K-beauty testers, and a quiet café to end."
+neighborhood: Seongsu
+neighborhoodKo: 성수
+category: Shopping
+mood: [Trendy]
+startTime: "13:00"
+bestDays: "Tue–Sun (most shops rest on Mon)"
+startPoint: "Seongsu Station (Line 2), Exit 3"
+checkedOn: 2026-12-19
+testedInPerson: false
+sources: "SAMPLE. Here we will write what was actually checked, e.g. number of Korean blog posts / Instagram posts reviewed (real numbers only)."
+
+stops:
+  - name: "Sample Concept Store A"
+    nameKo: "샘플 편집숍 A"
+    kind: Concept store
+    stayMin: 60
+    walkToNextMin: 10
+    hours: "12:00–20:00"
+    closed: "Mondays"
+    whatToDo: "Browse the rotating pop-up on the 1st floor, then the Korean designer section upstairs."
+    budgetKrw: 30000
+    reservation: not-needed
+    foreignCard: "yes"
+    englishMenu: "n/a"
+    naverMap: "https://map.naver.com/"
+    nearestExit: "Seongsu Stn. Exit 3, 5 min walk"
+    koreanCard: "이 제품 다른 색상 있나요?"
+    koreanCardEn: "Do you have this in another colour?"
+    alternative:
+      name: "Sample Store A-2"
+      nameKo: "샘플 편집숍 A-2"
+      naverMap: "https://map.naver.com/"
+      why: "Same street, similar Korean designer brands, open on Mondays."
+
+  - name: "Sample K-beauty Store B"
+    nameKo: "샘플 뷰티 스토어 B"
+    kind: Beauty store
+    stayMin: 75
+    walkToNextMin: 8
+    hours: "11:00–21:00"
+    closed: "Open daily"
+    whatToDo: "Try the testers bar and get a free skin-type check at the counter."
+    whatToOrder: "Ask for the travel-size set (often cheaper than full size)."
+    budgetKrw: 40000
+    reservation: recommended
+    reservationLink: "https://example.com/booking"
+    foreignCard: "yes"
+    englishMenu: partial
+    naverMap: "https://map.naver.com/"
+    nearestExit: "Seongsu Stn. Exit 4, 7 min walk"
+    koreanCard: "건성 피부에 맞는 제품 추천해 주세요."
+    koreanCardEn: "Please recommend products for dry skin."
+    alternative:
+      name: "Sample Beauty B-2"
+      nameKo: "샘플 뷰티 B-2"
+      naverMap: "https://map.naver.com/"
+      why: "Bigger store 3 min away, no booking needed."
+
+  - name: "Sample Bakery C"
+    nameKo: "샘플 베이커리 C"
+    kind: Bakery café
+    stayMin: 50
+    walkToNextMin: 7
+    hours: "10:00–22:00"
+    closed: "Open daily"
+    whatToDo: "Grab a table on the rooftop and rest your feet."
+    whatToOrder: "Salt bread + iced latte"
+    budgetKrw: 12000
+    reservation: not-needed
+    foreignCard: "yes"
+    englishMenu: "yes"
+    naverMap: "https://map.naver.com/"
+    nearestExit: "Seoul Forest Stn. Exit 4, 6 min walk"
+    koreanCard: "소금빵 하나랑 아이스 라떼 한 잔 주세요."
+    koreanCardEn: "One salt bread and one iced latte, please."
+    alternative:
+      name: "Sample Café C-2"
+      nameKo: "샘플 카페 C-2"
+      naverMap: "https://map.naver.com/"
+      why: "Quieter, usually has seats when C has a line."
+
+  - name: "Sample Walk D"
+    nameKo: "샘플 산책 D"
+    kind: Park walk
+    stayMin: 45
+    walkToNextMin: 0
+    hours: "Always open"
+    closed: "Open daily"
+    whatToDo: "Slow loop around the pond before heading back to the station."
+    budgetKrw: 0
+    reservation: not-needed
+    foreignCard: "yes"
+    englishMenu: "n/a"
+    naverMap: "https://map.naver.com/"
+    nearestExit: "Seoul Forest Stn. Exit 3, 3 min walk"
+    koreanCard: "서울숲역으로 가 주세요."
+    koreanCardEn: "To Seoul Forest Station, please. (for a taxi)"
+    alternative:
+      name: "Sample Riverside D-2"
+      nameKo: "샘플 강변 D-2"
+      naverMap: "https://map.naver.com/"
+      why: "If it rains: covered walkway along the river, 5 min away."

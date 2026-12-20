@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+import { totals, hoursLabel, krw, visible } from '../lib/course';
+
+const courses = (await getCollection('courses', (c) => visible(c.data.status)))
+  .sort((a, b) => b.data.checkedOn.getTime() - a.data.checkedOn.getTime());
+const categories = ['Food & Cafe', 'Shopping', 'Hands-on', 'Beauty & Self-care', 'Walk & Views']
+  .filter((cat) => courses.some((c) => c.data.category === cat));
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`${SITE.name} — Seoul half-day routes`} description={SITE.tagline}>
+  <section class="hero">
+    <h1>Seoul like a local girl,<br />in half a day.</h1>
+    <p>3–5 hour routes in one neighbourhood. Where Seoul women in their 20s and 30s actually go on weekends, with times, what to order and Korean cards to show.</p>
+  </section>
+
+  {categories.length > 1 && (
+    <nav class="filters" aria-label="Filter by what you want to do">
+      <button class="f on" data-cat="all">All</button>
+      {categories.map((c) => <button class="f" data-cat={c}>{c}</button>)}
+    </nav>
+  )}
+
+  <ul class="list">
+    {courses.map((c) => {
+      const t = totals(c.data);
+      return (
+        <li data-cat={c.data.category}>
+          <a class="card" href={`${base}courses/${c.id}/`} data-umami-event="open-course" data-umami-event-course={c.id}>
+            <div class="row">
+              <span class="chip">{c.data.category}</span>
+              {c.data.mood.map((m) => <span class="chip soft">{m}</span>)}
+              {c.data.sample && <span class="chip sample">SAMPLE</span>}
+            </div>
+            <h2>{c.data.title}</h2>
+            <p class="hook">{c.data.hook}</p>
+            <p class="meta">{c.data.neighborhood} · {hoursLabel(t.total)} · from {c.data.startTime} · ~{krw(t.budget)}</p>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  {courses.length === 0 && <p class="empty">New routes coming soon.</p>}
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters .f');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('on', x === b));
+    const cat = b.dataset.cat;
+    document.querySelectorAll<HTMLLIElement>('.list li').forEach((li) => {
+      li.hidden = cat !== 'all' && li.dataset.cat !== cat;
+    });
+  }));
+</script>
+
+<style>
+  .hero { padding: 28px 0 8px; }
+  .hero h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .hero p { color: var(--muted); margin: 0; }
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; scrollbar-width: none; }
+  .f { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .f.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+  .card { display: block; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; }
+  .card:active { transform: scale(0.99); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card h2 { font-size: 20px; margin: 10px 0 4px; letter-spacing: -0.01em; }
+  .hook { margin: 0 0 8px; }
+  .meta { margin: 0; color: var(--muted); font-size: 14px; }
+  .sample { background: #fff3cd; color: var(--warn); }
+  .empty { color: var(--muted); }
+</style>
