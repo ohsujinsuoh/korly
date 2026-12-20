@@ -4,10 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/photos.mjs --check",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "photos": "node scripts/photos.mjs",
+    "photos:check": "node scripts/photos.mjs --check"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
   }
 }

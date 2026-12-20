@@ -7,11 +7,23 @@
 2. 내용을 채우고 `status: draft`로 둡니다 (공개 안 됨)
 3. 검증이 끝나면 `status: published`로 바꿔 main에 올리면 자동 배포
 
+## 사진 넣기 (직접 찍은 사진)
+1. 코스 파일 옆에 같은 이름의 폴더를 만들고 JPG를 넣습니다. 예: `src/content/courses/seochon/cover.jpg`
+2. 코스 파일에 적습니다
+   - 대표 사진: `cover: { src: ./seochon/cover.jpg, alt: "설명" }` (첫 화면 카드, 공유 미리보기에 사용)
+   - 장소 사진: 장소마다 `photos:` 최대 3장, 각각 `src`, `alt`
+   - 직접 찍은 사진은 `source: own`(기본값). 남의 사진은 `source: permitted` + `credit` + `permissionNote` 필수
+3. `npm run photos` 실행: 방향 보정, 긴 변 2400px로 축소, **위치정보(GPS) 등 메타데이터 제거**
+   - 저장소가 공개라서 필수입니다. 안 하면 빌드가 실패합니다(`photos:check`)
+   - 아이폰 HEIC는 지원하지 않으니 JPG로 내보내 주세요
+4. 웹에는 자동으로 휴대폰 크기별 WebP로 변환돼 올라갑니다
+
 ## 자동 검사 (어기면 배포 실패)
 - 장소 3~4곳, 총 3~5시간, 이동은 전체의 20% 이내
 - 장소마다 네이버지도 링크, 영업시간, 휴무, 예약, 해외카드, 영어메뉴, 지하철 출구, 한글 카드, 대안 1곳 필수
 - 예약이 필요/권장이면 예약 링크 필수
-- 원격 확인 날짜(checkedOn) 필수, 직접 방문했을 때만 testedInPerson: true
+- 원격 확인 날짜(checkedOn) 필수, 직접 방문했을 때만 testedInPerson: true + visitedOn(방문 날짜)
+- 사진의 위치정보가 남아 있으면 실패
 
 ## 디자인 (A Seoul Editorial, 12-20 결정)
 - 색: 종이 #F5EFE6, 잉크 #1C1814, 포인트 버밀리언 #B8432F, 회색 #6E645A

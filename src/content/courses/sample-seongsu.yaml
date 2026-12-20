@@ -14,6 +14,10 @@ bestDays: "Tue–Sun (most shops rest on Mon)"
 startPoint: "Seongsu Station (Line 2), Exit 3"
 checkedOn: 2026-12-19
 testedInPerson: false
+cover:
+  src: ./sample-seongsu/cover.jpg
+  alt: "Sample cover photo for the Seongsu route"
+  source: own
 sources: "SAMPLE. Here we will write what was actually checked, e.g. number of Korean blog posts / Instagram posts reviewed (real numbers only)."
 
 stops:
@@ -25,6 +29,11 @@ stops:
     hours: "12:00–20:00"
     closed: "Mondays"
     whatToDo: "Browse the rotating pop-up on the 1st floor, then the Korean designer section upstairs."
+    photos:
+      - src: ./sample-seongsu/stop1-a.jpg
+        alt: "Sample photo of the pop-up space"
+      - src: ./sample-seongsu/stop1-b.jpg
+        alt: "Sample photo of the designer section"
     budgetKrw: 30000
     reservation: not-needed
     foreignCard: "yes"
