@@ -1,6 +1,7 @@
 # 서촌~북촌 산책 코스. 수진 님이 2026-12-01(화)에 직접 다녀온 동선 기반.
 # 원격 확인 2026-12-20. 확인 못 한 항목은 아래 주석 "미확인"에 적어 둡니다.
-#  - 미확인: 파티스리 데시데 휴무일(자료마다 월 / 화·수로 다름), 해외카드, 영어메뉴, 가격
+#  - 데시데 휴무: 화·수 정기휴무, 토 19시까지, 12/29~1/1 휴무 (수진 님 지도 캡처, 2026-12-20)
+#  - 미확인: 데시데 해외카드, 영어메뉴, 가격
 #  - 미확인: 대안 장소(돈의문박물관마을, 국립현대미술관 서울, 콤포타블 안국, 북촌 계동길) 영업시간
 status: published
 title:
@@ -14,8 +15,8 @@ category: Walk & Views
 mood: [Slow & Quiet]
 startTime: "14:00"
 bestDays:
-  ko: "목~일 추천. 경희궁·박물관·대림미술관은 월요일 휴무, 디저트 가게는 화·수 휴무라는 자료가 있음"
-  en: "Thu–Sun is safest. The palace, museum and gallery close on Mondays; the dessert shop may close Tue–Wed"
+  ko: "목~일 (경희궁·박물관·대림미술관 월요일 휴무, 데시데 화·수 휴무)"
+  en: "Thu–Sun (palace, museum & gallery close Mon; the dessert shop closes Tue–Wed)"
 startPoint:
   ko: "서대문역(5호선) 4번 출구"
   en: "Seodaemun Station (Line 5), Exit 4"
@@ -86,8 +87,8 @@ stops:
     walkToNextMin: 10
     hours: "12:00–18:00"
     closed:
-      ko: "휴무일이 자료마다 다름(월 또는 화·수). 가기 전 네이버지도에서 확인"
-      en: "Days off differ by source (Mon, or Tue–Wed). Check Naver Map before you go"
+      ko: "화·수 정기휴무, 12/29~1/1 휴무, 토요일은 19시까지. 임시휴무는 가게 인스타그램 확인"
+      en: "Closed Tue & Wed and 29 Dec–1 Jan; open till 7pm on Sat. Check the shop's Instagram for one-off closures"
     whatToDo:
       ko: "18시에 닫으니 17시 전후 도착. 안이 좁고 바깥 테이블 위주라 겨울엔 포장 추천."
       en: "It closes at 6pm, so aim to arrive around 5. Tiny inside with mostly outdoor tables: take it to go in winter."
