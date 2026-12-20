@@ -28,17 +28,21 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
   const lngLat = ([lat, lng]: [number, number]): [number, number] => [lng, lat];
   const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-  // 이름표가 지도 밖으로 나가거나 서로 겹치지 않게 좌우·위아래를 정합니다.
+  // 이름표가 지도 밖으로 나가거나 다른 번호를 가리지 않게 좌우를 고르고, 붙어 있는 번호끼리는 위아래로 벌립니다.
   function placeLabels(map: import('maplibre-gl').Map, pins: HTMLElement[], d: Data) {
     const width = map.getContainer().clientWidth;
     const pts = d.stops.map((s) => map.project(lngLat(s.at)));
     pins.forEach((pin, i) => {
       const label = pin.querySelector<HTMLElement>('.pin-name')!;
       const w = label.offsetWidth;
-      const left = pts[i].x + 18 + w > width - 4 && pts[i].x - 18 - w > 4;
+      const p = pts[i];
+      const near = pts.findIndex((q, j) => j !== i && Math.abs(q.x - p.x) < 60 && Math.abs(q.y - p.y) < 30);
+      const dy = near < 0 ? 0 : p.y <= pts[near].y ? -12 : 12;
+      const fits = (x0: number) => x0 > 4 && x0 + w < width - 4 &&
+        pts.every((q, j) => j === i || q.x + 14 < x0 || q.x - 14 > x0 + w || Math.abs(q.y - (p.y + dy)) > 20);
+      const left = !fits(p.x + 18) && fits(p.x - 18 - w);
       pin.classList.toggle('left', left);
-      const near = pts.findIndex((p, j) => j !== i && Math.abs(p.x - pts[i].x) < 60 && Math.abs(p.y - pts[i].y) < 30);
-      label.style.translate = near < 0 ? '' : `0 ${pts[i].y <= pts[near].y ? -12 : 12}px`;
+      label.style.translate = dy ? `0 ${dy}px` : '';
     });
   }
 
