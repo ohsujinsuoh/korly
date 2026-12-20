@@ -46,8 +46,8 @@ const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검�
     <footer class="foot">
       <p>{t.footerAbout}</p>
       <p class="links">
-        {SITE.instagram && <a href={SITE.instagram} {...track(EVENTS.followInstagram)}>Instagram</a>}
-        {SITE.tiktok && <a href={SITE.tiktok} {...track(EVENTS.followTiktok)}>TikTok</a>}
+        {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener" {...track(EVENTS.followInstagram)}>Instagram</a>}
+        {SITE.tiktok && <a href={SITE.tiktok} target="_blank" rel="noopener" {...track(EVENTS.followTiktok)}>TikTok</a>}
         {SITE.contactEmail && <a href={`mailto:${SITE.contactEmail}`} {...track(EVENTS.contactCollab)}>{t.workWithUs}</a>}
       </p>
       <p class="fine">{t.footerFine}</p>
