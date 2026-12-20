@@ -4,6 +4,6 @@ export const SITE = {
   instagram: '', // e.g. 'https://instagram.com/xxxx' — 계정 생기면 입력
   tiktok: '',
   contactEmail: '', // 협업 문의용 — 정해지면 입력
-  themeColor: '#F5EFE6', // 브라우저 상단 색. styles/tokens.css 의 --paper 와 같게 유지
+  themeColor: '#FAF7F0', // 브라우저 상단 색. styles/tokens.css 의 --paper 와 같게 유지
   umamiWebsiteId: import.meta.env.PUBLIC_UMAMI_ID || '', // 비어 있으면 측정 스크립트를 넣지 않음
 };
