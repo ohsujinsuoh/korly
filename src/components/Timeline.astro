@@ -1,8 +1,8 @@
 ---
 // 시간표: 장소별 시작 시각 + 걷는 시간
 import { UI, type Lang } from '../i18n/ui';
-import { schedule, courseTotals, addMin, type CourseData } from '../lib/course';
-interface Props { c: CourseData; lang: Lang }
+import { schedule, courseTotals, addMin, type ResolvedCourse } from '../lib/course';
+interface Props { c: ResolvedCourse; lang: Lang }
 const { c, lang } = Astro.props;
 const t = UI[lang];
 const times = schedule(c.startTime, c.stops);

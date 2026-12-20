@@ -1,0 +1,41 @@
+# 장소 정보 (코스 bukchon-myeongdong-night에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 명동성당
+  en: Myeongdong Cathedral
+kind:
+  ko: 랜드마크
+  en: Landmark
+neighborhood:
+  ko: 명동
+  en: Myeongdong
+about:
+  ko: 어둑해질 때 불 켜진 성당이 가장 예쁘다. 언덕 위 마당에서 사진 찍고 명동으로 내려가기.
+  en: Prettiest right after dark, when the cathedral is lit up. Take photos from the courtyard, then walk down into Myeongdong.
+hours: —
+closed:
+  ko: 밖에서 보는 곳. 2026년 11월 저녁에 둘러봄
+  en: Seen from outside. We walked around it on a November evening in 2026
+reservation: not-needed
+foreignCard: 'yes'
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EC%84%B1%EB%8B%B9
+nearestExit:
+  ko: 을지로입구역(2호선) 5번 출구, 도보 약 7분
+  en: Euljiro 1-ga Stn. (Line 2) Exit 5, about 7 min walk
+location: [37.56316, 126.98716]
+koreanCard: 명동성당으로 가 주세요.
+koreanCardEn: To Myeongdong Cathedral, please. (for a taxi)
+alternative:
+  name:
+    ko: 청계천 밤 산책
+    en: Cheonggyecheon stream at night
+  naverMap: https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C
+  why:
+    ko: 걸어온 길에 있는 개천 산책로. 조명이 켜져 있어 성당 대신 쉬어 가기 좋음.
+    en: 'On the way here: a lit-up stream path, a nice place to slow down instead.'
+photos:
+- src: ./myeongdong-cathedral/myeongdong-28-cathedral-night.jpg
+  alt:
+    ko: 불 켜진 밤의 명동성당과 단풍
+    en: Myeongdong Cathedral lit up at night with autumn leaves
+checkedOn: 2026-12-20

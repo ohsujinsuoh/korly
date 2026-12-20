@@ -21,7 +21,8 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
     </div>
   )}
 
-  <p class="todo">{s.whatToDo[lang]}</p>
+  <p class="todo">{s.about[lang]}</p>
+  {s.whatToDo && <p class="todo">{s.whatToDo[lang]}</p>}
   {s.whatToOrder && <p class="order"><b>{t.order}</b> {s.whatToOrder[lang]}</p>}
   {s.tips.map((tip) => <p class:list={['tip', tip.kind]}><b>{t.tipLabel[tip.kind]}</b> {tip.text[lang]}</p>)}
 

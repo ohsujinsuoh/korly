@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { CATEGORIES, MOODS } from './i18n/taxonomy';
@@ -36,44 +36,57 @@ const photoSchema = (image: () => z.ZodTypeAny) =>
       message: '남의 사진(permitted)은 credit과 permissionNote(허락 기록)가 필요합니다',
     });
 
+// 장소 1곳 = 파일 1개 (src/content/places/*.yaml). 여러 코스가 같은 장소를 불러 씁니다.
+// 영업시간·결제·지도처럼 "장소에 대한 사실"은 여기에만 적습니다.
+const places = defineCollection({
+  loader: glob({ base: './src/content/places', pattern: '*.yaml' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        name: text, // ko는 한글 상호(외국인에게도 같이 보여 줌)
+        kind: text, // 카페, 편집숍 등
+        neighborhood: text, // 동네 (필터용)
+        about: text, // 어떤 곳인지, 왜 가는지
+        hours: z.string(), // "11:00–21:00"
+        closed: text, // "월요일 휴무" / "Mondays"
+        reservation: z.enum(['not-needed', 'recommended', 'required']),
+        reservationLink: z.string().url().optional(),
+        foreignCard: z.enum(['yes', 'no', 'cash-only', 'unknown']), // unknown = 아직 확인 못 함(화면에 그대로 표시)
+        englishMenu: z.enum(['yes', 'partial', 'no', 'n/a', 'unknown']),
+        naverMap,
+        nearestExit: text,
+        location: latLng.optional(), // 지도에 찍을 위치 (코스의 모든 장소에 있어야 지도가 보임)
+        koreanCard: z.string(), // 직원·택시 기사에게 보여줄 한글 문장
+        koreanCardEn: z.string(), // 그 문장의 영어 뜻
+        // 문 닫았을 때 대안 (필수). 1곳이면 그대로, 2곳이면 목록으로 적음 → 화면에서는 항상 목록으로 다룸
+        alternative: z
+          .union([alternativeSchema, z.array(alternativeSchema).min(1).max(2)])
+          .transform((a) => (Array.isArray(a) ? a : [a])),
+        photos: z.array(photoSchema(image)).max(3).default([]), // 장소 사진 최대 3장
+        checkedOn: z.coerce.date(), // 이 장소 정보를 마지막으로 확인한 날
+      })
+      .refine((p) => p.reservation === 'not-needed' || Boolean(p.reservationLink), {
+        message: '예약이 필요/권장이면 reservationLink가 필요합니다',
+      }),
+});
+
+// 코스 안의 한 순서: 어느 장소를, 얼마나 머물고, 이 코스에서 무엇을 하는지 + 다음 장소 가는 길
 const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
-  z
-    .object({
-      name: text, // ko는 한글 상호(외국인에게도 같이 보여 줌)
-      kind: text, // 카페, 편집숍 등
-      stayMin: z.number().int().positive(),
-      walkToNextMin: z.number().int().min(0).default(0), // 마지막 장소는 0
-      // 다음 장소까지 걷는 길 자체가 구경거리일 때 그 길 설명. '산책·풍경' 코스에서만 허용.
-      // 있으면 그 걷기는 이동 20% 계산에서 빠지고 활동으로 셉니다 (2026-12-20 서촌~북촌 코스부터).
-      scenicWalk: text.optional(),
-      walkNote: text.optional(), // 보통 걷기 구간에 붙이는 한 줄 소개 (예: 조용한 주택가 골목)
-      hours: z.string(), // "11:00–21:00"
-      closed: text, // "월요일 휴무" / "Mondays"
-      whatToDo: text,
-      whatToOrder: text.optional(),
-      // 말머리 3종(12-20 수진 결정): try = 할 것·주문할 것, seoul-girls = 후기로 확인된 2030 습관만, i-did = 수진이 직접 해본 것만
-      tips: z.array(z.object({ kind: z.enum(['try', 'seoul-girls', 'i-did']), text })).max(3).default([]),
-      budgetKrw: z.number().int().min(0),
-      reservation: z.enum(['not-needed', 'recommended', 'required']),
-      reservationLink: z.string().url().optional(),
-      foreignCard: z.enum(['yes', 'no', 'cash-only', 'unknown']), // unknown = 아직 확인 못 함(화면에 그대로 표시)
-      englishMenu: z.enum(['yes', 'partial', 'no', 'n/a', 'unknown']),
-      naverMap,
-      nearestExit: text,
-      koreanCard: z.string(), // 직원·택시 기사에게 보여줄 한글 문장
-      koreanCardEn: z.string(), // 그 문장의 영어 뜻
-      // 문 닫았을 때 대안 (필수). 1곳이면 그대로, 2곳이면 목록으로 적음 → 화면에서는 항상 목록으로 다룸
-      alternative: z
-        .union([alternativeSchema, z.array(alternativeSchema).min(1).max(2)])
-        .transform((a) => (Array.isArray(a) ? a : [a])),
-      photos: z.array(photo).max(3).default([]), // 장소별 최대 3장
-      location: latLng.optional(), // 코스 지도에 찍을 위치 (모든 장소에 있어야 지도가 보임)
-      routeToNext: z.array(latLng).default([]), // 다음 장소까지 실제로 걷는 길의 꺾이는 지점들
-      walkPhotos: z.array(photo).max(3).default([]), // 다음 장소 가는 길 사진
-    })
-    .refine((s) => s.reservation === 'not-needed' || Boolean(s.reservationLink), {
-      message: '예약이 필요/권장이면 reservationLink가 필요합니다',
-    });
+  z.object({
+    place: reference('places'), // 장소 파일 이름 (예: patisserie-decide)
+    stayMin: z.number().int().positive(),
+    whatToDo: text.optional(), // 이 코스에서만 하는 것 (장소 소개는 장소 파일의 about)
+    whatToOrder: text.optional(),
+    // 말머리 3종(12-20 수진 결정): try = 할 것·주문할 것, seoul-girls = 후기로 확인된 2030 습관만, i-did = 수진이 직접 해본 것만
+    tips: z.array(z.object({ kind: z.enum(['try', 'seoul-girls', 'i-did']), text })).max(3).default([]),
+    budgetKrw: z.number().int().min(0), // 이 코스에서 쓰는 돈 (budgetPeople 기준)
+    walkToNextMin: z.number().int().min(0).default(0), // 마지막 장소는 0
+    // 다음 장소까지 걷는 길 자체가 구경거리일 때 그 길 설명. 이동 20% 계산에서 빠지고 활동으로 셉니다.
+    scenicWalk: text.optional(),
+    walkNote: text.optional(), // 보통 걷기 구간에 붙이는 한 줄 소개 (예: 조용한 주택가 골목)
+    routeToNext: z.array(latLng).default([]), // 다음 장소까지 실제로 걷는 길의 꺾이는 지점들
+    walkPhotos: z.array(photo).max(3).default([]), // 다음 장소 가는 길 사진
+  });
 
 const courses = defineCollection({
   loader: glob({ base: './src/content/courses', pattern: '*.yaml' }),
@@ -115,4 +128,4 @@ const courses = defineCollection({
       }),
 });
 
-export const collections = { courses };
+export const collections = { places, courses };

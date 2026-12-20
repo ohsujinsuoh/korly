@@ -5,8 +5,8 @@ import 'leaflet/dist/leaflet.css';
 import { SITE } from '../config/site';
 import { UI, type Lang } from '../i18n/ui';
 import { routeMapData } from '../lib/map';
-import type { CourseData } from '../lib/course';
-interface Props { c: CourseData; lang: Lang }
+import type { ResolvedCourse } from '../lib/course';
+interface Props { c: ResolvedCourse; lang: Lang }
 const { c, lang } = Astro.props;
 const t = UI[lang];
 const data = routeMapData(c);

@@ -4,176 +4,103 @@
 #  - 미확인: 데시데 해외카드, 영어메뉴. 가격은 후기 기준(백설 10,500원 2025-02, 다른 디저트 7,900~8,900원, 홍차 5,500원)
 #  - 시간표: 겨울(11~2월) 13시 출발안(코스 전략 작업 12-20). 도보 시간은 추정치(직선거리×1.3, 분당 67m)
 #  - 미확인: 대안 장소(돈의문박물관마을, 국립현대미술관 서울, 콤포타블 안국, 북촌 계동길) 영업시간
+# 장소 정보(영업시간·지도·사진 등)는 src/content/places/ 에 있고, 여기엔 이 코스에서의 순서·시간·할 것만 적습니다.
 status: published
 title:
-  ko: "서촌에서 북촌까지: 궁궐, 미술관, 그리고 해 질 녘 산책"
-  en: "Seochon to Bukchon: a palace, a gallery & a golden-hour walk"
+  ko: '서촌에서 북촌까지: 궁궐, 미술관, 그리고 해 질 녘 산책'
+  en: 'Seochon to Bukchon: a palace, a gallery & a golden-hour walk'
 hook:
-  ko: "조용한 궁궐에서 시작해 무료 전시를 보고, 청와대 앞길을 걸어 삼청동 디저트로 마무리하는 겨울 오후."
-  en: "Start at a quiet palace, see a free gallery show, walk past the Blue House to a Samcheong-dong dessert stop."
-neighborhood: { ko: "서촌·북촌", en: "Seochon & Bukchon" }
+  ko: 조용한 궁궐에서 시작해 무료 전시를 보고, 청와대 앞길을 걸어 삼청동 디저트로 마무리하는 겨울 오후.
+  en: Start at a quiet palace, see a free gallery show, walk past the Blue House to a Samcheong-dong dessert stop.
+neighborhood:
+  ko: 서촌·북촌
+  en: Seochon & Bukchon
 category: Walk & Views
-mood: [Slow & Quiet]
-startTime: "13:10"
+mood:
+- Slow & Quiet
+startTime: '13:10'
 budgetPeople: 2
 bestDays:
-  ko: "목~일 (경희궁·박물관·대림미술관 월요일 휴무, 데시데 화·수 휴무). 겨울(11~2월) 기준 시간표이고, 3~10월엔 1시간 늦게 시작"
-  en: "Thu–Sun (palace, museum & gallery close Mon; the dessert shop closes Tue–Wed). Times are for winter (Nov–Feb); start an hour later from Mar to Oct"
+  ko: 목~일 (경희궁·박물관·대림미술관 월요일 휴무, 데시데 화·수 휴무). 겨울(11~2월) 기준 시간표이고, 3~10월엔 1시간 늦게 시작
+  en: Thu–Sun (palace, museum & gallery close Mon; the dessert shop closes Tue–Wed). Times are for winter (Nov–Feb); start an hour later from Mar to Oct
 startPoint:
-  ko: "서대문역(5호선) 4번 출구, 13시쯤 나와서 약 11분 걷기"
-  en: "Seodaemun Station (Line 5), Exit 4. Leave around 13:00, about 11 min on foot"
+  ko: 서대문역(5호선) 4번 출구, 13시쯤 나와서 약 11분 걷기
+  en: Seodaemun Station (Line 5), Exit 4. Leave around 13:00, about 11 min on foot
 checkedOn: 2026-12-20
 testedInPerson: true
 visitedOn: 2026-12-01
 sources:
-  ko: "수진 님 직접 방문(2026-12-01). 서울시 미디어허브 2건(경희궁, 서울역사박물관), 카카오맵 영업시간(2026-12-20), 영어 방문기 2건."
-  en: "Walked in person on 2026-12-01. Plus 2 Seoul city guides (palace, museum), Kakao Map hours (checked 2026-12-20) and 2 English visitor posts."
+  ko: 수진 님 직접 방문(2026-12-01). 서울시 미디어허브 2건(경희궁, 서울역사박물관), 카카오맵 영업시간(2026-12-20), 영어 방문기 2건.
+  en: Walked in person on 2026-12-01. Plus 2 Seoul city guides (palace, museum), Kakao Map hours (checked 2026-12-20) and 2 English visitor posts.
 cover:
   src: ./seochon-bukchon/walk2-bugaksan.jpg
-  alt: { ko: "청와대 앞길에서 본 북악산과 파란 하늘", en: "Bugaksan mountain and a blue winter sky from the road in front of the Blue House" }
-
+  alt:
+    ko: 청와대 앞길에서 본 북악산과 파란 하늘
+    en: Bugaksan mountain and a blue winter sky from the road in front of the Blue House
 stops:
-  - name: { ko: "경희궁·서울역사박물관", en: "Gyeonghuigung Palace & Seoul Museum of History" }
-    kind: { ko: "궁궐·박물관", en: "Palace & museum" }
-    stayMin: 50
-    walkToNextMin: 20
-    hours: "09:00–18:00"
-    closed:
-      ko: "월요일(공휴일이면 개방)·1월 1일 휴무. 박물관은 금요일 21시까지"
-      en: "Closed Mondays (open on public holidays) and Jan 1. Museum open until 9pm on Fridays"
-    whatToDo:
-      ko: "경복궁보다 훨씬 한적한 궁. 바로 옆 무료 박물관에서 서울이 어떻게 변해왔는지 본다."
-      en: "The palace most tourists skip, so it's quiet. The free museum next door shows how Seoul grew."
-    tips:
-      - kind: try
-        text: { ko: "해 있을 때 궁부터 걷고, 추우면 박물관에서 몸 녹이기.", en: "the palace first while the light is good, then warm up in the museum." }
-    budgetKrw: 0
-    reservation: not-needed
-    foreignCard: "yes"
-    englishMenu: "n/a"
-    naverMap: "https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EA%B6%81"
-    nearestExit: { ko: "서대문역 4번 출구, 도보 6분", en: "Seodaemun Stn. Exit 4, 6 min walk" }
-    koreanCard: "경희궁으로 가 주세요."
-    walkNote:
-      ko: "궁에서 미술관 가는 내수동 골목. 조용한 주택가라 \"여기 살고 싶다\"는 생각이 드는 길."
-      en: "A quiet residential walk between the palace and the museum, the kind of street you'd want to live on."
-    location: [37.5709, 126.9693]
-    routeToNext: [[37.5722, 126.9705], [37.5730, 126.9707], [37.5750, 126.9718], [37.5768, 126.9728]]
-    walkPhotos:
-      - src: ./seochon-bukchon/walk1-alley.jpg
-        alt: { ko: "서울역사박물관에서 경희궁2길로 가는 조용한 골목", en: "A quiet side street from the history museum towards Gyeonghuigung 2-gil" }
-      - src: ./seochon-bukchon/walk1-building.jpg
-        alt: { ko: "대림미술관 가는 길에 보이는 유리 빌딩들", en: "Glass towers on the walk to Daelim Museum" }
-    koreanCardEn: "To Gyeonghuigung Palace, please. (for a taxi)"
-    alternative:
-      name: { ko: "돈의문박물관마을", en: "Donuimun Museum Village" }
-      naverMap: "https://map.naver.com/p/search/%EB%8F%88%EC%9D%98%EB%AC%B8%EB%B0%95%EB%AC%BC%EA%B4%80%EB%A7%88%EC%9D%84"
-      why:
-        ko: "걸어서 몇 분 거리. 옛 골목을 재현한 무료 마을이라 궁궐 대신 사진 찍기 좋음."
-        en: "A few minutes' walk away. A free recreated old-Seoul alley, great for photos instead."
-
-  - name: { ko: "대림미술관", en: "Daelim Museum" }
-    kind: { ko: "미술관", en: "Art museum" }
-    stayMin: 60
-    walkToNextMin: 50
-    scenicWalk:
-      ko: "청와대 앞 → 팔판길 → 삼청동. 산이 보이는 넓고 한적한 길이고, 겨울엔 뜨개옷 입은 나무가 있다. 약 2km라 구경하며 천천히."
-      en: "Blue House → Palpan-gil → Samcheong-dong. Wide, empty streets with mountain views, and in winter the trees wear knitted sweaters. About 2 km, so take it slow."
-    hours: "11:00–18:00"
-    closed: { ko: "월요일 휴무", en: "Closed Mondays" }
-    whatToDo:
-      ko: "평소 유료인 미술관이 개관 30주년 소장품전 《DCF Collection》을 무료로 연다(2027년 5월 30일까지). 피카소부터 백남준까지. 매표소에서 현장 발권."
-      en: "Usually ticketed, now free until 30 May 2027: the 'DCF Collection' show, Picasso to Nam June Paik in one compact museum. Get your ticket at the desk."
-    tips:
-      - kind: try
-        text: { ko: "백남준 작품은 꼭 찾아보기.", en: "finding the Nam June Paik piece." }
-      - kind: i-did
-        text: { ko: "다음 길에서 뜨개옷 입은 나무들 사진 찍기.", en: "took photos of the knitted-sweater trees on the walk after." }
-    budgetKrw: 0
-    reservation: not-needed
-    foreignCard: "yes"
-    englishMenu: "n/a"
-    naverMap: "https://map.naver.com/p/search/%EB%8C%80%EB%A6%BC%EB%AF%B8%EC%88%A0%EA%B4%80"
-    nearestExit: { ko: "경복궁역(3호선) 3번 출구, 도보 7분", en: "Gyeongbokgung Stn. (Line 3) Exit 3, 7 min walk" }
-    koreanCard: "무료 전시 표 한 장 주세요."
-    location: [37.5775, 126.9734]
-    routeToNext: [[37.5779, 126.9744], [37.5826, 126.9744], [37.5838, 126.9760], [37.5841, 126.9790], [37.5822, 126.9806], [37.5800, 126.9809]]
-    walkPhotos:
-      - src: ./seochon-bukchon/walk2-knitted-tree.jpg
-        alt: { ko: "뜨개 옷을 입은 가로수 (빨간 우체통 무늬)", en: "A street tree wearing a knitted red postbox sweater" }
-    koreanCardEn: "One ticket for the free exhibition, please."
-    alternative:
-      name: { ko: "국립현대미술관 서울", en: "MMCA Seoul" }
-      naverMap: "https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%9C%EC%9A%B8"
-      why:
-        ko: "산책 길 끝(삼청동 입구)에 있어서 동선이 그대로 이어짐."
-        en: "Sits right where the walk ends, so the route still works."
-
-  - name: { ko: "파티스리 데시데", en: "Pâtisserie Décidé" }
-    kind: { ko: "디저트 카페", en: "Patisserie" }
-    stayMin: 35
-    walkToNextMin: 5
-    hours: "12:00–18:00"
-    closed:
-      ko: "화·수 정기휴무, 12/29~1/1 휴무, 토요일은 19시까지. 임시휴무는 가게 인스타그램 확인"
-      en: "Closed Tue & Wed and 29 Dec–1 Jan; open till 7pm on Sat. Check the shop's Instagram for one-off closures"
-    whatToDo:
-      ko: "걸은 뒤 당 충전. 시그니처는 하얀 디저트 '백설'. 안이 좁고 바깥 테이블 위주라 겨울엔 포장도 좋아요. 매년 크리스마스 시즌엔 크리스마스 컨셉 케이크를 팔아요."
-      en: "Your sugar stop after the walk. The signature is a white dessert called Baekseol. Tiny inside with mostly outdoor tables, so taking it to go works in winter. Every Christmas season they sell special Christmas cakes."
-    tips:
-      - kind: try
-        text: { ko: "백설을 시키고, 너무 춥지 않으면 바깥 자리에.", en: "the Baekseol, and sit outside if it's not too cold." }
-    whatToOrder:
-      ko: "디저트 2개 + 음료 2개 (2인). 백설은 사진 오른쪽 흰 정육면체"
-      en: "2 desserts + 2 drinks for two. Baekseol is the white cube on the right in the photo"
-    budgetKrw: 31000
-    reservation: not-needed
-    foreignCard: unknown
-    englishMenu: unknown
-    naverMap: "https://map.naver.com/p/search/%ED%8C%8C%ED%8B%B0%EC%8A%A4%EB%A6%AC%20%EB%8D%B0%EC%8B%9C%EB%8D%B0"
-    nearestExit: { ko: "안국역(3호선) 1번 출구, 도보 11분", en: "Anguk Stn. (Line 3) Exit 1, 11 min walk" }
-    koreanCard: "백설 하나 포장해 주세요."
-    photos:
-      - src: ./seochon-bukchon/stop3-christmas-cakes-2024.jpg
-        takenOn: 2024-12-25
-        alt: { ko: "데시데 케이크: 오른쪽 흰 정육면체가 '백설', 왼쪽 초록 트리 모양은 크리스마스 한정 (2024년 크리스마스)", en: "Décidé cakes: the white cube on the right is 'Baekseol'; the green tree on the left is a Christmas special (Christmas 2024)" }
-    location: [37.5778, 126.9805]
-    routeToNext: [[37.5772, 126.9809]]
-    koreanCardEn: "One Baekseol to go, please."
-    alternative:
-      name: { ko: "콤포타블 안국", en: "Comfortable Anguk" }
-      naverMap: "https://map.naver.com/p/search/%EC%BD%A4%ED%8F%AC%ED%83%80%EB%B8%94%20%EC%95%88%EA%B5%AD"
-      why:
-        ko: "다음 장소인 송현녹지광장 바로 옆이라 문 닫았거나 자리 없을 때 좋음."
-        en: "Right next to the last stop, handy if Décidé is closed or full."
-
-  - name: { ko: "열린송현 녹지광장", en: "Songhyeon Green Plaza" }
-    kind: { ko: "도심 공원", en: "City park" }
-    stayMin: 20
-    walkToNextMin: 0
-    hours: "—"
-    closed: { ko: "연중 개방 (2026-12-01 방문 때 열려 있었음)", en: "Open year-round (open when we visited on 1 Dec 2026)" }
-    whatToDo:
-      ko: "도심 한가운데 넓은 잔디 광장. 야외 전시를 보며 해 질 때 마무리하고 안국역(도보 약 6분)으로. 동쪽은 공사 중이라 일부 막혀 있을 수 있음."
-      en: "A huge open lawn in the middle of downtown. End with the outdoor art at sunset, then Anguk Station is about 6 min away. The east side may be fenced off for construction."
-    tips:
-      - kind: try
-        text: { ko: "지금 무슨 전시 중인지 보기. 야외 작품은 시기마다 바뀌어요.", en: "check what's on: the outdoor art changes through the year." }
-    budgetKrw: 0
-    reservation: not-needed
-    foreignCard: "yes"
-    englishMenu: "n/a"
-    naverMap: "https://map.naver.com/p/search/%EC%97%B4%EB%A6%B0%EC%86%A1%ED%98%84%20%EB%85%B9%EC%A7%80%EA%B4%91%EC%9E%A5"
-    nearestExit: { ko: "안국역 1번 출구, 도보 3분", en: "Anguk Stn. Exit 1, 3 min walk" }
-    koreanCard: "안국역으로 가 주세요."
-    location: [37.5768, 126.9815]
-    photos:
-      - src: ./seochon-bukchon/stop4-songhyeon.jpg
-        alt: { ko: "송현녹지광장 잔디밭의 은색 나무 조각 (전시는 시기마다 바뀜)", en: "A silver tree sculpture on the Songhyeon lawn (the art changes through the year)" }
-    koreanCardEn: "To Anguk Station, please. (for a taxi)"
-    alternative:
-      name: { ko: "북촌 계동길", en: "Gyedong-gil, Bukchon" }
-      naverMap: "https://map.naver.com/p/search/%EA%B3%84%EB%8F%99%EA%B8%B8"
-      why:
-        ko: "광장이 막혀 있으면 안국역 건너편 한옥 골목을 걷고 같은 역으로."
-        en: "If the plaza is closed, stroll this hanok lane across from Anguk and finish at the same station."
+- place: gyeonghuigung-seoul-museum-of-history
+  stayMin: 50
+  tips:
+  - kind: try
+    text:
+      ko: 해 있을 때 궁부터 걷고, 추우면 박물관에서 몸 녹이기.
+      en: the palace first while the light is good, then warm up in the museum.
+  budgetKrw: 0
+  walkToNextMin: 20
+  walkNote:
+    ko: 궁에서 미술관 가는 내수동 골목. 조용한 주택가라 "여기 살고 싶다"는 생각이 드는 길.
+    en: A quiet residential walk between the palace and the museum, the kind of street you'd want to live on.
+  routeToNext: [[37.5722, 126.9705], [37.573, 126.9707], [37.575, 126.9718], [37.5768, 126.9728]]
+  walkPhotos:
+  - src: ./seochon-bukchon/walk1-alley.jpg
+    alt:
+      ko: 서울역사박물관에서 경희궁2길로 가는 조용한 골목
+      en: A quiet side street from the history museum towards Gyeonghuigung 2-gil
+  - src: ./seochon-bukchon/walk1-building.jpg
+    alt:
+      ko: 대림미술관 가는 길에 보이는 유리 빌딩들
+      en: Glass towers on the walk to Daelim Museum
+- place: daelim-museum
+  stayMin: 60
+  tips:
+  - kind: try
+    text:
+      ko: 백남준 작품은 꼭 찾아보기.
+      en: finding the Nam June Paik piece.
+  - kind: i-did
+    text:
+      ko: 다음 길에서 뜨개옷 입은 나무들 사진 찍기.
+      en: took photos of the knitted-sweater trees on the walk after.
+  budgetKrw: 0
+  walkToNextMin: 50
+  scenicWalk:
+    ko: 청와대 앞 → 팔판길 → 삼청동. 산이 보이는 넓고 한적한 길이고, 겨울엔 뜨개옷 입은 나무가 있다. 약 2km라 구경하며 천천히.
+    en: Blue House → Palpan-gil → Samcheong-dong. Wide, empty streets with mountain views, and in winter the trees wear knitted sweaters. About 2 km, so take it slow.
+  routeToNext: [[37.5779, 126.9744], [37.5826, 126.9744], [37.5838, 126.976], [37.5841, 126.979], [37.5822, 126.9806], [37.58, 126.9809]]
+  walkPhotos:
+  - src: ./seochon-bukchon/walk2-knitted-tree.jpg
+    alt:
+      ko: 뜨개 옷을 입은 가로수 (빨간 우체통 무늬)
+      en: A street tree wearing a knitted red postbox sweater
+- place: patisserie-decide
+  stayMin: 35
+  whatToOrder:
+    ko: 디저트 2개 + 음료 2개 (2인). 백설은 사진 오른쪽 흰 정육면체
+    en: 2 desserts + 2 drinks for two. Baekseol is the white cube on the right in the photo
+  tips:
+  - kind: try
+    text:
+      ko: 백설을 시키고, 너무 춥지 않으면 바깥 자리에.
+      en: the Baekseol, and sit outside if it's not too cold.
+  budgetKrw: 31000
+  walkToNextMin: 5
+  routeToNext: [[37.5772, 126.9809]]
+- place: songhyeon-green-plaza
+  stayMin: 20
+  tips:
+  - kind: try
+    text:
+      ko: 지금 무슨 전시 중인지 보기. 야외 작품은 시기마다 바뀌어요.
+      en: 'check what''s on: the outdoor art changes through the year.'
+  budgetKrw: 0
+  walkToNextMin: 0

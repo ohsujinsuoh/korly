@@ -1,0 +1,43 @@
+# 장소 정보 (코스 seochon-bukchon에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 파티스리 데시데
+  en: Pâtisserie Décidé
+kind:
+  ko: 디저트 카페
+  en: Patisserie
+neighborhood:
+  ko: 삼청동
+  en: Samcheong-dong
+about:
+  ko: 걸은 뒤 당 충전. 시그니처는 하얀 디저트 '백설'. 안이 좁고 바깥 테이블 위주라 겨울엔 포장도 좋아요. 매년 크리스마스 시즌엔 크리스마스 컨셉 케이크를 팔아요.
+  en: Your sugar stop after the walk. The signature is a white dessert called Baekseol. Tiny inside with mostly outdoor tables, so taking it to go works in winter. Every Christmas season they sell special
+    Christmas cakes.
+hours: 12:00–18:00
+closed:
+  ko: 화·수 정기휴무, 12/29~1/1 휴무, 토요일은 19시까지. 임시휴무는 가게 인스타그램 확인
+  en: Closed Tue & Wed and 29 Dec–1 Jan; open till 7pm on Sat. Check the shop's Instagram for one-off closures
+reservation: not-needed
+foreignCard: unknown
+englishMenu: unknown
+naverMap: https://map.naver.com/p/search/%ED%8C%8C%ED%8B%B0%EC%8A%A4%EB%A6%AC%20%EB%8D%B0%EC%8B%9C%EB%8D%B0
+nearestExit:
+  ko: 안국역(3호선) 1번 출구, 도보 11분
+  en: Anguk Stn. (Line 3) Exit 1, 11 min walk
+location: [37.5778, 126.9805]
+koreanCard: 백설 하나 포장해 주세요.
+koreanCardEn: One Baekseol to go, please.
+alternative:
+  name:
+    ko: 콤포타블 안국
+    en: Comfortable Anguk
+  naverMap: https://map.naver.com/p/search/%EC%BD%A4%ED%8F%AC%ED%83%80%EB%B8%94%20%EC%95%88%EA%B5%AD
+  why:
+    ko: 다음 장소인 송현녹지광장 바로 옆이라 문 닫았거나 자리 없을 때 좋음.
+    en: Right next to the last stop, handy if Décidé is closed or full.
+photos:
+- src: ./patisserie-decide/stop3-christmas-cakes-2024.jpg
+  takenOn: 2024-12-25
+  alt:
+    ko: '데시데 케이크: 오른쪽 흰 정육면체가 ''백설'', 왼쪽 초록 트리 모양은 크리스마스 한정 (2024년 크리스마스)'
+    en: 'Décidé cakes: the white cube on the right is ''Baekseol''; the green tree on the left is a Christmas special (Christmas 2024)'
+checkedOn: 2026-12-20

@@ -1,0 +1,41 @@
+# 장소 정보 (코스 bukchon-myeongdong-night에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 명동 거리 · 신세계스퀘어
+  en: Myeongdong street & Shinsegae Square
+kind:
+  ko: 야경·길거리 음식
+  en: Night lights & street food
+neighborhood:
+  ko: 명동
+  en: Myeongdong
+about:
+  ko: 명동 메인 거리는 길거리 음식이 줄지어 있어 야시장 같은 분위기. 끝은 신세계백화점 본점 외벽 미디어 파사드 '신세계스퀘어'의 크리스마스 영상.
+  en: The main Myeongdong street is lined with food stalls, like a night market. Finish at Shinsegae Square, the giant screen on the department store's front, for the Christmas show.
+hours: 17:00–24:00
+closed:
+  ko: 크리스마스 영상은 2026-11-06 ~ 2027-01-31 매일 17~24시. 그 밖의 기간은 확인 중
+  en: The Christmas show runs 6 Nov 2026 – 31 Jan 2027, daily 5pm–midnight. Other times of year still being checked
+reservation: not-needed
+foreignCard: unknown
+englishMenu: unknown
+naverMap: https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90
+nearestExit:
+  ko: 명동역(4호선) 6번 출구 또는 회현역 7번 출구
+  en: Myeongdong Stn. (Line 4) Exit 6, or Hoehyeon Stn. Exit 7
+location: [37.56098, 126.98115]
+koreanCard: 명동역으로 가 주세요.
+koreanCardEn: To Myeongdong Station, please. (for a taxi)
+alternative:
+  name:
+    ko: 란주칼면 (후보)
+    en: Lanzhou noodles (candidate)
+  naverMap: https://map.naver.com/p/search/%EB%9E%80%EC%A3%BC%EC%B9%BC%EB%A9%B4
+  why:
+    ko: 신세계 바로 앞, 수진 님 저장 식당. 길거리 음식 대신 따뜻한 국수.
+    en: 'Right by Shinsegae, from our saved list: hot noodles instead of street food.'
+photos:
+- src: ./myeongdong-street-shinsegae-square/myeongdong-30-shinsegae-facade.jpg
+  alt:
+    ko: 빨간 리본이 나오는 신세계스퀘어 크리스마스 영상
+    en: Shinsegae Square's Christmas show with a giant red ribbon
+checkedOn: 2026-12-20

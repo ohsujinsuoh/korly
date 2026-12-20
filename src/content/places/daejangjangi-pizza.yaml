@@ -1,0 +1,56 @@
+# 장소 정보 (코스 bukchon-myeongdong-night에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 대장장이화덕피자
+  en: Daejangjangi Wood-fired Pizza
+kind:
+  ko: 화덕피자 (한옥)
+  en: Wood-fired pizza in a hanok
+neighborhood:
+  ko: 북촌
+  en: Bukchon
+about:
+  ko: 2008년에 문을 연 한옥 화덕피자집. 서까래 아래 좌석 간격이 넓어 이야기하기 좋고, 피자 아래 촛불을 켜 줘서 끝까지 따뜻하게 먹을 수 있다. 블루리본 서울 2027 선정.
+  en: A wood-fired pizza place in a hanok, open since 2008. Tables are well spaced under the old rafters, and they light a candle under the pizza so it stays warm. Listed in Blue Ribbon Seoul 2027.
+hours: 17:00–21:30
+closed:
+  ko: 월·화 휴무. 저녁은 수~금 17:00, 토·일 16:30부터, 라스트오더 20:40. 점심 11:30~15:00
+  en: Closed Mon & Tue. Dinner from 5pm Wed–Fri and 4:30pm Sat–Sun, last order 8:40pm. Lunch 11:30am–3pm
+reservation: not-needed
+foreignCard: unknown
+englishMenu: unknown
+naverMap: https://map.naver.com/p/search/%EB%8C%80%EC%9E%A5%EC%9E%A5%EC%9D%B4%ED%99%94%EB%8D%95%ED%94%BC%EC%9E%90
+nearestExit:
+  ko: 안국역 2번 출구, 도보 약 7분
+  en: Anguk Stn. Exit 2, about 7 min walk
+location: [37.58055, 126.98535]
+koreanCard: 대기 등록할게요. 두 명이에요.
+koreanCardEn: We'd like to join the waiting list. Two people.
+alternative:
+- name:
+    ko: 갓잇 안국점
+    en: Gatit Anguk
+  naverMap: https://map.naver.com/p/search/%EA%B0%93%EC%9E%87%20%EC%95%88%EA%B5%AD%EC%A0%90
+  why:
+    ko: 대장장이에서 약 300m. 월·화 영업 여부는 확인 전.
+    en: About 300 m away. Mon–Tue opening still to be checked.
+- name:
+    ko: 일월카츠 안국점
+    en: Ilwol Katsu Anguk
+  naverMap: https://map.naver.com/p/search/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0%20%EC%95%88%EA%B5%AD%EC%A0%90
+  why:
+    ko: 대장장이에서 약 370m, 돈카츠. 월·화 영업 여부는 확인 전.
+    en: About 370 m away, for tonkatsu. Mon–Tue opening still to be checked.
+photos:
+- src: ./daejangjangi-pizza/pizza-09-pulcinella-whole.jpg
+  alt:
+    ko: 폴치넬라 비앙카 피자 한 판
+    en: A whole Pulcinella Bianca pizza
+- src: ./daejangjangi-pizza/pizza-13-hanok-interior-wide.jpg
+  alt:
+    ko: 한옥 서까래 아래 홀과 화덕
+    en: The dining room and oven under hanok rafters
+- src: ./daejangjangi-pizza/pizza-02-waiting-board.jpg
+  alt:
+    ko: 영어로도 적힌 대기 안내판
+    en: The waiting-list sign, also in English
+checkedOn: 2026-12-20

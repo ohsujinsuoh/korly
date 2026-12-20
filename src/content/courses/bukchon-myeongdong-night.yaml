@@ -5,191 +5,94 @@
 #  - 신세계스퀘어 크리스마스 영상: 2026-11-06 ~ 2027-01-31, 매일 17~24시 (서울신문 2026-11-06)
 # 미확인: 대장장이·뉴뉴 해외카드·영어메뉴, 뉴뉴 마감 시간, 대안 장소 영업시간, 도보 시간(추정)
 # 좌표: 대장장이는 수진 님 카카오맵 저장 좌표, 뉴뉴는 북촌로 5-1 근사값
+# 장소 정보(영업시간·지도·사진 등)는 src/content/places/ 에 있고, 여기엔 이 코스에서의 순서·시간·할 것만 적습니다.
 status: draft
 title:
-  ko: "북촌에서 명동까지: 한옥 화덕피자, 편집숍, 그리고 밤 산책"
-  en: "Bukchon to Myeongdong: hanok pizza, a concept store & a night walk"
+  ko: '북촌에서 명동까지: 한옥 화덕피자, 편집숍, 그리고 밤 산책'
+  en: 'Bukchon to Myeongdong: hanok pizza, a concept store & a night walk'
 hook:
-  ko: "퇴근 후 한옥에서 화덕피자를 먹고, 북촌 편집숍을 구경한 뒤 명동성당과 크리스마스 불빛까지 걸어가는 저녁."
-  en: "Wood-fired pizza under hanok rafters, a cosy Bukchon concept store, then a night walk to Myeongdong Cathedral and the city lights."
-neighborhood: { ko: "북촌·명동", en: "Bukchon & Myeongdong" }
+  ko: 퇴근 후 한옥에서 화덕피자를 먹고, 북촌 편집숍을 구경한 뒤 명동성당과 크리스마스 불빛까지 걸어가는 저녁.
+  en: Wood-fired pizza under hanok rafters, a cosy Bukchon concept store, then a night walk to Myeongdong Cathedral and the city lights.
+neighborhood:
+  ko: 북촌·명동
+  en: Bukchon & Myeongdong
 category: Food & Cafe
-mood: [Trendy]
-startTime: "17:00"
+mood:
+- Trendy
+startTime: '17:00'
 budgetPeople: 2
 bestDays:
-  ko: "수~일 (대장장이화덕피자 월·화 휴무). 신세계 크리스마스 영상은 2027년 1월 31일까지"
-  en: "Wed–Sun (the pizza place closes Mon & Tue). The Shinsegae Christmas light show runs until 31 Jan 2027"
+  ko: 수~일 (대장장이화덕피자 월·화 휴무). 신세계 크리스마스 영상은 2027년 1월 31일까지
+  en: Wed–Sun (the pizza place closes Mon & Tue). The Shinsegae Christmas light show runs until 31 Jan 2027
 startPoint:
-  ko: "안국역(3호선) 2번 출구에서 북촌로로 걸어 올라가기"
-  en: "Anguk Station (Line 3), Exit 2, then walk up Bukchon-ro"
+  ko: 안국역(3호선) 2번 출구에서 북촌로로 걸어 올라가기
+  en: Anguk Station (Line 3), Exit 2, then walk up Bukchon-ro
 checkedOn: 2026-12-20
 testedInPerson: true
-visitedOn: "2026-11"
+visitedOn: '2026-11'
 sources:
-  ko: "수진 님 블로그(2026년 11월 직접 방문), 서울신문 신세계스퀘어 기사(2026-11-06)."
-  en: "Sujin's blog (walked in person, Nov 2026) and a Seoul Shinmun article on Shinsegae Square (6 Nov 2026)."
+  ko: 수진 님 블로그(2026년 11월 직접 방문), 서울신문 신세계스퀘어 기사(2026-11-06).
+  en: Sujin's blog (walked in person, Nov 2026) and a Seoul Shinmun article on Shinsegae Square (6 Nov 2026).
 cover:
   src: ./bukchon-myeongdong-night/pizza-11-exterior-night.jpg
-  alt: { ko: "밤 조명이 켜진 대장장이화덕피자 한옥 외관", en: "The hanok front of Daejangjangi pizza lit up at night" }
-
+  alt:
+    ko: 밤 조명이 켜진 대장장이화덕피자 한옥 외관
+    en: The hanok front of Daejangjangi pizza lit up at night
 stops:
-  - name: { ko: "대장장이화덕피자", en: "Daejangjangi Wood-fired Pizza" }
-    kind: { ko: "화덕피자 (한옥)", en: "Wood-fired pizza in a hanok" }
-    stayMin: 75
-    walkToNextMin: 5
-    hours: "17:00–21:30"
-    closed:
-      ko: "월·화 휴무. 저녁은 수~금 17:00, 토·일 16:30부터, 라스트오더 20:40. 점심 11:30~15:00"
-      en: "Closed Mon & Tue. Dinner from 5pm Wed–Fri and 4:30pm Sat–Sun, last order 8:40pm. Lunch 11:30am–3pm"
-    whatToDo:
-      ko: "2008년에 문을 연 한옥 화덕피자집. 서까래 아래 좌석 간격이 넓어 이야기하기 좋고, 피자 아래 촛불을 켜 줘서 끝까지 따뜻하게 먹을 수 있다. 블루리본 서울 2027 선정."
-      en: "A wood-fired pizza place in a hanok, open since 2008. Tables are well spaced under the old rafters, and they light a candle under the pizza so it stays warm. Listed in Blue Ribbon Seoul 2027."
-    whatToOrder:
-      ko: "폴치넬라 비앙카(27,000원) + 감베로니 링귀니(23,500원), 2인. 2026년 11월 가격"
-      en: "Pulcinella Bianca pizza (₩27,000) + Gamberoni linguine (₩23,500) for two. Prices from Nov 2026"
-    tips:
-      - kind: try
-        text: { ko: "대기는 가게 안에서 이름을 적어요. 불렀을 때 5분 안에 없으면 다음 순서로 넘어가요.", en: "the waiting list is inside the door. If you're not there within 5 min of being called, they move on." }
-      - kind: i-did
-        text: { ko: "두세 번째 방문. 북촌에서 피자 하면 항상 여기가 생각나요.", en: "came back for the second or third time. It's my go-to pizza in Bukchon." }
-    photos:
-      - src: ./bukchon-myeongdong-night/pizza-09-pulcinella-whole.jpg
-        alt: { ko: "폴치넬라 비앙카 피자 한 판", en: "A whole Pulcinella Bianca pizza" }
-      - src: ./bukchon-myeongdong-night/pizza-13-hanok-interior-wide.jpg
-        alt: { ko: "한옥 서까래 아래 홀과 화덕", en: "The dining room and oven under hanok rafters" }
-      - src: ./bukchon-myeongdong-night/pizza-02-waiting-board.jpg
-        alt: { ko: "영어로도 적힌 대기 안내판", en: "The waiting-list sign, also in English" }
-    budgetKrw: 50500
-    reservation: not-needed
-    foreignCard: unknown
-    englishMenu: unknown
-    naverMap: "https://map.naver.com/p/search/%EB%8C%80%EC%9E%A5%EC%9E%A5%EC%9D%B4%ED%99%94%EB%8D%95%ED%94%BC%EC%9E%90"
-    nearestExit: { ko: "안국역 2번 출구, 도보 약 7분", en: "Anguk Stn. Exit 2, about 7 min walk" }
-    koreanCard: "대기 등록할게요. 두 명이에요."
-    koreanCardEn: "We'd like to join the waiting list. Two people."
-    location: [37.58055, 126.98535]
-    alternative:
-      - name: { ko: "갓잇 안국점", en: "Gatit Anguk" }
-        naverMap: "https://map.naver.com/p/search/%EA%B0%93%EC%9E%87%20%EC%95%88%EA%B5%AD%EC%A0%90"
-        why:
-          ko: "대장장이에서 약 300m. 월·화 영업 여부는 확인 전."
-          en: "About 300 m away. Mon–Tue opening still to be checked."
-      - name: { ko: "일월카츠 안국점", en: "Ilwol Katsu Anguk" }
-        naverMap: "https://map.naver.com/p/search/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0%20%EC%95%88%EA%B5%AD%EC%A0%90"
-        why:
-          ko: "대장장이에서 약 370m, 돈카츠. 월·화 영업 여부는 확인 전."
-          en: "About 370 m away, for tonkatsu. Mon–Tue opening still to be checked."
-
-  - name: { ko: "뉴뉴 맨션 (북촌)", en: "nyunyu mansion, Bukchon" }
-    kind: { ko: "옷·소품 편집숍", en: "Clothes & lifestyle store" }
-    stayMin: 40
-    walkToNextMin: 40
-    scenicWalk:
-      ko: "북촌로 → 안국역 → 종로 → 청계천 → 명동성당. 약 2.5km, 11월엔 은행나무 길. 밤 도심을 천천히 걸어요."
-      en: "Bukchon-ro → Anguk → Jongno → Cheonggyecheon stream → Myeongdong Cathedral. About 2.5 km, with golden ginkgo trees in November. A slow walk through the city at night."
-    routeToNext: [[37.5776, 126.9858], [37.5768, 126.9862], [37.5703, 126.9880], [37.5689, 126.9885], [37.5660, 126.9887], [37.5640, 126.9878]]
-    walkPhotos:
-      - src: ./bukchon-myeongdong-night/street-12-ginkgo-night.jpg
-        alt: { ko: "11월 밤 북촌로의 노란 은행나무", en: "Yellow ginkgo trees on Bukchon-ro on a November night" }
-    hours: "—"
-    closed:
-      ko: "매일 영업(입구 표시). 마감 시간은 확인 중"
-      en: "Open every day (sign at the door). Closing time still being checked"
-    whatToDo:
-      ko: "3층짜리 단독 건물 편집숍. 서촌·북촌 느낌의 일상복과 파우치·수건·실내화·곱창밴드 같은 소품이 많아 '누군가의 옷방'에 들어온 기분. 3층에 계산대·택스리펀·피팅룸."
-      en: "A three-floor house turned store: easy everyday clothes plus pouches, towels, slippers, scrunchies and scarves. It feels like walking into someone's wardrobe. Checkout, tax refund and fitting rooms are on the 3rd floor."
-    tips:
-      - kind: try
-        text: { ko: "피팅룸에서 입어 보기. 안내문이 영어·한국어·일본어로 있어요.", en: "the fitting rooms: the signs are in English, Korean and Japanese." }
-      - kind: try
-        text: { ko: "곱창밴드·스카프 코너. 걷다가 목이나 손목이 허전하면 하나 사기 좋아요.", en: "the scrunchie and scarf corner, perfect for a little add-on to your outfit." }
-    photos:
-      - src: ./bukchon-myeongdong-night/nyunyu-27-exterior-night.jpg
-        alt: { ko: "밤의 뉴뉴 맨션 외관과 세로 간판", en: "nyunyu mansion at night with its vertical sign" }
-      - src: ./bukchon-myeongdong-night/nyunyu-17-aeiou-pouches.jpg
-        alt: { ko: "진열대에 놓인 파우치들", en: "Pouches on display" }
-      - src: ./bukchon-myeongdong-night/nyunyu-21-fitting-rooms.jpg
-        alt: { ko: "영어·한국어·일본어 안내문이 있는 피팅룸", en: "Fitting rooms with signs in English, Korean and Japanese" }
-    budgetKrw: 0
-    reservation: not-needed
-    foreignCard: unknown
-    englishMenu: "n/a"
-    naverMap: "https://map.naver.com/p/search/%EB%89%B4%EB%89%B4%20%EB%B6%81%EC%B4%8C"
-    nearestExit: { ko: "안국역 2번 출구, 도보 약 5분", en: "Anguk Stn. Exit 2, about 5 min walk" }
-    koreanCard: "이거 입어 봐도 돼요?"
-    koreanCardEn: "Can I try this on?"
-    location: [37.5786, 126.9852]
-    alternative:
-      name: { ko: "톤티커피 (후보)", en: "Tonti Coffee (candidate)" }
-      naverMap: "https://map.naver.com/p/search/%ED%86%A4%ED%8B%B0%EC%BB%A4%ED%94%BC"
-      why:
-        ko: "같은 북촌로의 수진 님 저장 카페. 걷기 전에 따뜻한 음료 한 잔."
-        en: "A café from our saved list on the same street: a warm drink before the walk."
-
-  - name: { ko: "명동성당", en: "Myeongdong Cathedral" }
-    kind: { ko: "랜드마크", en: "Landmark" }
-    stayMin: 20
-    walkToNextMin: 8
-    hours: "—"
-    closed:
-      ko: "밖에서 보는 곳. 2026년 11월 저녁에 둘러봄"
-      en: "Seen from outside. We walked around it on a November evening in 2026"
-    whatToDo:
-      ko: "어둑해질 때 불 켜진 성당이 가장 예쁘다. 언덕 위 마당에서 사진 찍고 명동으로 내려가기."
-      en: "Prettiest right after dark, when the cathedral is lit up. Take photos from the courtyard, then walk down into Myeongdong."
-    tips:
-      - kind: i-did
-        text: { ko: "낮에만 와 봤던 곳인데, 밤에 우연히 지나가다 반했어요.", en: "had only been here by day. Stumbled past at night and fell for it." }
-    photos:
-      - src: ./bukchon-myeongdong-night/myeongdong-28-cathedral-night.jpg
-        alt: { ko: "불 켜진 밤의 명동성당과 단풍", en: "Myeongdong Cathedral lit up at night with autumn leaves" }
-    budgetKrw: 0
-    reservation: not-needed
-    foreignCard: "yes"
-    englishMenu: "n/a"
-    naverMap: "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EC%84%B1%EB%8B%B9"
-    nearestExit: { ko: "을지로입구역(2호선) 5번 출구, 도보 약 7분", en: "Euljiro 1-ga Stn. (Line 2) Exit 5, about 7 min walk" }
-    koreanCard: "명동성당으로 가 주세요."
-    koreanCardEn: "To Myeongdong Cathedral, please. (for a taxi)"
-    location: [37.56316, 126.98716]
-    routeToNext: [[37.5636, 126.9850], [37.5626, 126.9830]]
-    alternative:
-      name: { ko: "청계천 밤 산책", en: "Cheonggyecheon stream at night" }
-      naverMap: "https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C"
-      why:
-        ko: "걸어온 길에 있는 개천 산책로. 조명이 켜져 있어 성당 대신 쉬어 가기 좋음."
-        en: "On the way here: a lit-up stream path, a nice place to slow down instead."
-
-  - name: { ko: "명동 거리 · 신세계스퀘어", en: "Myeongdong street & Shinsegae Square" }
-    kind: { ko: "야경·길거리 음식", en: "Night lights & street food" }
-    stayMin: 45
-    walkToNextMin: 0
-    hours: "17:00–24:00"
-    closed:
-      ko: "크리스마스 영상은 2026-11-06 ~ 2027-01-31 매일 17~24시. 그 밖의 기간은 확인 중"
-      en: "The Christmas show runs 6 Nov 2026 – 31 Jan 2027, daily 5pm–midnight. Other times of year still being checked"
-    whatToDo:
-      ko: "명동 메인 거리는 길거리 음식이 줄지어 있어 야시장 같은 분위기. 끝은 신세계백화점 본점 외벽 미디어 파사드 '신세계스퀘어'의 크리스마스 영상."
-      en: "The main Myeongdong street is lined with food stalls, like a night market. Finish at Shinsegae Square, the giant screen on the department store's front, for the Christmas show."
-    tips:
-      - kind: try
-        text: { ko: "길거리 음식 하나씩 나눠 먹으며 걷기.", en: "sharing a couple of street snacks as you walk." }
-    photos:
-      - src: ./bukchon-myeongdong-night/myeongdong-30-shinsegae-facade.jpg
-        alt: { ko: "빨간 리본이 나오는 신세계스퀘어 크리스마스 영상", en: "Shinsegae Square's Christmas show with a giant red ribbon" }
-    budgetKrw: 10000
-    reservation: not-needed
-    foreignCard: unknown
-    englishMenu: unknown
-    naverMap: "https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90"
-    nearestExit: { ko: "명동역(4호선) 6번 출구 또는 회현역 7번 출구", en: "Myeongdong Stn. (Line 4) Exit 6, or Hoehyeon Stn. Exit 7" }
-    koreanCard: "명동역으로 가 주세요."
-    koreanCardEn: "To Myeongdong Station, please. (for a taxi)"
-    location: [37.56098, 126.98115]
-    alternative:
-      name: { ko: "란주칼면 (후보)", en: "Lanzhou noodles (candidate)" }
-      naverMap: "https://map.naver.com/p/search/%EB%9E%80%EC%A3%BC%EC%B9%BC%EB%A9%B4"
-      why:
-        ko: "신세계 바로 앞, 수진 님 저장 식당. 길거리 음식 대신 따뜻한 국수."
-        en: "Right by Shinsegae, from our saved list: hot noodles instead of street food."
+- place: daejangjangi-pizza
+  stayMin: 75
+  whatToOrder:
+    ko: 폴치넬라 비앙카(27,000원) + 감베로니 링귀니(23,500원), 2인. 2026년 11월 가격
+    en: Pulcinella Bianca pizza (₩27,000) + Gamberoni linguine (₩23,500) for two. Prices from Nov 2026
+  tips:
+  - kind: try
+    text:
+      ko: 대기는 가게 안에서 이름을 적어요. 불렀을 때 5분 안에 없으면 다음 순서로 넘어가요.
+      en: the waiting list is inside the door. If you're not there within 5 min of being called, they move on.
+  - kind: i-did
+    text:
+      ko: 두세 번째 방문. 북촌에서 피자 하면 항상 여기가 생각나요.
+      en: came back for the second or third time. It's my go-to pizza in Bukchon.
+  budgetKrw: 50500
+  walkToNextMin: 5
+- place: nyunyu-mansion-bukchon
+  stayMin: 40
+  tips:
+  - kind: try
+    text:
+      ko: 피팅룸에서 입어 보기. 안내문이 영어·한국어·일본어로 있어요.
+      en: 'the fitting rooms: the signs are in English, Korean and Japanese.'
+  - kind: try
+    text:
+      ko: 곱창밴드·스카프 코너. 걷다가 목이나 손목이 허전하면 하나 사기 좋아요.
+      en: the scrunchie and scarf corner, perfect for a little add-on to your outfit.
+  budgetKrw: 0
+  walkToNextMin: 40
+  scenicWalk:
+    ko: 북촌로 → 안국역 → 종로 → 청계천 → 명동성당. 약 2.5km, 11월엔 은행나무 길. 밤 도심을 천천히 걸어요.
+    en: Bukchon-ro → Anguk → Jongno → Cheonggyecheon stream → Myeongdong Cathedral. About 2.5 km, with golden ginkgo trees in November. A slow walk through the city at night.
+  routeToNext: [[37.5776, 126.9858], [37.5768, 126.9862], [37.5703, 126.988], [37.5689, 126.9885], [37.566, 126.9887], [37.564, 126.9878]]
+  walkPhotos:
+  - src: ./bukchon-myeongdong-night/street-12-ginkgo-night.jpg
+    alt:
+      ko: 11월 밤 북촌로의 노란 은행나무
+      en: Yellow ginkgo trees on Bukchon-ro on a November night
+- place: myeongdong-cathedral
+  stayMin: 20
+  tips:
+  - kind: i-did
+    text:
+      ko: 낮에만 와 봤던 곳인데, 밤에 우연히 지나가다 반했어요.
+      en: had only been here by day. Stumbled past at night and fell for it.
+  budgetKrw: 0
+  walkToNextMin: 8
+  routeToNext: [[37.5636, 126.985], [37.5626, 126.983]]
+- place: myeongdong-street-shinsegae-square
+  stayMin: 45
+  tips:
+  - kind: try
+    text:
+      ko: 길거리 음식 하나씩 나눠 먹으며 걷기.
+      en: sharing a couple of street snacks as you walk.
+  budgetKrw: 10000
+  walkToNextMin: 0

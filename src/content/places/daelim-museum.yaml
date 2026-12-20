@@ -1,0 +1,36 @@
+# 장소 정보 (코스 seochon-bukchon에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 대림미술관
+  en: Daelim Museum
+kind:
+  ko: 미술관
+  en: Art museum
+neighborhood:
+  ko: 서촌
+  en: Seochon
+about:
+  ko: 평소 유료인 미술관이 개관 30주년 소장품전 《DCF Collection》을 무료로 연다(2027년 5월 30일까지). 피카소부터 백남준까지. 매표소에서 현장 발권.
+  en: 'Usually ticketed, now free until 30 May 2027: the ''DCF Collection'' show, Picasso to Nam June Paik in one compact museum. Get your ticket at the desk.'
+hours: 11:00–18:00
+closed:
+  ko: 월요일 휴무
+  en: Closed Mondays
+reservation: not-needed
+foreignCard: 'yes'
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EB%8C%80%EB%A6%BC%EB%AF%B8%EC%88%A0%EA%B4%80
+nearestExit:
+  ko: 경복궁역(3호선) 3번 출구, 도보 7분
+  en: Gyeongbokgung Stn. (Line 3) Exit 3, 7 min walk
+location: [37.5775, 126.9734]
+koreanCard: 무료 전시 표 한 장 주세요.
+koreanCardEn: One ticket for the free exhibition, please.
+alternative:
+  name:
+    ko: 국립현대미술관 서울
+    en: MMCA Seoul
+  naverMap: https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%9C%EC%9A%B8
+  why:
+    ko: 산책 길 끝(삼청동 입구)에 있어서 동선이 그대로 이어짐.
+    en: Sits right where the walk ends, so the route still works.
+checkedOn: 2026-12-20

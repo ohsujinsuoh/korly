@@ -1,9 +1,9 @@
 // 코스 지도용 데이터: 장소 위치와 걷는 길(구간별). 그리는 일은 components/RouteMap.astro가 합니다.
-import type { CourseData } from './course';
+import type { ResolvedCourse } from './course';
 
 type LatLng = [number, number];
 
-export function routeMapData(c: CourseData) {
+export function routeMapData(c: ResolvedCourse) {
   if (!c.stops.every((s) => s.location)) return null; // 좌표가 다 있어야 지도 표시
   const at = (i: number) => c.stops[i].location as LatLng;
   return {

@@ -1,0 +1,36 @@
+# 장소 정보 (코스 seochon-bukchon에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 경희궁·서울역사박물관
+  en: Gyeonghuigung Palace & Seoul Museum of History
+kind:
+  ko: 궁궐·박물관
+  en: Palace & museum
+neighborhood:
+  ko: 서촌
+  en: Seochon
+about:
+  ko: 경복궁보다 훨씬 한적한 궁. 바로 옆 무료 박물관에서 서울이 어떻게 변해왔는지 본다.
+  en: The palace most tourists skip, so it's quiet. The free museum next door shows how Seoul grew.
+hours: 09:00–18:00
+closed:
+  ko: 월요일(공휴일이면 개방)·1월 1일 휴무. 박물관은 금요일 21시까지
+  en: Closed Mondays (open on public holidays) and Jan 1. Museum open until 9pm on Fridays
+reservation: not-needed
+foreignCard: 'yes'
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EA%B6%81
+nearestExit:
+  ko: 서대문역 4번 출구, 도보 6분
+  en: Seodaemun Stn. Exit 4, 6 min walk
+location: [37.5709, 126.9693]
+koreanCard: 경희궁으로 가 주세요.
+koreanCardEn: To Gyeonghuigung Palace, please. (for a taxi)
+alternative:
+  name:
+    ko: 돈의문박물관마을
+    en: Donuimun Museum Village
+  naverMap: https://map.naver.com/p/search/%EB%8F%88%EC%9D%98%EB%AC%B8%EB%B0%95%EB%AC%BC%EA%B4%80%EB%A7%88%EC%9D%84
+  why:
+    ko: 걸어서 몇 분 거리. 옛 골목을 재현한 무료 마을이라 궁궐 대신 사진 찍기 좋음.
+    en: A few minutes' walk away. A free recreated old-Seoul alley, great for photos instead.
+checkedOn: 2026-12-20

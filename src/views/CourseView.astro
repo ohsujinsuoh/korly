@@ -12,11 +12,11 @@ import StopCard from '../components/StopCard.astro';
 import KoreanCardOverlay from '../components/KoreanCardOverlay.astro';
 import { SITE } from '../config/site';
 import { UI, type Lang } from '../i18n/ui';
-import { schedule, fmtDate, fmtVisit, type Course } from '../lib/course';
+import { schedule, fmtDate, fmtVisit, resolveCourse, type Course } from '../lib/course';
 import { aboutPath } from '../lib/paths';
 interface Props { course: Course; lang: Lang }
 const { course, lang } = Astro.props;
-const c = course.data;
+const c = await resolveCourse(course.data);
 const t = UI[lang];
 const times = schedule(c.startTime, c.stops);
 const ogImage = c.cover ? (await getImage({ src: c.cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src : undefined;

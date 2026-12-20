@@ -1,0 +1,50 @@
+# 장소 정보 (코스 bukchon-myeongdong-night에서 옮김, 2026-12-20). 여러 코스가 이 파일을 함께 씁니다.
+name:
+  ko: 뉴뉴 맨션 (북촌)
+  en: nyunyu mansion, Bukchon
+kind:
+  ko: 옷·소품 편집숍
+  en: Clothes & lifestyle store
+neighborhood:
+  ko: 북촌
+  en: Bukchon
+about:
+  ko: 3층짜리 단독 건물 편집숍. 서촌·북촌 느낌의 일상복과 파우치·수건·실내화·곱창밴드 같은 소품이 많아 '누군가의 옷방'에 들어온 기분. 3층에 계산대·택스리펀·피팅룸.
+  en: 'A three-floor house turned store: easy everyday clothes plus pouches, towels, slippers, scrunchies and scarves. It feels like walking into someone''s wardrobe. Checkout, tax refund and fitting rooms
+    are on the 3rd floor.'
+hours: —
+closed:
+  ko: 매일 영업(입구 표시). 마감 시간은 확인 중
+  en: Open every day (sign at the door). Closing time still being checked
+reservation: not-needed
+foreignCard: unknown
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EB%89%B4%EB%89%B4%20%EB%B6%81%EC%B4%8C
+nearestExit:
+  ko: 안국역 2번 출구, 도보 약 5분
+  en: Anguk Stn. Exit 2, about 5 min walk
+location: [37.5786, 126.9852]
+koreanCard: 이거 입어 봐도 돼요?
+koreanCardEn: Can I try this on?
+alternative:
+  name:
+    ko: 톤티커피 (후보)
+    en: Tonti Coffee (candidate)
+  naverMap: https://map.naver.com/p/search/%ED%86%A4%ED%8B%B0%EC%BB%A4%ED%94%BC
+  why:
+    ko: 같은 북촌로의 수진 님 저장 카페. 걷기 전에 따뜻한 음료 한 잔.
+    en: 'A café from our saved list on the same street: a warm drink before the walk.'
+photos:
+- src: ./nyunyu-mansion-bukchon/nyunyu-27-exterior-night.jpg
+  alt:
+    ko: 밤의 뉴뉴 맨션 외관과 세로 간판
+    en: nyunyu mansion at night with its vertical sign
+- src: ./nyunyu-mansion-bukchon/nyunyu-17-aeiou-pouches.jpg
+  alt:
+    ko: 진열대에 놓인 파우치들
+    en: Pouches on display
+- src: ./nyunyu-mansion-bukchon/nyunyu-21-fitting-rooms.jpg
+  alt:
+    ko: 영어·한국어·일본어 안내문이 있는 피팅룸
+    en: Fitting rooms with signs in English, Korean and Japanese
+checkedOn: 2026-12-20
