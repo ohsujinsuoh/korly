@@ -10,7 +10,7 @@ import { isVisible, byNewest } from '../lib/course';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI[lang];
-const courses = (await getCollection('courses', isVisible)).sort(byNewest);
+const courses = (await getCollection('courses', isVisible(lang))).sort(byNewest);
 const categories = CATEGORIES.filter((cat) => courses.some((c) => c.data.category === cat));
 ---
 <Base lang={lang} title={`${SITE.name} — ${t.heroEyebrow}`} description={t.heroBody}>

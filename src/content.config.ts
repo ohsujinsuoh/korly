@@ -87,7 +87,8 @@ const courses = defineCollection({
         startPoint: text, // 시작 지하철역·출구
         checkedOn: z.coerce.date(), // 원격 확인 날짜
         testedInPerson: z.boolean().default(false), // 직접 방문했을 때만 true
-        visitedOn: z.coerce.date().optional(), // 직접 방문한 날짜
+        // 직접 방문한 날짜. 날짜를 모르면 '2026-11'처럼 월까지만 (화면에도 월까지만 표시)
+        visitedOn: z.union([z.date(), z.string().regex(/^\d{4}-\d{2}$/)]).optional(),
         sources: text, // 어떤 한국어 자료를 봤는지 (실제 수치만). 기록용, 화면에는 안 보임
         budgetPeople: z.number().int().min(1).default(1), // 예산이 몇 명 기준인지 (예: 케이크 2개·커피 2개 = 2)
         cover: photoSchema(image).optional(), // 대표 사진: 첫 화면 카드·공유 미리보기
@@ -97,8 +98,10 @@ const courses = defineCollection({
         const { move, total } = courseTotals(c.stops);
         if (total < 180 || total > 300) ctx.addIssue({ code: 'custom', message: `총 소요 ${total}분: 3~5시간(180~300분)이어야 합니다` });
         if (move > total * 0.2) ctx.addIssue({ code: 'custom', message: `이동 ${move}분이 전체의 20%를 넘습니다` });
-        if (c.stops.some((s) => s.scenicWalk) && c.category !== 'Walk & Views')
-          ctx.addIssue({ code: 'custom', message: "scenicWalk(구경하며 걷기)는 'Walk & Views' 코스에서만 쓸 수 있습니다" });
+        // 구경하며 걷기: 산책·풍경 코스는 제한 없음, 다른 분류는 전체의 25%까지 (12-20 북촌→명동 코스부터)
+        const { scenic } = courseTotals(c.stops);
+        if (c.category !== 'Walk & Views' && scenic > total * 0.25)
+          ctx.addIssue({ code: 'custom', message: `구경하며 걷기 ${scenic}분이 전체의 25%를 넘습니다 (산책·풍경 코스가 아니면 25%까지)` });
         if (c.stops.some((s) => s.scenicWalk && s.walkToNextMin === 0))
           ctx.addIssue({ code: 'custom', message: 'scenicWalk가 있으면 walkToNextMin이 0보다 커야 합니다' });
         if (!c.testedInPerson && c.stops.some((s) => s.tips.some((x) => x.kind === 'i-did')))

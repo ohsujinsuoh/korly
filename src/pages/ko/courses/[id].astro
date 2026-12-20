@@ -2,6 +2,6 @@
 // 수진 님 검토용 한국어 미리보기 (검색 제외, 링크 없음)
 import CourseView from '../../../views/CourseView.astro';
 import { coursePaths } from '../../../lib/course';
-export const getStaticPaths = coursePaths;
+export const getStaticPaths = () => coursePaths('ko');
 ---
 <CourseView course={Astro.props.course} lang="ko" />
