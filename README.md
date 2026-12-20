@@ -5,13 +5,13 @@
 기준 문서: 프로젝트 파일 `docs/project-brief.md`
 
 ## 코스 추가 방법
-1. `src/content/courses/sample-seongsu.yaml`을 복사해 새 이름으로 저장 (파일 이름 = 주소, 예: `euljiro-food.yaml` → `/courses/euljiro-food/`)
-2. 내용을 채우고 `status: draft`로 둡니다 (공개 안 됨). 문장은 모두 `ko`(원본)·`en`(공개용) 짝으로 씁니다
-   - 한국어 미리보기: `/korly/ko/` (검색·측정 제외). 수진 님은 여기서 보고 고칠 점을 알려 주면 됩니다
-3. 검증이 끝나면 `status: published`로 바꿔 main에 올리면 자동 배포
+1. 장소: 새 장소는 `src/content/places/`에 파일 1개로 추가 (예: `patisserie-decide.yaml` 복사). 이미 있는 장소는 그대로 씀
+2. 코스: `src/content/courses/seochon-bukchon.yaml`을 복사해 새 이름으로 저장 (파일 이름 = 주소). `stops`에 `place: 장소파일이름`과 머무는 시간·할 것을 적음
+3. `status: draft`로 두면 공개 영어 사이트엔 안 보이고, 한국어 미리보기(`/korly/ko/`)에만 "초안"으로 보입니다. 문장은 모두 `ko`·`en` 짝
+4. 검증이 끝나면 `status: published`로 바꿔 main에 올리면 자동 배포
 
 ## 사진 넣기 (직접 찍은 사진)
-1. 코스 파일 옆에 같은 이름의 폴더를 만들고 JPG를 넣습니다. 예: `src/content/courses/seochon/cover.jpg`
+1. 장소 사진은 장소 파일 옆 같은 이름 폴더(`src/content/places/<장소>/`), 표지·가는 길 사진은 코스 파일 옆 같은 이름 폴더에 JPG를 넣습니다
 2. 코스 파일에 적습니다
    - 대표 사진: `cover: { src: ./seochon/cover.jpg, alt: "설명" }` (첫 화면 카드, 공유 미리보기에 사용)
    - 장소 사진: 장소마다 `photos:` 최대 3장, 각각 `src`, `alt`
