@@ -26,6 +26,15 @@ visitedOn: 2026-12-01
 sources:
   ko: "수진 님 직접 방문(2026-12-01). 서울시 미디어허브 2건(경희궁, 서울역사박물관), 카카오맵 영업시간(2026-12-20), 영어 방문기 2건."
   en: "Walked in person on 2026-12-01. Plus 2 Seoul city guides (palace, museum), Kakao Map hours (checked 2026-12-20) and 2 English visitor posts."
+cover:
+  src: ./seochon-bukchon/walk2-bugaksan.jpg
+  alt: { ko: "청와대 앞길에서 본 북악산과 파란 하늘", en: "Bugaksan mountain and a blue winter sky from the road in front of the Blue House" }
+# 지도 기준점(좌표는 지도용 근사값)
+mapLandmarks:
+  - { name: { ko: 서대문역, en: Seodaemun Stn. }, at: [37.5658, 126.9667] }
+  - { name: { ko: 경복궁역, en: Gyeongbokgung Stn. }, at: [37.5757, 126.9735], labelSide: left }
+  - { name: { ko: 경복궁, en: Gyeongbokgung Palace }, at: [37.5795, 126.9769], area: [[37.5832, 126.9742], [37.5758, 126.9797]] }
+  - { name: { ko: 안국역, en: Anguk Stn. }, at: [37.5763, 126.9855] }
 
 stops:
   - name: { ko: "경희궁·서울역사박물관", en: "Gyeonghuigung Palace & Seoul Museum of History" }
@@ -46,6 +55,13 @@ stops:
     naverMap: "https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EA%B6%81"
     nearestExit: { ko: "서대문역 4번 출구, 도보 6분", en: "Seodaemun Stn. Exit 4, 6 min walk" }
     koreanCard: "경희궁으로 가 주세요."
+    location: [37.5708, 126.9695]
+    routeToNext: [[37.5726, 126.9706], [37.5742, 126.9716], [37.5752, 126.9727]]
+    walkPhotos:
+      - src: ./seochon-bukchon/walk1-alley.jpg
+        alt: { ko: "서울역사박물관에서 경희궁2길로 가는 조용한 골목", en: "A quiet side street from the history museum towards Gyeonghuigung 2-gil" }
+      - src: ./seochon-bukchon/walk1-building.jpg
+        alt: { ko: "대림미술관 가는 길에 보이는 유리 빌딩들", en: "Glass towers on the walk to Daelim Museum" }
     koreanCardEn: "To Gyeonghuigung Palace, please. (for a taxi)"
     alternative:
       name: { ko: "돈의문박물관마을", en: "Donuimun Museum Village" }
@@ -73,6 +89,11 @@ stops:
     naverMap: "https://map.naver.com/p/search/%EB%8C%80%EB%A6%BC%EB%AF%B8%EC%88%A0%EA%B4%80"
     nearestExit: { ko: "경복궁역(3호선) 3번 출구, 도보 7분", en: "Gyeongbokgung Stn. (Line 3) Exit 3, 7 min walk" }
     koreanCard: "무료 전시 표 한 장 주세요."
+    location: [37.5765, 126.9729]
+    routeToNext: [[37.5800, 126.9737], [37.5836, 126.9744], [37.5832, 126.9790], [37.5815, 126.9808]]
+    walkPhotos:
+      - src: ./seochon-bukchon/walk2-knitted-tree.jpg
+        alt: { ko: "뜨개 옷을 입은 가로수 (빨간 우체통 무늬)", en: "A street tree wearing a knitted red postbox sweater" }
     koreanCardEn: "One ticket for the free exhibition, please."
     alternative:
       name: { ko: "국립현대미술관 서울", en: "MMCA Seoul" }
@@ -102,6 +123,8 @@ stops:
     naverMap: "https://map.naver.com/p/search/%ED%8C%8C%ED%8B%B0%EC%8A%A4%EB%A6%AC%20%EB%8D%B0%EC%8B%9C%EB%8D%B0"
     nearestExit: { ko: "안국역(3호선) 1번 출구, 도보 11분", en: "Anguk Stn. (Line 3) Exit 1, 11 min walk" }
     koreanCard: "백설 하나 포장해 주세요."
+    location: [37.5800, 126.9808]
+    routeToNext: [[37.5785, 126.9812]]
     koreanCardEn: "One Baekseol to go, please."
     alternative:
       name: { ko: "콤포타블 안국", en: "Comfortable Anguk" }
@@ -117,8 +140,8 @@ stops:
     hours: "—"
     closed: { ko: "연중 개방 (2026-12-01 방문 때 열려 있었음)", en: "Open year-round (open when we visited on 1 Dec 2026)" }
     whatToDo:
-      ko: "넓은 잔디 광장에서 해 진 뒤 북촌 쪽 불빛 보며 마무리하고 안국역으로. 동쪽은 공사 중이라 일부 막혀 있을 수 있음."
-      en: "Finish on the wide lawn with Bukchon lights after dark, then walk to Anguk. The east side may be fenced off for construction."
+      ko: "넓은 잔디 광장에서 해 진 뒤 북촌 쪽 불빛 보며 마무리하고 안국역으로. 시기마다 다른 야외 전시가 열리고, 동쪽은 공사 중이라 일부 막혀 있을 수 있음."
+      en: "Finish on the wide lawn with Bukchon lights after dark, then walk to Anguk. There is usually an outdoor art show that changes through the year; the east side may be fenced off for construction."
     budgetKrw: 0
     reservation: not-needed
     foreignCard: "yes"
@@ -126,6 +149,10 @@ stops:
     naverMap: "https://map.naver.com/p/search/%EC%97%B4%EB%A6%B0%EC%86%A1%ED%98%84%20%EB%85%B9%EC%A7%80%EA%B4%91%EC%9E%A5"
     nearestExit: { ko: "안국역 1번 출구, 도보 3분", en: "Anguk Stn. Exit 1, 3 min walk" }
     koreanCard: "안국역으로 가 주세요."
+    location: [37.5770, 126.9818]
+    photos:
+      - src: ./seochon-bukchon/stop4-songhyeon.jpg
+        alt: { ko: "송현녹지광장 잔디밭의 은색 나무 조각 (전시는 시기마다 바뀜)", en: "A silver tree sculpture on the Songhyeon lawn (the art changes through the year)" }
     koreanCardEn: "To Anguk Station, please. (for a taxi)"
     alternative:
       name: { ko: "북촌 계동길", en: "Gyedong-gil, Bukchon" }

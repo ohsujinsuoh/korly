@@ -1,0 +1,51 @@
+---
+// 코스 동선 지도 (도식). 장소 번호를 누르면 해당 장소로 이동.
+import { UI, type Lang } from '../i18n/ui';
+import { routeMap } from '../lib/map';
+import type { CourseData } from '../lib/course';
+interface Props { c: CourseData; lang: Lang }
+const { c, lang } = Astro.props;
+const t = UI[lang];
+const m = routeMap(c);
+---
+{m && (
+  <figure class="routemap">
+    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={t.routeMapLabel}>
+      {m.landmarks.map((l) => l.area ? (
+        <g class="area">
+          <rect x={l.area.x} y={l.area.y} width={l.area.w} height={l.area.h} rx="3" />
+          <text x={l.x} y={l.y + 4}>{l.name[lang]}</text>
+        </g>
+      ) : (
+        <g class="lm">
+          <rect x={l.x - 3} y={l.y - 3} width="6" height="6" />
+          <text x={l.labelLeft ? l.x - 7 : l.x + 7} y={l.y + 4} text-anchor={l.labelLeft ? 'end' : 'start'}>{l.name[lang]}</text>
+        </g>
+      ))}
+      {m.legs.map((leg) => <path class:list={['leg', { scenic: leg.scenic }]} d={leg.d} />)}
+      {m.stops.map((p, i) => (
+        <a href={`#stop-${i + 1}`}>
+          <circle cx={p.x} cy={p.y} r="11" />
+          <text class="n" x={p.x} y={p.y + 4.5}>{i + 1}</text>
+        </a>
+      ))}
+    </svg>
+    <figcaption><span class="key scenic"></span>{t.scenicWalk} <span class="key"></span>{t.walkLeg}</figcaption>
+  </figure>
+)}
+<style>
+  .routemap { margin: 0 0 20px; background: var(--paper-2); border: 1px solid var(--line); padding: 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .lm rect { fill: var(--muted); }
+  .area rect { fill: var(--accent-soft); }
+  .area text { font: italic 600 12px var(--serif); fill: var(--accent); text-anchor: middle; }
+  .lm text { font: 500 11px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--paper-2); stroke-width: 3px; }
+  .leg { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; stroke-linejoin: round; }
+  .leg.scenic { stroke-width: 5; stroke-dasharray: none; opacity: 0.85; }
+  circle { fill: var(--ink); stroke: var(--paper-2); stroke-width: 2; }
+  .n { font: 600 13px var(--serif); fill: var(--paper-2); text-anchor: middle; }
+  figcaption { font-size: 12px; color: var(--muted); padding: 6px 2px 0; display: flex; align-items: center; gap: 6px; }
+  .key { display: inline-block; width: 22px; border-top: 2.5px dotted var(--accent); }
+  .key.scenic { border-top: 5px solid var(--accent); margin-right: 0; }
+  .key:not(.scenic) { margin-left: 10px; }
+</style>

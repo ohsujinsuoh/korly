@@ -45,6 +45,18 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
     <p>{s.alternative.why[lang]}</p>
     <a class="btn" href={s.alternative.naverMap} target="_blank" rel="noopener" {...ev(EVENTS.planBMap)}>{t.planBMap}</a>
   </details>
+
+  {(s.scenicWalk || s.walkPhotos.length > 0) && (
+    <div class:list={['way', { scenic: s.scenicWalk }]}>
+      <p class="label">{s.scenicWalk ? t.scenicWalk : t.onTheWay} · {s.walkToNextMin} {t.min}</p>
+      {s.scenicWalk && <p class="waytext">{s.scenicWalk[lang]}</p>}
+      {s.walkPhotos.length > 0 && (
+        <div class:list={['photos', { multi: s.walkPhotos.length > 1 }]}>
+          {s.walkPhotos.map((p) => <PhotoFigure photo={p} lang={lang} widths={[400, 800, 1200]} sizes="(max-width: 560px) 88vw, 520px" />)}
+        </div>
+      )}
+    </div>
+  )}
 </section>
 <style>
   .stop { margin-top: 36px; padding-top: 18px; border-top: 3px solid var(--ink); scroll-margin-top: 72px; }
@@ -55,6 +67,10 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   .photos { margin: 14px 0; }
   .multi { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter)); scrollbar-width: none; }
   .multi > :global(figure) { flex: 0 0 82%; scroll-snap-align: start; }
+  .way { margin-top: 24px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .way .label { margin: 0 0 6px; }
+  .scenic .label { color: var(--accent); }
+  .waytext { margin: 0 0 12px; }
   .todo { margin: 14px 0 12px; }
   .order { margin: 0 0 16px; padding: 12px 14px; background: var(--accent-soft); }
   .order b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }

@@ -7,6 +7,7 @@ import PhotoFigure from '../components/PhotoFigure.astro';
 import CourseFacts from '../components/CourseFacts.astro';
 import ShareActions from '../components/ShareActions.astro';
 import Timeline from '../components/Timeline.astro';
+import RouteMap from '../components/RouteMap.astro';
 import StopCard from '../components/StopCard.astro';
 import KoreanCardOverlay from '../components/KoreanCardOverlay.astro';
 import { SITE } from '../config/site';
@@ -33,6 +34,7 @@ const ogImage = c.cover ? (await getImage({ src: c.cover.src, width: 1200, heigh
 
   <section>
     <h2 class="sec">{t.timeline}</h2>
+    <RouteMap c={c} lang={lang} />
     <Timeline c={c} lang={lang} />
   </section>
 

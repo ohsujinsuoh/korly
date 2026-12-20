@@ -11,6 +11,9 @@ import { courseTotals } from './lib/minutes';
 // 한쪽이라도 비면 빌드 실패 → 번역 누락이 공개되지 않습니다.
 const text = z.object({ ko: z.string().min(1), en: z.string().min(1) });
 
+// 지도 좌표 [위도, 경도]. 네이버지도에서 장소를 길게 눌러 나오는 값을 그대로 씁니다.
+const latLng = z.tuple([z.number().min(33).max(39), z.number().min(124).max(132)]);
+
 const naverMap = z.string().url().refine((u) => /naver\.(me|com)/.test(u), {
   message: '지도 링크는 네이버지도(naver.me 또는 map.naver.com)여야 합니다',
 });
@@ -55,6 +58,9 @@ const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
       koreanCardEn: z.string(), // 그 문장의 영어 뜻
       alternative: z.object({ name: text, naverMap, why: text }), // 문 닫았을 때 대안 1곳 (필수)
       photos: z.array(photo).max(3).default([]), // 장소별 최대 3장
+      location: latLng.optional(), // 코스 지도에 찍을 위치 (모든 장소에 있어야 지도가 보임)
+      routeToNext: z.array(latLng).default([]), // 다음 장소까지 실제로 걷는 길의 꺾이는 지점들
+      walkPhotos: z.array(photo).max(3).default([]), // 다음 장소 가는 길 사진
     })
     .refine((s) => s.reservation === 'not-needed' || Boolean(s.reservationLink), {
       message: '예약이 필요/권장이면 reservationLink가 필요합니다',
@@ -80,6 +86,8 @@ const courses = defineCollection({
         visitedOn: z.coerce.date().optional(), // 직접 방문한 날짜
         sources: text, // 어떤 한국어 자료를 봤는지 (실제 수치만)
         cover: photoSchema(image).optional(), // 대표 사진: 첫 화면 카드·공유 미리보기
+        // 지도에서 위치 감을 잡는 기준점. at = 점(역), area = 영역(궁궐·공원, [북서쪽 끝, 남동쪽 끝])
+        mapLandmarks: z.array(z.object({ name: text, at: latLng, area: z.tuple([latLng, latLng]).optional(), labelSide: z.enum(['left', 'right']).optional() })).default([]),
         stops: z.array(stopSchema(photoSchema(image))).min(3).max(4),
       })
       .superRefine((c, ctx) => {
