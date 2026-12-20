@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 
-const ROOT = 'src/content/courses';
+const ROOT = 'src/content'; // 코스·장소 사진 모두
 const EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const check = process.argv.includes('--check');
 

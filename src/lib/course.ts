@@ -62,5 +62,5 @@ export async function coursePaths(lang: Lang) {
 }
 
 // 방문일: 날짜면 일까지, '2026-11'처럼 월만 있으면 월까지
-export const fmtVisit = (v: Date | string, lang: Lang) =>
-  typeof v === 'string' ? fmtMonth(new Date(`${v}-15T00:00:00+09:00`), lang) : fmtDate(v, lang);
+// 직접 방문은 월까지만 표시 (공개 운영 정책 2)
+export const fmtVisit = (v: string, lang: Lang) => fmtMonth(new Date(`${v}-15T00:00:00+09:00`), lang);

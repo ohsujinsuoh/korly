@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/photos.mjs --check",
+    "prebuild": "node scripts/photos.mjs --check && node scripts/check-public.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "photos": "node scripts/photos.mjs",
-    "photos:check": "node scripts/photos.mjs --check"
+    "photos:check": "node scripts/photos.mjs --check",
+    "postbuild": "node scripts/check-public.mjs --dist",
+    "check:public": "node scripts/check-public.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2",

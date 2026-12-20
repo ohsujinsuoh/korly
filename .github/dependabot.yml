@@ -1,0 +1,12 @@
+# 공개 운영 정책 8: 부품 업데이트를 월 1회 자동 제안 (PR로 올라오면 확인 후 합치기)
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

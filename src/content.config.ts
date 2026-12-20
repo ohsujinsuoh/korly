@@ -107,7 +107,7 @@ const courses = defineCollection({
         checkedOn: z.coerce.date(), // 원격 확인 날짜
         testedInPerson: z.boolean().default(false), // 직접 방문했을 때만 true
         // 직접 방문한 날짜. 날짜를 모르면 '2026-11'처럼 월까지만 (화면에도 월까지만 표시)
-        visitedOn: z.union([z.date(), z.string().regex(/^\d{4}-\d{2}$/)]).optional(),
+        visitedOn: z.string().regex(/^\d{4}-\d{2}$/, '방문 날짜는 월까지만 (예: 2026-12)').optional(), // 공개 운영 정책 2: 정확한 날짜는 적지 않음
         sources: text, // 어떤 한국어 자료를 봤는지 (실제 수치만). 기록용, 화면에는 안 보임
         budgetPeople: z.number().int().min(1).default(1), // 예산이 몇 명 기준인지 (예: 케이크 2개·커피 2개 = 2)
         cover: photoSchema(image).optional(), // 대표 사진: 첫 화면 카드·공유 미리보기

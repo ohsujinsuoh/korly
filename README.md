@@ -18,6 +18,7 @@
    - 직접 찍은 사진은 `source: own`(기본값). 남의 사진은 `source: permitted` + `credit` + `permissionNote` 필수
 3. `npm run photos` 실행: 방향 보정, 긴 변 2400px로 축소, **위치정보(GPS) 등 메타데이터 제거**
    - 저장소가 공개라서 필수입니다. 안 하면 빌드가 실패합니다(`photos:check`)
+   - 빌드 전후로 `check-public`이 개인정보·비밀값·외부 주소도 검사합니다 (CLAUDE.md "공개 운영 정책")
    - 아이폰 HEIC는 지원하지 않으니 JPG로 내보내 주세요
 4. 웹에는 자동으로 휴대폰 크기별 WebP로 변환돼 올라갑니다
 
