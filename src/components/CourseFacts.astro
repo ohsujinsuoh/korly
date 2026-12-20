@@ -11,7 +11,7 @@ const tot = courseTotals(c.stops);
   <div><dt class="label">{t.time}</dt><dd>{hoursLabel(tot.total, lang)}</dd></div>
   <div><dt class="label">{t.start}</dt><dd>{c.startTime}–{addMin(c.startTime, tot.total)}</dd></div>
   <div><dt class="label">{t.budget}</dt><dd>~{krw(tot.budget)}</dd></div>
-  <div><dt class="label">{t.walking}</dt><dd>{tot.move} {t.walkingTotal}</dd></div>
+  <div><dt class="label">{t.walking}</dt><dd>{tot.walk} {t.walkingTotal}</dd></div>
   <div class="wide"><dt class="label">{t.startAt}</dt><dd>{c.startPoint[lang]}</dd></div>
   <div class="wide"><dt class="label">{t.bestDays}</dt><dd>{c.bestDays[lang]}</dd></div>
 </dl>

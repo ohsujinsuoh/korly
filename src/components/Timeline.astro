@@ -12,7 +12,8 @@ const end = addMin(c.startTime, courseTotals(c.stops).total);
   {c.stops.map((s, i) => (
     <>
       <li><a href={`#stop-${i + 1}`}><span class="tm">{times[i].start}</span><span><b>{s.name[lang]}</b> · {s.stayMin} {t.min}</span></a></li>
-      {s.walkToNextMin > 0 && <li class="walk"><span class="tm"></span><span>🚶 {s.walkToNextMin} {t.minWalk}</span></li>}
+      {s.walkToNextMin > 0 && !s.scenicWalk && <li class="walk"><span class="tm"></span><span>🚶 {s.walkToNextMin} {t.minWalk}</span></li>}
+      {s.scenicWalk && <li class="walk scenic"><span class="tm">{times[i].end}</span><span><b>{t.scenicWalk}</b> · {s.walkToNextMin} {t.min}<br />{s.scenicWalk[lang]}</span></li>}
     </>
   ))}
   <li class="end"><span class="tm">{end}</span><span>{t.done}</span></li>
@@ -22,5 +23,8 @@ const end = addMin(c.startTime, courseTotals(c.stops).total);
   li > a, .walk, .end { display: flex; gap: 14px; padding: 8px 0; text-decoration: none; }
   .tm { width: 52px; flex: none; font-family: var(--serif); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .walk { color: var(--muted); font-size: 13px; padding: 0; }
+  .scenic { color: var(--ink); font-size: 15px; padding: 8px 0; }
+  .scenic .tm { font-size: 17px; }
+  .scenic b { color: var(--accent); }
   .end { color: var(--muted); border-top: 1px dashed var(--line); margin-top: 4px; }
 </style>

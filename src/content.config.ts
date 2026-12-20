@@ -37,6 +37,9 @@ const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
       kind: text, // 카페, 편집숍 등
       stayMin: z.number().int().positive(),
       walkToNextMin: z.number().int().min(0).default(0), // 마지막 장소는 0
+      // 다음 장소까지 걷는 길 자체가 구경거리일 때 그 길 설명. '산책·풍경' 코스에서만 허용.
+      // 있으면 그 걷기는 이동 20% 계산에서 빠지고 활동으로 셉니다 (2026-12-20 서촌~북촌 코스부터).
+      scenicWalk: text.optional(),
       hours: z.string(), // "11:00–21:00"
       closed: text, // "월요일 휴무" / "Mondays"
       whatToDo: text,
@@ -44,8 +47,8 @@ const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
       budgetKrw: z.number().int().min(0),
       reservation: z.enum(['not-needed', 'recommended', 'required']),
       reservationLink: z.string().url().optional(),
-      foreignCard: z.enum(['yes', 'no', 'cash-only']),
-      englishMenu: z.enum(['yes', 'partial', 'no', 'n/a']),
+      foreignCard: z.enum(['yes', 'no', 'cash-only', 'unknown']), // unknown = 아직 확인 못 함(화면에 그대로 표시)
+      englishMenu: z.enum(['yes', 'partial', 'no', 'n/a', 'unknown']),
       naverMap,
       nearestExit: text,
       koreanCard: z.string(), // 직원·택시 기사에게 보여줄 한글 문장
@@ -83,6 +86,10 @@ const courses = defineCollection({
         const { move, total } = courseTotals(c.stops);
         if (total < 180 || total > 300) ctx.addIssue({ code: 'custom', message: `총 소요 ${total}분: 3~5시간(180~300분)이어야 합니다` });
         if (move > total * 0.2) ctx.addIssue({ code: 'custom', message: `이동 ${move}분이 전체의 20%를 넘습니다` });
+        if (c.stops.some((s) => s.scenicWalk) && c.category !== 'Walk & Views')
+          ctx.addIssue({ code: 'custom', message: "scenicWalk(구경하며 걷기)는 'Walk & Views' 코스에서만 쓸 수 있습니다" });
+        if (c.stops.some((s) => s.scenicWalk && s.walkToNextMin === 0))
+          ctx.addIssue({ code: 'custom', message: 'scenicWalk가 있으면 walkToNextMin이 0보다 커야 합니다' });
         if (c.testedInPerson && !c.visitedOn) ctx.addIssue({ code: 'custom', message: 'testedInPerson이면 visitedOn(방문 날짜)이 필요합니다' });
       }),
 });

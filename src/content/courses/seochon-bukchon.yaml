@@ -1,0 +1,134 @@
+# 서촌~북촌 산책 코스. 수진 님이 2026-12-01(화)에 직접 다녀온 동선 기반.
+# 원격 확인 2026-12-20. 확인 못 한 항목은 아래 주석 "미확인"에 적어 둡니다.
+#  - 미확인: 파티스리 데시데 휴무일(자료마다 월 / 화·수로 다름), 해외카드, 영어메뉴, 가격
+#  - 미확인: 대안 장소(돈의문박물관마을, 국립현대미술관 서울, 콤포타블 안국, 북촌 계동길) 영업시간
+status: published
+title:
+  ko: "서촌에서 북촌까지: 궁궐, 미술관, 그리고 해 질 녘 산책"
+  en: "Seochon to Bukchon: a palace, a gallery & a golden-hour walk"
+hook:
+  ko: "조용한 궁궐에서 시작해 무료 전시를 보고, 청와대 앞길을 걸어 삼청동 디저트로 마무리하는 겨울 오후."
+  en: "Start at a quiet palace, see a free gallery show, walk past the Blue House to a Samcheong-dong dessert stop."
+neighborhood: { ko: "서촌·북촌", en: "Seochon & Bukchon" }
+category: Walk & Views
+mood: [Slow & Quiet]
+startTime: "14:00"
+bestDays:
+  ko: "목~일 추천. 경희궁·박물관·대림미술관은 월요일 휴무, 디저트 가게는 화·수 휴무라는 자료가 있음"
+  en: "Thu–Sun is safest. The palace, museum and gallery close on Mondays; the dessert shop may close Tue–Wed"
+startPoint:
+  ko: "서대문역(5호선) 4번 출구"
+  en: "Seodaemun Station (Line 5), Exit 4"
+checkedOn: 2026-12-20
+testedInPerson: true
+visitedOn: 2026-12-01
+sources:
+  ko: "수진 님 직접 방문(2026-12-01). 서울시 미디어허브 2건(경희궁, 서울역사박물관), 카카오맵 영업시간(2026-12-20), 영어 방문기 2건."
+  en: "Walked in person on 2026-12-01. Plus 2 Seoul city guides (palace, museum), Kakao Map hours (checked 2026-12-20) and 2 English visitor posts."
+
+stops:
+  - name: { ko: "경희궁·서울역사박물관", en: "Gyeonghuigung Palace & Seoul Museum of History" }
+    kind: { ko: "궁궐·박물관", en: "Palace & museum" }
+    stayMin: 50
+    walkToNextMin: 20
+    hours: "09:00–18:00"
+    closed:
+      ko: "월요일(공휴일이면 개방)·1월 1일 휴무. 박물관은 금요일 21시까지"
+      en: "Closed Mondays (open on public holidays) and Jan 1. Museum open until 9pm on Fridays"
+    whatToDo:
+      ko: "사람 없는 궁궐 마당을 천천히 걷고, 바로 옆 서울역사박물관에서 옛 서울 모형 구경. 둘 다 무료."
+      en: "Wander the empty palace courtyard, then pop next door to the history museum for the scale model of old Seoul. Both are free."
+    budgetKrw: 0
+    reservation: not-needed
+    foreignCard: "yes"
+    englishMenu: "n/a"
+    naverMap: "https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EA%B6%81"
+    nearestExit: { ko: "서대문역 4번 출구, 도보 6분", en: "Seodaemun Stn. Exit 4, 6 min walk" }
+    koreanCard: "경희궁으로 가 주세요."
+    koreanCardEn: "To Gyeonghuigung Palace, please. (for a taxi)"
+    alternative:
+      name: { ko: "돈의문박물관마을", en: "Donuimun Museum Village" }
+      naverMap: "https://map.naver.com/p/search/%EB%8F%88%EC%9D%98%EB%AC%B8%EB%B0%95%EB%AC%BC%EA%B4%80%EB%A7%88%EC%9D%84"
+      why:
+        ko: "걸어서 몇 분 거리. 옛 골목을 재현한 무료 마을이라 궁궐 대신 사진 찍기 좋음."
+        en: "A few minutes' walk away. A free recreated old-Seoul alley, great for photos instead."
+
+  - name: { ko: "대림미술관", en: "Daelim Museum" }
+    kind: { ko: "미술관", en: "Art museum" }
+    stayMin: 60
+    walkToNextMin: 50
+    scenicWalk:
+      ko: "서촌 골목 → 청와대 앞길 → 삼청동. 해 지기 전 가장 예쁜 길이라 천천히 걸어요."
+      en: "Seochon alleys → the road past the Blue House → Samcheong-dong. The prettiest stretch before sunset, so take it slow."
+    hours: "11:00–18:00"
+    closed: { ko: "월요일 휴무", en: "Closed Mondays" }
+    whatToDo:
+      ko: "《DCF Collection》 전시(2027년 5월 30일까지, 무료). 매표소에서 현장 발권."
+      en: "See the 'DCF Collection' show (free, until 30 May 2027). Get your ticket at the desk on arrival."
+    budgetKrw: 0
+    reservation: not-needed
+    foreignCard: "yes"
+    englishMenu: "n/a"
+    naverMap: "https://map.naver.com/p/search/%EB%8C%80%EB%A6%BC%EB%AF%B8%EC%88%A0%EA%B4%80"
+    nearestExit: { ko: "경복궁역(3호선) 3번 출구, 도보 7분", en: "Gyeongbokgung Stn. (Line 3) Exit 3, 7 min walk" }
+    koreanCard: "무료 전시 표 한 장 주세요."
+    koreanCardEn: "One ticket for the free exhibition, please."
+    alternative:
+      name: { ko: "국립현대미술관 서울", en: "MMCA Seoul" }
+      naverMap: "https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%9C%EC%9A%B8"
+      why:
+        ko: "산책 길 끝(삼청동 입구)에 있어서 동선이 그대로 이어짐."
+        en: "Sits right where the walk ends, so the route still works."
+
+  - name: { ko: "파티스리 데시데", en: "Patisserie Désidé" }
+    kind: { ko: "디저트 카페", en: "Patisserie" }
+    stayMin: 30
+    walkToNextMin: 10
+    hours: "12:00–18:00"
+    closed:
+      ko: "휴무일이 자료마다 다름(월 또는 화·수). 가기 전 네이버지도에서 확인"
+      en: "Days off differ by source (Mon, or Tue–Wed). Check Naver Map before you go"
+    whatToDo:
+      ko: "18시에 닫으니 17시 전후 도착. 안이 좁고 바깥 테이블 위주라 겨울엔 포장 추천."
+      en: "It closes at 6pm, so aim to arrive around 5. Tiny inside with mostly outdoor tables: take it to go in winter."
+    whatToOrder:
+      ko: "무스 케이크 '백설'"
+      en: "'Baekseol', the white mousse cake"
+    budgetKrw: 12000
+    reservation: not-needed
+    foreignCard: unknown
+    englishMenu: unknown
+    naverMap: "https://map.naver.com/p/search/%ED%8C%8C%ED%8B%B0%EC%8A%A4%EB%A6%AC%20%EB%8D%B0%EC%8B%9C%EB%8D%B0"
+    nearestExit: { ko: "안국역(3호선) 1번 출구, 도보 11분", en: "Anguk Stn. (Line 3) Exit 1, 11 min walk" }
+    koreanCard: "백설 하나 포장해 주세요."
+    koreanCardEn: "One Baekseol to go, please."
+    alternative:
+      name: { ko: "콤포타블 안국", en: "Comfortable Anguk" }
+      naverMap: "https://map.naver.com/p/search/%EC%BD%A4%ED%8F%AC%ED%83%80%EB%B8%94%20%EC%95%88%EA%B5%AD"
+      why:
+        ko: "다음 장소인 송현녹지광장 바로 옆이라 문 닫았거나 자리 없을 때 좋음."
+        en: "Right next to the last stop, handy if Désidé is closed or full."
+
+  - name: { ko: "열린송현 녹지광장", en: "Songhyeon Green Plaza" }
+    kind: { ko: "도심 공원", en: "City park" }
+    stayMin: 20
+    walkToNextMin: 0
+    hours: "—"
+    closed: { ko: "연중 개방 (2026-12-01 방문 때 열려 있었음)", en: "Open year-round (open when we visited on 1 Dec 2026)" }
+    whatToDo:
+      ko: "넓은 잔디 광장에서 해 진 뒤 북촌 쪽 불빛 보며 마무리하고 안국역으로. 동쪽은 공사 중이라 일부 막혀 있을 수 있음."
+      en: "Finish on the wide lawn with Bukchon lights after dark, then walk to Anguk. The east side may be fenced off for construction."
+    budgetKrw: 0
+    reservation: not-needed
+    foreignCard: "yes"
+    englishMenu: "n/a"
+    naverMap: "https://map.naver.com/p/search/%EC%97%B4%EB%A6%B0%EC%86%A1%ED%98%84%20%EB%85%B9%EC%A7%80%EA%B4%91%EC%9E%A5"
+    nearestExit: { ko: "안국역 1번 출구, 도보 3분", en: "Anguk Stn. Exit 1, 3 min walk" }
+    koreanCard: "안국역으로 가 주세요."
+    koreanCardEn: "To Anguk Station, please. (for a taxi)"
+    alternative:
+      name: { ko: "북촌 계동길", en: "Gyedong-gil, Bukchon" }
+      naverMap: "https://map.naver.com/p/search/%EA%B3%84%EB%8F%99%EA%B8%B8"
+      why:
+        ko: "광장이 막혀 있으면 안국역 건너편 한옥 골목을 걷고 같은 역으로."
+        en: "If the plaza is closed, stroll this hanok lane across from Anguk and finish at the same station."

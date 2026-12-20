@@ -21,9 +21,9 @@ const en = {
   time: 'Time', start: 'Start', budget: 'Budget', walking: 'Walking', walkingTotal: 'min total',
   startAt: 'Start at', bestDays: 'Best days',
   testedOn: 'Tested in person on', checkedOn: 'Checked on',
-  checkedWhat: 'hours, days off, booking, recent reviews, card & English menu.',
+  checkedWhat: 'hours, days off, booking, card & English menu. Anything we could not confirm says so on the stop.',
   share: 'Share this route', copy: 'Copy link', copied: 'Copied ✓',
-  timeline: 'Timeline', min: 'min', minWalk: 'min walk', done: 'Done. Back to your trip.',
+  timeline: 'Timeline', min: 'min', minWalk: 'min walk', scenicWalk: 'Scenic walk', done: 'Done. Back to your trip.',
   order: 'Order:', booking: 'Booking', foreignCard: 'Foreign card', englishMenu: 'English menu', hours: 'Hours', closed: 'Closed',
   mapPhotos: 'Map & photos (Naver)', koreanCard: 'Korean card', close: 'Close',
   planB: 'Closed or full? Plan B', planBMap: 'Plan B on Naver Map',
@@ -33,8 +33,8 @@ const en = {
   howWePicked: 'How we picked:',
   photoOwn: 'Photo: Korly', photoBy: 'Photo:', withPermission: '(used with permission)',
   reservation: { 'not-needed': 'Not needed', recommended: 'Recommended', required: 'Required' },
-  foreignCardValue: { yes: 'Accepted', no: 'Not accepted', 'cash-only': 'Cash only' },
-  englishMenuValue: { yes: 'Yes', partial: 'Partly', no: 'No', 'n/a': '—' },
+  foreignCardValue: { yes: 'Accepted', no: 'Not accepted', 'cash-only': 'Cash only', unknown: 'Not checked yet, bring some cash' },
+  englishMenuValue: { yes: 'Yes', partial: 'Partly', no: 'No', 'n/a': '—', unknown: 'Not checked yet' },
 };
 
 const ko: typeof en = {
@@ -54,9 +54,9 @@ const ko: typeof en = {
   time: '소요', start: '시간', budget: '예산', walking: '걷기', walkingTotal: '분',
   startAt: '시작 위치', bestDays: '추천 요일',
   testedOn: '직접 방문', checkedOn: '확인',
-  checkedWhat: '영업시간, 휴무, 예약, 최근 리뷰, 해외카드, 영어메뉴.',
+  checkedWhat: '영업시간, 휴무, 예약, 해외카드, 영어메뉴. 확인 못 한 것은 장소에 그대로 표시.',
   share: '코스 공유', copy: '링크 복사', copied: '복사됨 ✓',
-  timeline: '시간표', min: '분', minWalk: '분 걷기', done: '끝. 다음 일정으로.',
+  timeline: '시간표', min: '분', minWalk: '분 걷기', scenicWalk: '구경하며 걷기', done: '끝. 다음 일정으로.',
   order: '주문:', booking: '예약', foreignCard: '해외카드', englishMenu: '영어메뉴', hours: '영업시간', closed: '휴무',
   mapPhotos: '지도·사진 (네이버)', koreanCard: '한글 카드', close: '닫기',
   planB: '닫았거나 꽉 찼다면? 대안', planBMap: '대안 네이버지도',
@@ -66,8 +66,8 @@ const ko: typeof en = {
   howWePicked: '고른 방법:',
   photoOwn: '사진: Korly', photoBy: '사진:', withPermission: '(허락받아 사용)',
   reservation: { 'not-needed': '필요 없음', recommended: '권장', required: '필수' },
-  foreignCardValue: { yes: '가능', no: '불가', 'cash-only': '현금만' },
-  englishMenuValue: { yes: '있음', partial: '일부', no: '없음', 'n/a': '—' },
+  foreignCardValue: { yes: '가능', no: '불가', 'cash-only': '현금만', unknown: '아직 확인 전, 현금 조금 준비' },
+  englishMenuValue: { yes: '있음', partial: '일부', no: '없음', 'n/a': '—', unknown: '아직 확인 전' },
 };
 
 export const UI: Record<Lang, typeof en> = { en, ko };
