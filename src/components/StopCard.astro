@@ -23,6 +23,7 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
 
   <p class="todo">{s.whatToDo[lang]}</p>
   {s.whatToOrder && <p class="order"><b>{t.order}</b> {s.whatToOrder[lang]}</p>}
+  {s.tips.map((tip) => <p class:list={['tip', tip.kind]}><b>{t.tipLabel[tip.kind]}</b> {tip.text[lang]}</p>)}
 
   <dl class="info">
     <div><dt class="label">{t.budget}</dt><dd>~{krw(s.budgetKrw)}</dd></div>
@@ -46,10 +47,10 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
     <a class="btn" href={s.alternative.naverMap} target="_blank" rel="noopener" {...ev(EVENTS.planBMap)}>{t.planBMap}</a>
   </details>
 
-  {(s.scenicWalk || s.walkPhotos.length > 0) && (
+  {(s.scenicWalk || s.walkNote || s.walkPhotos.length > 0) && (
     <div class:list={['way', { scenic: s.scenicWalk }]}>
       <p class="label">{s.scenicWalk ? t.scenicWalk : t.onTheWay} · {s.walkToNextMin} {t.min}</p>
-      {s.scenicWalk && <p class="waytext">{s.scenicWalk[lang]}</p>}
+      {(s.scenicWalk || s.walkNote) && <p class="waytext">{(s.scenicWalk ?? s.walkNote)![lang]}</p>}
       {s.walkPhotos.length > 0 && (
         <div class:list={['photos', { multi: s.walkPhotos.length > 1 }]}>
           {s.walkPhotos.map((p) => <PhotoFigure photo={p} lang={lang} widths={[400, 800, 1200]} sizes="(max-width: 560px) 88vw, 520px" />)}
@@ -71,6 +72,9 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   .way .label { margin: 0 0 6px; }
   .scenic .label { color: var(--accent); }
   .waytext { margin: 0 0 12px; }
+  .tip { margin: 0 0 10px; }
+  .tip b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
+  .tip.i-did b { color: var(--ink); }
   .todo { margin: 14px 0 12px; }
   .order { margin: 0 0 16px; padding: 12px 14px; background: var(--accent-soft); }
   .order b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }

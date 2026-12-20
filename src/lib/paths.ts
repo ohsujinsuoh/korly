@@ -5,3 +5,4 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 export const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
 export const home = (lang: Lang) => `${base}${langPrefix(lang)}`;
 export const coursePath = (lang: Lang, id: string) => `${home(lang)}courses/${id}/`;
+export const aboutPath = (lang: Lang) => `${home(lang)}about/`;

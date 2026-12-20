@@ -1,16 +1,38 @@
 ---
 // 한글 카드 전체 화면. [data-kcard] 버튼을 누르면 열립니다.
+// "한국어로 듣기"는 폰에 들어 있는 음성 합성(Web Speech API)으로 읽습니다. 외부 서비스·비용 없음.
 import { UI, type Lang } from '../i18n/ui';
+import { EVENTS, track } from '../lib/analytics';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const t = UI[lang];
 ---
 <div class="kcard" id="kcard" hidden>
-  <button class="close" aria-label={UI[lang].close}>✕</button>
+  <button class="close" aria-label={t.close}>✕</button>
   <p class="big" lang="ko"></p>
   <p class="en"></p>
+  <button class="btn listen" data-listen hidden {...track(EVENTS.koreanCardAudio)}>{t.listen}</button>
+  <p class="novoice" hidden>{t.noKoreanVoice}</p>
 </div>
 <script>
   const k = document.getElementById('kcard')!;
+  const listen = k.querySelector<HTMLButtonElement>('[data-listen]')!;
+  const noVoice = k.querySelector<HTMLElement>('.novoice')!;
+  const speech = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const koreanVoice = () => speech?.getVoices().find((v) => v.lang.toLowerCase().startsWith('ko'));
+  listen.hidden = !speech; // 음성 합성을 못 하는 브라우저에서는 버튼을 숨김
+  listen.addEventListener('click', (e) => {
+    e.stopPropagation(); // 카드 닫힘 방지
+    if (!speech) return;
+    const voice = koreanVoice();
+    noVoice.hidden = Boolean(voice) || speech.getVoices().length === 0;
+    const say = new SpeechSynthesisUtterance(k.querySelector('.big')!.textContent ?? '');
+    say.lang = 'ko-KR';
+    if (voice) say.voice = voice;
+    say.rate = 0.9;
+    speech.cancel();
+    speech.speak(say);
+  });
   document.querySelectorAll<HTMLButtonElement>('[data-kcard]').forEach((b) =>
     b.addEventListener('click', () => {
       k.querySelector('.big')!.textContent = b.dataset.ko ?? '';
@@ -18,12 +40,19 @@ const { lang } = Astro.props;
       k.hidden = false;
     }),
   );
-  k.addEventListener('click', () => (k.hidden = true));
+  k.addEventListener('click', () => {
+    k.hidden = true;
+    noVoice.hidden = true;
+    speech?.cancel();
+  });
 </script>
 <style>
   .kcard { position: fixed; inset: 0; z-index: 50; background: var(--paper); display: flex; flex-direction: column; justify-content: center; padding: 32px 24px; }
   .kcard[hidden] { display: none; }
   .big { font-size: 36px; line-height: 1.35; font-weight: 700; margin: 0 0 20px; word-break: keep-all; }
   .en { color: var(--muted); margin: 0; font-family: var(--serif); font-style: italic; font-size: 18px; }
+  .listen { align-self: flex-start; margin-top: 28px; }
+  .listen[hidden], .novoice[hidden] { display: none; }
+  .novoice { margin: 12px 0 0; font-size: 14px; color: var(--warn); }
   .close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; font-size: 18px; color: var(--ink); }
 </style>

@@ -1,0 +1,30 @@
+---
+// 소개·정책 페이지: 누가 고르는지, 확인 방법, 협찬, 사진, 개인정보, 문의
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { UI, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<Base lang={lang} title={`${t.aboutTitle} · ${SITE.name}`} description={t.aboutSections[0].p}>
+  <h1>{t.aboutTitle}</h1>
+  {t.aboutSections.map((s) => (
+    <section>
+      <h2>{s.h}</h2>
+      <p>{s.p}</p>
+    </section>
+  ))}
+  {SITE.contactEmail && (
+    <section>
+      <h2>{t.contact}</h2>
+      <p><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+    </section>
+  )}
+</Base>
+<style>
+  h1 { font-size: 36px; margin: 32px 0 8px; }
+  section { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 20px; }
+  h2 { font-size: 20px; margin: 12px 0 6px; }
+  p { margin: 0; }
+</style>

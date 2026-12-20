@@ -5,6 +5,7 @@ export const EVENTS = {
   copyLink: 'copy-link',
   naverMap: 'naver-map',
   koreanCard: 'korean-card',
+  koreanCardAudio: 'korean-card-audio',
   reserve: 'reserve',
   planBMap: 'planb-map',
   followInstagram: 'follow-instagram',

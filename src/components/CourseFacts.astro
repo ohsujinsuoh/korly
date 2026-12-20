@@ -1,7 +1,7 @@
 ---
-// 코스 요약(소요·시간·예산·걷기·시작 위치·요일) + 검증 표시
+// 코스 요약(소요·시간·예산·걷기·시작 위치·요일)
 import { UI, type Lang } from '../i18n/ui';
-import { courseTotals, addMin, hoursLabel, krw, fmtDate, type CourseData } from '../lib/course';
+import { courseTotals, addMin, hoursLabel, krw, type CourseData } from '../lib/course';
 interface Props { c: CourseData; lang: Lang }
 const { c, lang } = Astro.props;
 const t = UI[lang];
@@ -10,19 +10,15 @@ const tot = courseTotals(c.stops);
 <dl class="facts">
   <div><dt class="label">{t.time}</dt><dd>{hoursLabel(tot.total, lang)}</dd></div>
   <div><dt class="label">{t.start}</dt><dd>{c.startTime}–{addMin(c.startTime, tot.total)}</dd></div>
-  <div><dt class="label">{t.budget}</dt><dd>~{krw(tot.budget)}</dd></div>
+  <div><dt class="label">{t.budget}</dt><dd>~{krw(tot.budget)} <span class="per">{t.forPeople(c.budgetPeople)}</span></dd></div>
   <div><dt class="label">{t.walking}</dt><dd>{tot.walk} {t.walkingTotal}</dd></div>
   <div class="wide"><dt class="label">{t.startAt}</dt><dd>{c.startPoint[lang]}</dd></div>
   <div class="wide"><dt class="label">{t.bestDays}</dt><dd>{c.bestDays[lang]}</dd></div>
 </dl>
-<p class="verify">
-  {c.testedInPerson && c.visitedOn && <>✓ {t.testedOn} {fmtDate(c.visitedOn, lang)}. </>}
-  ✓ {t.checkedOn} {fmtDate(c.checkedOn, lang)}: {t.checkedWhat}
-</p>
 <style>
   .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; margin: 0 0 16px; border-top: 1px solid var(--ink); }
   .facts div { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .wide { grid-column: span 2; }
   dd { margin: 2px 0 0; font-weight: 600; }
-  .verify { font-size: 13px; color: var(--ok); border-left: 3px solid var(--ok); padding: 4px 0 4px 10px; margin: 0 0 16px; }
+  .per { font-weight: 400; font-size: 13px; color: var(--muted); }
 </style>

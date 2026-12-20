@@ -12,7 +12,8 @@ import StopCard from '../components/StopCard.astro';
 import KoreanCardOverlay from '../components/KoreanCardOverlay.astro';
 import { SITE } from '../config/site';
 import { UI, type Lang } from '../i18n/ui';
-import { schedule, type Course } from '../lib/course';
+import { schedule, fmtDate, type Course } from '../lib/course';
+import { aboutPath } from '../lib/paths';
 interface Props { course: Course; lang: Lang }
 const { course, lang } = Astro.props;
 const c = course.data;
@@ -46,7 +47,9 @@ const ogImage = c.cover ? (await getImage({ src: c.cover.src, width: 1200, heigh
       <li>{t.tipNaver}</li>
       <li>{t.tipCard}</li>
     </ul>
-    <p class="src">{t.howWePicked} {c.sources[lang]}</p>
+    <p class="checked">
+      {t.lastChecked} {fmtDate(c.checkedOn, lang)}{c.testedInPerson && c.visitedOn && <> · {t.walkedOn} {fmtDate(c.visitedOn, lang)}</>} · <a href={aboutPath(lang)}>{t.about}</a>
+    </p>
   </section>
 
   <KoreanCardOverlay lang={lang} />
@@ -61,5 +64,5 @@ const ogImage = c.cover ? (await getImage({ src: c.cover.src, width: 1200, heigh
   .hook { color: var(--muted); margin: 0 0 20px; font-size: 17px; }
   .sec { font-size: 24px; margin: 40px 0 12px; padding-top: 12px; border-top: 1px solid var(--ink); }
   .tips ul { padding-left: 20px; margin: 0; }
-  .src { color: var(--muted); font-size: 13px; }
+  .checked { color: var(--muted); font-size: 12px; margin-top: 28px; }
 </style>

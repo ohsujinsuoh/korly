@@ -11,7 +11,7 @@ import { courseTotals } from './lib/minutes';
 // 한쪽이라도 비면 빌드 실패 → 번역 누락이 공개되지 않습니다.
 const text = z.object({ ko: z.string().min(1), en: z.string().min(1) });
 
-// 지도 좌표 [위도, 경도]. 네이버지도에서 장소를 길게 눌러 나오는 값을 그대로 씁니다.
+// 지도 좌표 [위도, 경도]. 지도 앱에서 장소를 길게 눌러 나오는 값을 그대로 씁니다.
 const latLng = z.tuple([z.number().min(33).max(39), z.number().min(124).max(132)]);
 
 const naverMap = z.string().url().refine((u) => /naver\.(me|com)/.test(u), {
@@ -44,10 +44,13 @@ const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
       // 다음 장소까지 걷는 길 자체가 구경거리일 때 그 길 설명. '산책·풍경' 코스에서만 허용.
       // 있으면 그 걷기는 이동 20% 계산에서 빠지고 활동으로 셉니다 (2026-12-20 서촌~북촌 코스부터).
       scenicWalk: text.optional(),
+      walkNote: text.optional(), // 보통 걷기 구간에 붙이는 한 줄 소개 (예: 조용한 주택가 골목)
       hours: z.string(), // "11:00–21:00"
       closed: text, // "월요일 휴무" / "Mondays"
       whatToDo: text,
       whatToOrder: text.optional(),
+      // 말머리 3종(12-20 수진 결정): try = 할 것·주문할 것, seoul-girls = 후기로 확인된 2030 습관만, i-did = 수진이 직접 해본 것만
+      tips: z.array(z.object({ kind: z.enum(['try', 'seoul-girls', 'i-did']), text })).max(3).default([]),
       budgetKrw: z.number().int().min(0),
       reservation: z.enum(['not-needed', 'recommended', 'required']),
       reservationLink: z.string().url().optional(),
@@ -85,10 +88,9 @@ const courses = defineCollection({
         checkedOn: z.coerce.date(), // 원격 확인 날짜
         testedInPerson: z.boolean().default(false), // 직접 방문했을 때만 true
         visitedOn: z.coerce.date().optional(), // 직접 방문한 날짜
-        sources: text, // 어떤 한국어 자료를 봤는지 (실제 수치만)
+        sources: text, // 어떤 한국어 자료를 봤는지 (실제 수치만). 기록용, 화면에는 안 보임
+        budgetPeople: z.number().int().min(1).default(1), // 예산이 몇 명 기준인지 (예: 케이크 2개·커피 2개 = 2)
         cover: photoSchema(image).optional(), // 대표 사진: 첫 화면 카드·공유 미리보기
-        // 지도에서 위치 감을 잡는 기준점. at = 점(역), area = 영역(궁궐·공원, [북서쪽 끝, 남동쪽 끝])
-        mapLandmarks: z.array(z.object({ name: text, at: latLng, area: z.tuple([latLng, latLng]).optional(), labelSide: z.enum(['left', 'right']).optional() })).default([]),
         stops: z.array(stopSchema(photoSchema(image))).min(3).max(4),
       })
       .superRefine((c, ctx) => {
@@ -99,6 +101,8 @@ const courses = defineCollection({
           ctx.addIssue({ code: 'custom', message: "scenicWalk(구경하며 걷기)는 'Walk & Views' 코스에서만 쓸 수 있습니다" });
         if (c.stops.some((s) => s.scenicWalk && s.walkToNextMin === 0))
           ctx.addIssue({ code: 'custom', message: 'scenicWalk가 있으면 walkToNextMin이 0보다 커야 합니다' });
+        if (!c.testedInPerson && c.stops.some((s) => s.tips.some((x) => x.kind === 'i-did')))
+          ctx.addIssue({ code: 'custom', message: "'I did:'는 직접 가 본 코스(testedInPerson)에서만 쓸 수 있습니다" });
         if (c.testedInPerson && !c.visitedOn) ctx.addIssue({ code: 'custom', message: 'testedInPerson이면 visitedOn(방문 날짜)이 필요합니다' });
       }),
 });
