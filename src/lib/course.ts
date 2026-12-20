@@ -22,8 +22,13 @@ export const krw = (n: number) => `₩${n.toLocaleString('en-US')}`;
 export const fmtDate = (d: Date, lang: Lang) =>
   d.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Seoul' });
 
-export const photoCredit = (p: Photo, lang: Lang) =>
-  p.source === 'own' ? UI[lang].photoOwn : `${UI[lang].photoBy} ${p.credit} ${UI[lang].withPermission}`;
+const fmtMonth = (d: Date, lang: Lang) =>
+  d.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'Asia/Seoul' });
+
+export const photoCredit = (p: Photo, lang: Lang) => {
+  const who = p.source === 'own' ? UI[lang].photoOwn : `${UI[lang].photoBy} ${p.credit} ${UI[lang].withPermission}`;
+  return p.takenOn ? `${who} · ${UI[lang].photoTaken} ${fmtMonth(p.takenOn, lang)}` : who;
+};
 
 // 운영 빌드에서는 published만, 로컬 미리보기에서는 draft도 보여줌
 export const isVisible = (c: Course) =>

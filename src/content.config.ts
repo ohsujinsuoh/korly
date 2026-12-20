@@ -28,6 +28,7 @@ const photoSchema = (image: () => z.ZodTypeAny) =>
       source: z.enum(['own', 'permitted']).default('own'),
       credit: z.string().optional(),
       permissionNote: z.string().optional(), // 언제, 누구에게, 어떻게 허락받았는지
+      takenOn: z.coerce.date().optional(), // 찍은 날짜. 오래된 사진이면 꼭 적기 → 사진 아래에 "2024년 12월"처럼 표시
     })
     .refine((p) => p.source === 'own' || (p.credit && (p.permissionNote?.length ?? 0) >= 5), {
       message: '남의 사진(permitted)은 credit과 permissionNote(허락 기록)가 필요합니다',
