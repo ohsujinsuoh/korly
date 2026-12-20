@@ -34,7 +34,7 @@ const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검�
     <link rel="preload" href={asset('fonts/fraunces.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={asset('fonts/inter.woff2')} as="font" type="font/woff2" crossorigin />
     {SITE.umamiWebsiteId && !isPreview && (
-      <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId}></script>
+      <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId} data-domains={SITE.umamiDomains}></script>
     )}
   </head>
   <body>
