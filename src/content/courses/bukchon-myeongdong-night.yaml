@@ -70,11 +70,16 @@ stops:
     koreanCardEn: "We'd like to join the waiting list. Two people."
     location: [37.58055, 126.98535]
     alternative:
-      name: { ko: "갓잇 안국점 (후보)", en: "Gatit Anguk (candidate)" }
-      naverMap: "https://map.naver.com/p/search/%EA%B0%93%EC%9E%87%20%EC%95%88%EA%B5%AD%EC%A0%90"
-      why:
-        ko: "수진 님 저장 목록에 있는 근처 식당. 월·화 영업 여부는 확인 전."
-        en: "A nearby spot from our saved list. Mon–Tue opening still to be checked."
+      - name: { ko: "갓잇 안국점", en: "Gatit Anguk" }
+        naverMap: "https://map.naver.com/p/search/%EA%B0%93%EC%9E%87%20%EC%95%88%EA%B5%AD%EC%A0%90"
+        why:
+          ko: "대장장이에서 약 300m. 월·화 영업 여부는 확인 전."
+          en: "About 300 m away. Mon–Tue opening still to be checked."
+      - name: { ko: "일월카츠 안국점", en: "Ilwol Katsu Anguk" }
+        naverMap: "https://map.naver.com/p/search/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0%20%EC%95%88%EA%B5%AD%EC%A0%90"
+        why:
+          ko: "대장장이에서 약 370m, 돈카츠. 월·화 영업 여부는 확인 전."
+          en: "About 370 m away, for tonkatsu. Mon–Tue opening still to be checked."
 
   - name: { ko: "뉴뉴 맨션 (북촌)", en: "nyunyu mansion, Bukchon" }
     kind: { ko: "옷·소품 편집숍", en: "Clothes & lifestyle store" }

@@ -18,6 +18,8 @@ const naverMap = z.string().url().refine((u) => /naver\.(me|com)/.test(u), {
   message: '지도 링크는 네이버지도(naver.me 또는 map.naver.com)여야 합니다',
 });
 
+const alternativeSchema = z.object({ name: text, naverMap, why: text });
+
 // 사진: 직접 찍은 사진(own)은 바로 사용. 남의 사진(permitted)은 출처와 허락 기록이 없으면 빌드 실패.
 // 파일은 코스 파일 옆 같은 이름 폴더에 두고 상대경로로 적습니다. 예: ./seochon/cover.jpg
 const photoSchema = (image: () => z.ZodTypeAny) =>
@@ -60,7 +62,10 @@ const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
       nearestExit: text,
       koreanCard: z.string(), // 직원·택시 기사에게 보여줄 한글 문장
       koreanCardEn: z.string(), // 그 문장의 영어 뜻
-      alternative: z.object({ name: text, naverMap, why: text }), // 문 닫았을 때 대안 1곳 (필수)
+      // 문 닫았을 때 대안 (필수). 1곳이면 그대로, 2곳이면 목록으로 적음 → 화면에서는 항상 목록으로 다룸
+      alternative: z
+        .union([alternativeSchema, z.array(alternativeSchema).min(1).max(2)])
+        .transform((a) => (Array.isArray(a) ? a : [a])),
       photos: z.array(photo).max(3).default([]), // 장소별 최대 3장
       location: latLng.optional(), // 코스 지도에 찍을 위치 (모든 장소에 있어야 지도가 보임)
       routeToNext: z.array(latLng).default([]), // 다음 장소까지 실제로 걷는 길의 꺾이는 지점들

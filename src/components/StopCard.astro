@@ -42,9 +42,13 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
 
   <details class="planb">
     <summary>{t.planB}</summary>
-    <p><b>{s.alternative.name[lang]}</b> {lang !== 'ko' && <span lang="ko">{s.alternative.name.ko}</span>}</p>
-    <p>{s.alternative.why[lang]}</p>
-    <a class="btn" href={s.alternative.naverMap} target="_blank" rel="noopener" {...ev(EVENTS.planBMap)}>{t.planBMap}</a>
+    {s.alternative.map((alt) => (
+      <div class="alt">
+        <p><b>{alt.name[lang]}</b> {lang !== 'ko' && <span lang="ko">{alt.name.ko}</span>}</p>
+        <p>{alt.why[lang]}</p>
+        <a class="btn" href={alt.naverMap} target="_blank" rel="noopener" {...ev(EVENTS.planBMap)}>{t.planBMap}</a>
+      </div>
+    ))}
   </details>
 
   {(s.scenicWalk || s.walkNote || s.walkPhotos.length > 0) && (
@@ -75,6 +79,7 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   .tip { margin: 0 0 10px; }
   .tip b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
   .tip.i-did b { color: var(--ink); }
+  .alt + .alt { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .todo { margin: 14px 0 12px; }
   .order { margin: 0 0 16px; padding: 12px 14px; background: var(--accent-soft); }
   .order b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
