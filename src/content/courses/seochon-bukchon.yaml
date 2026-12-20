@@ -74,14 +74,14 @@ stops:
   budgetKrw: 0
   walkToNextMin: 50
   scenicWalk:
-    ko: 청와대 앞 → 팔판길 → 삼청동. 산이 보이는 넓고 한적한 길이고, 겨울엔 뜨개옷 입은 나무가 있다. 약 2km라 구경하며 천천히.
-    en: Blue House → Palpan-gil → Samcheong-dong. Wide, empty streets with mountain views, and in winter the trees wear knitted sweaters. About 2 km, so take it slow.
+    ko: 경복궁 서쪽 길 → 청와대 앞 → 팔판길 → 삼청동. 산이 보이는 넓고 한적한 길이고, 겨울엔 뜨개옷 입은 나무가 있다. 약 2km라 구경하며 천천히.
+    en: Along the west side of Gyeongbokgung → Blue House → Palpan-gil → Samcheong-dong. Wide, empty streets with mountain views, and in winter the trees wear knitted sweaters. About 2 km, so take it slow.
   routeToNext: [[37.5779, 126.9744], [37.5826, 126.9744], [37.5838, 126.976], [37.5841, 126.979], [37.5822, 126.9806], [37.58, 126.9809]]
   walkPhotos:
   - src: ./seochon-bukchon/walk2-knitted-tree.jpg
     alt:
-      ko: 뜨개 옷을 입은 가로수 (빨간 우체통 무늬)
-      en: A street tree wearing a knitted red postbox sweater
+      ko: 경복궁 서쪽 길에서 뜨개 옷을 입은 가로수 (빨간 우체통 무늬)
+      en: A street tree in a knitted red postbox sweater, on the road along the west side of Gyeongbokgung
 - place: patisserie-decide
   stayMin: 35
   whatToOrder:
