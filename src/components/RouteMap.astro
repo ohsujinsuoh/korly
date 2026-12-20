@@ -33,7 +33,7 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
     const width = map.getContainer().clientWidth;
     const pts = d.stops.map((s) => map.project(lngLat(s.at)));
     pins.forEach((pin, i) => {
-      const label = pin.querySelector<HTMLElement>('.label')!;
+      const label = pin.querySelector<HTMLElement>('.pin-name')!;
       const w = label.offsetWidth;
       const left = pts[i].x + 18 + w > width - 4 && pts[i].x - 18 - w > 4;
       pin.classList.toggle('left', left);
@@ -62,8 +62,8 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
         const pin = document.createElement('a');
         pin.className = 'pin';
         pin.href = `#stop-${i + 1}`;
-        pin.innerHTML = `<span class="num">${i + 1}</span><span class="label"></span>`;
-        pin.querySelector('.label')!.textContent = s.label;
+        pin.innerHTML = `<span class="num">${i + 1}</span><span class="pin-name"></span>`;
+        pin.querySelector('.pin-name')!.textContent = s.label;
         new maplibregl.Marker({ element: pin }).setLngLat(lngLat(s.at)).addTo(map);
         return pin;
       });
@@ -82,10 +82,10 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
   .frame { position: relative; }
   .map { height: 320px; border: 1px solid var(--line); background: var(--paper); }
   .credit { position: absolute; right: 4px; bottom: 3px; font-size: 9.5px; color: var(--muted); background: color-mix(in srgb, var(--paper) 85%, transparent); padding: 0 4px; }
-  .map :global(.pin) { position: relative; display: block; width: 26px; height: 26px; text-decoration: none; }
+  .map :global(.pin) { display: block; width: 26px; height: 26px; text-decoration: none; }
   .map :global(.pin .num) { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); font: italic 600 14px var(--serif); box-sizing: border-box; }
-  .map :global(.pin .label) { position: absolute; top: 50%; left: 31px; transform: translateY(-50%); white-space: nowrap; font: italic 600 13px var(--serif); color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent); padding: 0 4px; }
-  .map :global(.pin.left .label) { left: auto; right: 31px; }
+  .map :global(.pin .pin-name) { position: absolute; top: 50%; left: 31px; transform: translateY(-50%); white-space: nowrap; font: italic 600 13px var(--serif); color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent); padding: 0 4px; }
+  .map :global(.pin.left .pin-name) { left: auto; right: 31px; }
   figcaption { font-size: 12px; color: var(--muted); padding: 6px 2px 0; display: flex; align-items: center; gap: 6px; }
   .key { display: inline-block; width: 22px; border-top: 3px dotted var(--accent); margin-left: 10px; }
   .key.scenic { border-top: 4px solid var(--accent); margin-left: 0; }
