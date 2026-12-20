@@ -13,6 +13,11 @@
 - 예약이 필요/권장이면 예약 링크 필수
 - 원격 확인 날짜(checkedOn) 필수, 직접 방문했을 때만 testedInPerson: true
 
+## 디자인 (A Seoul Editorial, 12-20 결정)
+- 색: 종이 #F5EFE6, 잉크 #1C1814, 포인트 버밀리언 #B8432F, 회색 #6E645A
+- 글꼴: 제목 Fraunces(세리프), 본문 Inter, 한글은 기기 기본 고딕. public/fonts에 자체 호스팅(SIL OFL)
+- 규칙: 둥근 모서리 최소(2~4px), 그림자 없음, 구분은 선으로, 번호·시간은 세리프 이탤릭
+
 ## 측정 (Umami)
 저장소 Settings → Variables에 `PUBLIC_UMAMI_ID`를 넣으면 켜집니다.
 측정 이벤트: open-course, share-course, copy-link, naver-map, korean-card, reserve, planb-map, follow-instagram, follow-tiktok, contact-collab

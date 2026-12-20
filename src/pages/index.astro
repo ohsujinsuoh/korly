@@ -12,7 +12,8 @@ const base = import.meta.env.BASE_URL;
 ---
 <Base title={`${SITE.name} — Seoul half-day routes`} description={SITE.tagline}>
   <section class="hero">
-    <h1>Seoul like a local girl,<br />in half a day.</h1>
+    <p class="eyebrow">Half-day routes in Seoul</p>
+    <h1>Seoul like a local girl, in half a day.</h1>
     <p>3–5 hour routes in one neighbourhood. Where Seoul women in their 20s and 30s actually go on weekends, with times, what to order and Korean cards to show.</p>
   </section>
 
@@ -57,19 +58,21 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <style>
-  .hero { padding: 28px 0 8px; }
-  .hero h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; }
-  .hero p { color: var(--muted); margin: 0; }
+  .hero { padding: 36px 0 20px; border-bottom: 1px solid var(--ink); }
+  .hero .eyebrow { margin: 0 0 10px; font-size: 16px; }
+  .hero h1 { font-size: 42px; line-height: 1.04; margin: 0 0 16px; }
+  .hero p:last-child { color: var(--muted); margin: 0; font-size: 16px; }
   .filters { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; scrollbar-width: none; }
-  .f { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
-  .f.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
-  .card { display: block; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; }
-  .card:active { transform: scale(0.99); }
+  .f { flex: none; min-height: 36px; padding: 0 14px; border-radius: 2px; border: 1px solid var(--line); background: transparent; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .f.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .list { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: c; }
+  .list li { counter-increment: c; border-bottom: 1px solid var(--line); }
+  .card { display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; padding: 22px 0; text-decoration: none; }
+  .card::before { content: counter(c, decimal-leading-zero); grid-row: 1 / span 4; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--accent); padding-top: 2px; }
   .row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .card h2 { font-size: 20px; margin: 10px 0 4px; letter-spacing: -0.01em; }
-  .hook { margin: 0 0 8px; }
-  .meta { margin: 0; color: var(--muted); font-size: 14px; }
-  .sample { background: #fff3cd; color: var(--warn); }
+  .card h2 { font-size: 27px; line-height: 1.12; margin: 12px 0 8px; }
+  .card:active h2 { color: var(--accent); }
+  .hook { margin: 0 0 10px; }
+  .meta { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: 0.02em; }
   .empty { color: var(--muted); }
 </style>
