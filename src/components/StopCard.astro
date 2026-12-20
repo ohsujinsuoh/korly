@@ -1,0 +1,68 @@
+---
+// 코스 속 장소 하나: 사진, 할 것, 주문, 실용 정보, 지도·한글 카드, 대안
+import PhotoFigure from './PhotoFigure.astro';
+import { UI, type Lang } from '../i18n/ui';
+import { krw, type Stop } from '../lib/course';
+import { EVENTS, track } from '../lib/analytics';
+interface Props { stop: Stop; index: number; time: { start: string; end: string }; lang: Lang; courseId: string }
+const { stop: s, index, time, lang, courseId } = Astro.props;
+const t = UI[lang];
+const n = index + 1;
+const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId, stop: n });
+---
+<section class="stop" id={`stop-${n}`}>
+  <p class="num"><span class="n">{String(n).padStart(2, '0')}</span> {time.start}–{time.end} · {s.kind[lang]}</p>
+  <h2>{s.name[lang]}</h2>
+  {lang !== 'ko' && <p class="ko" lang="ko">{s.name.ko}</p>}
+
+  {s.photos.length > 0 && (
+    <div class:list={['photos', { multi: s.photos.length > 1 }]}>
+      {s.photos.map((p) => <PhotoFigure photo={p} lang={lang} widths={[400, 800, 1200]} sizes="(max-width: 560px) 88vw, 520px" />)}
+    </div>
+  )}
+
+  <p class="todo">{s.whatToDo[lang]}</p>
+  {s.whatToOrder && <p class="order"><b>{t.order}</b> {s.whatToOrder[lang]}</p>}
+
+  <dl class="info">
+    <div><dt class="label">{t.budget}</dt><dd>~{krw(s.budgetKrw)}</dd></div>
+    <div><dt class="label">{t.booking}</dt><dd>{s.reservationLink ? <a href={s.reservationLink} {...ev(EVENTS.reserve)}>{t.reservation[s.reservation]}</a> : t.reservation[s.reservation]}</dd></div>
+    <div><dt class="label">{t.foreignCard}</dt><dd>{t.foreignCardValue[s.foreignCard]}</dd></div>
+    <div><dt class="label">{t.englishMenu}</dt><dd>{t.englishMenuValue[s.englishMenu]}</dd></div>
+    <div><dt class="label">{t.hours}</dt><dd>{s.hours}</dd></div>
+    <div><dt class="label">{t.closed}</dt><dd>{s.closed[lang]}</dd></div>
+  </dl>
+  <p class="exit">🚇 {s.nearestExit[lang]}</p>
+
+  <div class="actions">
+    <a class="btn naver" href={s.naverMap} target="_blank" rel="noopener" {...ev(EVENTS.naverMap)}>{t.mapPhotos}</a>
+    <button class="btn" data-kcard data-ko={s.koreanCard} data-en={s.koreanCardEn} {...ev(EVENTS.koreanCard)}>{t.koreanCard}</button>
+  </div>
+
+  <details class="planb">
+    <summary>{t.planB}</summary>
+    <p><b>{s.alternative.name[lang]}</b> {lang !== 'ko' && <span lang="ko">{s.alternative.name.ko}</span>}</p>
+    <p>{s.alternative.why[lang]}</p>
+    <a class="btn" href={s.alternative.naverMap} target="_blank" rel="noopener" {...ev(EVENTS.planBMap)}>{t.planBMap}</a>
+  </details>
+</section>
+<style>
+  .stop { margin-top: 36px; padding-top: 18px; border-top: 3px solid var(--ink); scroll-margin-top: 72px; }
+  .num { margin: 0; font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+  .n { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); margin-right: 6px; }
+  h2 { margin: 6px 0 0; font-size: 28px; line-height: 1.12; }
+  .ko { margin: 2px 0 0; color: var(--muted); }
+  .photos { margin: 14px 0; }
+  .multi { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter)); scrollbar-width: none; }
+  .multi > :global(figure) { flex: 0 0 82%; scroll-snap-align: start; }
+  .todo { margin: 14px 0 12px; }
+  .order { margin: 0 0 16px; padding: 12px 14px; background: var(--accent-soft); }
+  .order b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 0 0 14px; }
+  dd { margin: 2px 0 0; font-weight: 600; }
+  .exit { margin: 0 0 14px; font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .planb { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--warn); min-height: 32px; }
+  .planb p { margin: 6px 0; }
+</style>

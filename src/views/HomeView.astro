@@ -1,0 +1,57 @@
+---
+// 첫 화면: 소개 + 코스 목록 + 분류 필터
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { SITE } from '../config/site';
+import { UI, type Lang } from '../i18n/ui';
+import { CATEGORIES, termLabel } from '../i18n/taxonomy';
+import { isVisible, byNewest } from '../lib/course';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const courses = (await getCollection('courses', isVisible)).sort(byNewest);
+const categories = CATEGORIES.filter((cat) => courses.some((c) => c.data.category === cat));
+---
+<Base lang={lang} title={`${SITE.name} — ${t.heroEyebrow}`} description={t.heroBody}>
+  <section class="hero">
+    <p class="eyebrow">{t.heroEyebrow}</p>
+    <h1>{t.heroTitle}</h1>
+    <p class="lead">{t.heroBody}</p>
+  </section>
+
+  {categories.length > 1 && (
+    <nav class="filters" aria-label={t.filterLabel}>
+      <button class="f on" data-cat="all">{t.filterAll}</button>
+      {categories.map((c) => <button class="f" data-cat={c}>{termLabel(c, lang)}</button>)}
+    </nav>
+  )}
+
+  <ul class="list">
+    {courses.map((c) => <li data-cat={c.data.category}><CourseCard course={c} lang={lang} /></li>)}
+  </ul>
+  {courses.length === 0 && <p class="empty">{t.empty}</p>}
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters .f');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLLIElement>('.list li').forEach((li) => {
+      li.hidden = b.dataset.cat !== 'all' && li.dataset.cat !== b.dataset.cat;
+    });
+  }));
+</script>
+
+<style>
+  .hero { padding: 36px 0 20px; border-bottom: 1px solid var(--ink); }
+  .eyebrow { margin: 0 0 10px; font-size: 16px; }
+  h1 { font-size: 42px; line-height: 1.04; margin: 0 0 16px; }
+  .lead { color: var(--muted); margin: 0; }
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; scrollbar-width: none; }
+  .f { flex: none; min-height: 36px; padding: 0 14px; border-radius: 2px; border: 1px solid var(--line); background: transparent; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .f.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .list { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: c; }
+  .list li { counter-increment: c; border-bottom: 1px solid var(--line); }
+  .empty { color: var(--muted); }
+</style>

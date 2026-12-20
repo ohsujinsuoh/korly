@@ -1,0 +1,29 @@
+/* Korly 디자인 토큰: A "Seoul Editorial" (결정 2026-12-20).
+   색·글꼴·모서리는 여기서만 정합니다. 컴포넌트에는 색 코드를 직접 쓰지 않습니다. */
+@font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  /* 색 */
+  --paper: #F5EFE6;      /* 배경: 잡지 종이 */
+  --paper-2: #FBF8F3;    /* 살짝 밝은 면 */
+  --ink: #1C1814;        /* 글자·굵은 선 (대비 15.4:1) */
+  --muted: #6E645A;      /* 보조 글자 (대비 5.1:1) */
+  --line: #E3D8CA;       /* 얇은 구분선 */
+  --accent: #B8432F;     /* 포인트 1색: 버밀리언 (대비 4.7:1) */
+  --accent-soft: #F3E1D8;
+  --ok: #3F6B4F;         /* 확인 표시 */
+  --warn: #9A5B00;       /* 예시·대안 표시 */
+  --warn-soft: #F7EBD3;
+  --naver: #03C75A;      /* 네이버 버튼 (브랜드색 고정) */
+
+  /* 글꼴 */
+  --serif: 'Fraunces', Georgia, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', serif; /* 한글은 고딕으로 */
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  /* 모양 */
+  --r: 4px;              /* 모서리는 최소, 그림자 없음 */
+  --gutter: 20px;
+  --measure: 560px;      /* 본문 최대 폭 */
+}

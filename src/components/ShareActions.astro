@@ -1,0 +1,30 @@
+---
+// 공유·링크 복사 버튼 (공유 수가 핵심 지표)
+import { UI, type Lang } from '../i18n/ui';
+import { EVENTS, track } from '../lib/analytics';
+interface Props { lang: Lang; courseId: string }
+const { lang, courseId } = Astro.props;
+const t = UI[lang];
+---
+<div class="actions share" data-copied={t.copied}>
+  <button class="btn primary" data-share {...track(EVENTS.shareCourse, { course: courseId })}>{t.share}</button>
+  <button class="btn" data-copy {...track(EVENTS.copyLink, { course: courseId })}>{t.copy}</button>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.share');
+  const url = location.href;
+  box?.querySelector('[data-share]')?.addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch {} }
+    else await navigator.clipboard?.writeText(url);
+  });
+  const copy = box?.querySelector<HTMLButtonElement>('[data-copy]');
+  copy?.addEventListener('click', async () => {
+    await navigator.clipboard?.writeText(url);
+    const label = copy.textContent;
+    copy.textContent = box!.dataset.copied ?? '';
+    setTimeout(() => (copy.textContent = label), 1500);
+  });
+</script>
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

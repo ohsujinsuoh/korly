@@ -1,27 +1,38 @@
+// 코스 표시용 함수. 화면 파일에는 계산·포맷 로직을 두지 않습니다.
 import type { CollectionEntry } from 'astro:content';
-type Course = CollectionEntry<'courses'>['data'];
+import type { Lang } from '../i18n/ui';
+import { UI } from '../i18n/ui';
 
-export function totals(c: Course) {
-  const stay = c.stops.reduce((s, x) => s + x.stayMin, 0);
-  const move = c.stops.reduce((s, x) => s + x.walkToNextMin, 0);
-  const budget = c.stops.reduce((s, x) => s + x.budgetKrw, 0);
-  return { stay, move, total: stay + move, budget };
-}
+export type Course = CollectionEntry<'courses'>;
+export type CourseData = Course['data'];
+export type Stop = CourseData['stops'][number];
+export type Photo = NonNullable<CourseData['cover']>;
+export type Text = { ko: string; en: string };
 
-export function addMin(hhmm: string, min: number) {
-  const [h, m] = hhmm.split(':').map(Number);
-  const t = h * 60 + m + min;
-  return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-}
+export { courseTotals, schedule, addMin } from './minutes';
 
-export function hoursLabel(min: number) {
+export function hoursLabel(min: number, lang: Lang) {
   const h = Math.floor(min / 60), m = min % 60;
+  if (lang === 'ko') return m ? `${h}시간 ${m}분` : `${h}시간`;
   return m ? `${h}h ${m}m` : `${h}h`;
 }
 
 export const krw = (n: number) => `₩${n.toLocaleString('en-US')}`;
-export const fmtDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Seoul' });
+
+export const fmtDate = (d: Date, lang: Lang) =>
+  d.toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Seoul' });
+
+export const photoCredit = (p: Photo, lang: Lang) =>
+  p.source === 'own' ? UI[lang].photoOwn : `${UI[lang].photoBy} ${p.credit} ${UI[lang].withPermission}`;
 
 // 운영 빌드에서는 published만, 로컬 미리보기에서는 draft도 보여줌
-export const visible = (status: string) => status === 'published' || import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === '1';
+export const isVisible = (c: Course) =>
+  c.data.status === 'published' || import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === '1';
+
+export const byNewest = (a: Course, b: Course) => b.data.checkedOn.getTime() - a.data.checkedOn.getTime();
+
+// 코스 페이지 경로 목록 (언어별 페이지가 함께 씀)
+export async function coursePaths() {
+  const { getCollection } = await import('astro:content');
+  return (await getCollection('courses', isVisible)).map((course) => ({ params: { id: course.id }, props: { course } }));
+}

@@ -1,0 +1,30 @@
+---
+// 첫 화면의 코스 목록 한 줄
+import { Image } from 'astro:assets';
+import Tags from './Tags.astro';
+import { UI, type Lang } from '../i18n/ui';
+import { courseTotals, hoursLabel, krw, type Course } from '../lib/course';
+import { coursePath } from '../lib/paths';
+import { EVENTS, track } from '../lib/analytics';
+interface Props { course: Course; lang: Lang }
+const { course, lang } = Astro.props;
+const c = course.data;
+const t = courseTotals(c.stops);
+---
+<a class="card" href={coursePath(lang, course.id)} {...track(EVENTS.openCourse, { course: course.id })}>
+  {c.cover && <Image class="thumb" src={c.cover.src} alt={c.cover.alt[lang]} widths={[400, 800]} sizes="(max-width: 560px) 88vw, 520px" loading="lazy" />}
+  <Tags lang={lang} category={c.category} mood={c.mood} sample={c.sample} />
+  <h2>{c.title[lang]}</h2>
+  <p class="hook">{c.hook[lang]}</p>
+  <p class="meta">{c.neighborhood[lang]} · {hoursLabel(t.total, lang)} · {UI[lang].from} {c.startTime} · ~{krw(t.budget)}</p>
+</a>
+<style>
+  .card { display: grid; grid-template-columns: 36px 1fr; column-gap: 8px; padding: 22px 0; text-decoration: none; }
+  .card > :global(*) { grid-column: 2; }
+  .card::before { content: counter(c, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 6; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--accent); padding-top: 2px; }
+  .card :global(.thumb) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 14px; }
+  h2 { font-size: 27px; line-height: 1.12; margin: 12px 0 8px; }
+  .card:active h2 { color: var(--accent); }
+  .hook { margin: 0 0 10px; }
+  .meta { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: 0.02em; }
+</style>

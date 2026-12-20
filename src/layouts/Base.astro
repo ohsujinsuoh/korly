@@ -1,78 +1,67 @@
 ---
-import { SITE } from '../site.config';
-interface Props { title: string; description: string; image?: string; }
-const { title, description, image } = Astro.props;
-const base = import.meta.env.BASE_URL;
+// 모든 페이지의 뼈대: <head>, 머리글, 바닥글. 페이지별 내용은 <slot />에.
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import { UI, PUBLIC_LANG, type Lang } from '../i18n/ui';
+import { asset, home } from '../lib/paths';
+import { EVENTS, track } from '../lib/analytics';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  image?: string; // 공유 미리보기 이미지 경로
+}
+const { lang, title, description, image } = Astro.props;
+const t = UI[lang];
+const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검색 노출·측정 제외
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
-    <meta name="theme-color" content="#F5EFE6" />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="preload" href={`${base}fonts/fraunces.woff2`} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={`${base}fonts/inter.woff2`} as="font" type="font/woff2" crossorigin />
-    {SITE.umamiWebsiteId && (
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={asset('fonts/fraunces.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset('fonts/inter.woff2')} as="font" type="font/woff2" crossorigin />
+    {SITE.umamiWebsiteId && !isPreview && (
       <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId}></script>
     )}
   </head>
   <body>
+    {isPreview && <p class="preview">{lang.toUpperCase()} preview · 공개 사이트는 영어로만 보입니다</p>}
     <header class="top">
-      <a href={base} class="brand"><span class="word">{SITE.name}</span><span class="tag">Seoul, locally.</span></a>
+      <a href={home(lang)} class="brand"><span class="word">{SITE.name}</span><span class="tag">{t.tagline}</span></a>
     </header>
     <main><slot /></main>
     <footer class="foot">
-      <p>{SITE.tagline}</p>
+      <p>{t.footerAbout}</p>
       <p class="links">
-        {SITE.instagram && <a href={SITE.instagram} data-umami-event="follow-instagram">Instagram</a>}
-        {SITE.tiktok && <a href={SITE.tiktok} data-umami-event="follow-tiktok">TikTok</a>}
-        {SITE.contactEmail && <a href={`mailto:${SITE.contactEmail}`} data-umami-event="contact-collab">Work with us</a>}
+        {SITE.instagram && <a href={SITE.instagram} {...track(EVENTS.followInstagram)}>Instagram</a>}
+        {SITE.tiktok && <a href={SITE.tiktok} {...track(EVENTS.followTiktok)}>TikTok</a>}
+        {SITE.contactEmail && <a href={`mailto:${SITE.contactEmail}`} {...track(EVENTS.contactCollab)}>{t.workWithUs}</a>}
       </p>
-      <p class="fine">Sponsored places are always labelled. We never claim to have visited a place unless it says "Tested in person".</p>
+      <p class="fine">{t.footerFine}</p>
     </footer>
   </body>
 </html>
 
-<style is:global>
-  /* Korly design tokens: A "Seoul Editorial" (decided 2026-12-20) */
-  @font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
-  @font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
-  @font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-  :root {
-    --paper: #F5EFE6; --paper-2: #FBF8F3; --ink: #1C1814; --muted: #6E645A; --line: #E3D8CA;
-    --accent: #B8432F; --accent-soft: #F3E1D8; --ok: #3F6B4F; --warn: #9A5B00; --naver: #03C75A;
-    --bg: var(--paper); --card: var(--paper-2);
-    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-    --r: 4px;
-    font-family: var(--sans);
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; font-size: 16px; letter-spacing: -0.005em; }
-  main { max-width: 560px; margin: 0 auto; padding: 0 20px 56px; }
-  a { color: inherit; }
-  h1, h2, h3, .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+<style>
+  .preview { margin: 0; padding: 6px var(--gutter); background: var(--ink); color: var(--paper); font-size: 12px; text-align: center; }
   .top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--ink); }
-  .brand { display: flex; align-items: baseline; gap: 8px; max-width: 560px; margin: 0 auto; padding: 12px 20px; text-decoration: none; }
-  .brand .word { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: -0.03em; }
-  .brand .tag { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
-  .foot { max-width: 560px; margin: 0 auto; padding: 28px 20px 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--ink); }
-  .foot .links { display: flex; gap: 16px; }
-  .foot .fine { font-size: 12px; }
-  .chip { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 2px; color: var(--accent); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
-  .chip.soft { color: var(--muted); }
-  .chip.sample { color: var(--warn); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: var(--r); border: 1px solid var(--ink); background: transparent; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; color: var(--ink); }
-  .btn.primary { background: var(--ink); color: var(--paper); }
-  .btn.naver { background: var(--naver); border-color: var(--naver); color: #fff; }
-  .eyebrow { font-family: var(--serif); font-style: italic; color: var(--accent); }
+  .brand { display: flex; align-items: baseline; gap: 8px; max-width: var(--measure); margin: 0 auto; padding: 12px var(--gutter); text-decoration: none; }
+  .word { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: -0.03em; }
+  .tag { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+  .foot { max-width: var(--measure); margin: 0 auto; padding: 28px var(--gutter) 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--ink); }
+  .links { display: flex; gap: 16px; }
+  .fine { font-size: 12px; }
 </style>

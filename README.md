@@ -1,10 +1,13 @@
 # Korly 모바일 웹
 
+코드 작업 규칙은 [CLAUDE.md](CLAUDE.md)를 따릅니다.
+
 기준 문서: 프로젝트 파일 `docs/project-brief.md`
 
 ## 코스 추가 방법
 1. `src/content/courses/sample-seongsu.yaml`을 복사해 새 이름으로 저장 (파일 이름 = 주소, 예: `euljiro-food.yaml` → `/courses/euljiro-food/`)
-2. 내용을 채우고 `status: draft`로 둡니다 (공개 안 됨)
+2. 내용을 채우고 `status: draft`로 둡니다 (공개 안 됨). 문장은 모두 `ko`(원본)·`en`(공개용) 짝으로 씁니다
+   - 한국어 미리보기: `/korly/ko/` (검색·측정 제외). 수진 님은 여기서 보고 고칠 점을 알려 주면 됩니다
 3. 검증이 끝나면 `status: published`로 바꿔 main에 올리면 자동 배포
 
 ## 사진 넣기 (직접 찍은 사진)

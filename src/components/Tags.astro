@@ -1,0 +1,15 @@
+---
+// 분류·분위기 칩 묶음
+import { termLabel, type Category, type Mood } from '../i18n/taxonomy';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; category: Category; mood: Mood[]; sample?: boolean }
+const { lang, category, mood, sample = false } = Astro.props;
+---
+<div class="tags">
+  <span class="chip">{termLabel(category, lang)}</span>
+  {mood.map((m) => <span class="chip soft">{termLabel(m, lang)}</span>)}
+  {sample && <span class="chip sample">SAMPLE</span>}
+</div>
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

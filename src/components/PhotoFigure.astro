@@ -1,0 +1,18 @@
+---
+// 사진 1장 + 출처 표기. 크기별 WebP는 Astro가 자동 생성합니다.
+import { Image } from 'astro:assets';
+import type { Lang } from '../i18n/ui';
+import { photoCredit, type Photo } from '../lib/course';
+interface Props { photo: Photo; lang: Lang; widths: number[]; sizes: string; priority?: boolean; class?: string }
+const { photo, lang, widths, sizes, priority = false, class: cls } = Astro.props;
+---
+<figure class={cls}>
+  <Image src={photo.src} alt={photo.alt[lang]} widths={widths} sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+  <figcaption>{photoCredit(photo, lang)}</figcaption>
+</figure>
+<style>
+  figure { margin: 0; }
+  img { width: 100%; height: auto; aspect-ratio: var(--ratio, 4 / 3); object-fit: cover; display: block; }
+  figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 0.02em; }
+</style>

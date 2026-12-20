@@ -1,0 +1,21 @@
+/* 전역 기본 + 여러 화면에서 쓰는 공용 클래스(.chip, .btn, .eyebrow)만 둡니다. */
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; font-family: var(--sans); }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; font-size: 16px; letter-spacing: -0.005em; }
+main { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter) 56px; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+
+.eyebrow { font-family: var(--serif); font-style: italic; color: var(--accent); }
+
+.chip { display: inline-block; padding: 2px 8px; border: 1px solid currentColor; border-radius: 2px; color: var(--accent); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.chip.soft { color: var(--muted); }
+.chip.sample { color: var(--warn); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: var(--r); border: 1px solid var(--ink); background: transparent; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; color: var(--ink); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.naver { background: var(--naver); border-color: var(--naver); color: #fff; }
+
+.label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
