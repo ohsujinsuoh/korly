@@ -49,7 +49,7 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
   async function draw(el: HTMLElement) {
     const d: Data = JSON.parse(el.dataset.routemap!);
     const [{ default: maplibregl }, base] = await Promise.all([import('maplibre-gl'), fetch(d.style).then((r) => r.json())]);
-    const style = inkStyle(base, { paper: css('--paper'), road: css('--map-road'), roadMajor: css('--map-road-major'), water: css('--map-water') });
+    const style = inkStyle(base, { paper: css('--map-paper'), road: css('--map-road'), roadMajor: css('--map-road-major'), water: css('--map-water') });
     const all = d.legs.flatMap((l) => l.points.map(lngLat));
     const bounds = all.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(all[0], all[0]));
     const map = new maplibregl.Map({ container: el, style, bounds, fitBoundsOptions: { padding: 36 }, interactive: false, attributionControl: false });
@@ -84,7 +84,7 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
 <style>
   .routemap { margin: 0 0 20px; }
   .frame { position: relative; }
-  .map { height: 320px; border: 1px solid var(--line); background: var(--paper); }
+  .map { height: 320px; border: 1px solid var(--line); background: var(--map-paper); }
   .credit { position: absolute; right: 4px; bottom: 3px; font-size: 9.5px; color: var(--muted); background: color-mix(in srgb, var(--paper) 85%, transparent); padding: 0 4px; }
   .map :global(.pin) { display: block; width: 26px; height: 26px; text-decoration: none; }
   .map :global(.pin .num) { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); font: italic 600 14px var(--serif); box-sizing: border-box; }

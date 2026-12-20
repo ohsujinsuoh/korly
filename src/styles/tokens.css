@@ -16,9 +16,10 @@
   --ok: #3F6B4F;         /* 확인 표시 */
   --warn: #9A5B00;       /* 예시·대안 표시 */
   --warn-soft: #F7EBD3;
-  /* 코스 지도 (B 잉크 선화): 길은 펜 선처럼, 나머지는 종이색 */
-  --map-road: #E1D9CC;   /* 골목 */
-  --map-road-major: #C9BEAD; /* 큰길 */
+  /* 코스 지도 (B 잉크 선화): 흰 바탕 + 회색 길로 페이지와 구분 (12-20 수진) */
+  --map-paper: #FFFFFF;
+  --map-road: #DADCE0;   /* 골목 */
+  --map-road-major: #A9ADB5; /* 큰길 */
   --map-water: #EDEFF1;
   --naver: #03C75A;      /* 네이버 버튼 (브랜드색 고정) */
 
