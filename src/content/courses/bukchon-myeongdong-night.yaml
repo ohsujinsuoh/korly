@@ -1,10 +1,10 @@
-# 북촌 저녁 → 명동 야경. 수진 님 블로그(2026년 11월 퇴근 후 직접 다녀옴, 날짜 미상) 기반.
+# 북촌 저녁 → 명동 야경. 운영자 직접 방문(2026년 11월) 기반.
 # 자료: /mnt/project-files/blog-posts/01-course-brief.md, 01-bukchon-pizza-nyunyu-myeongdong.md
 # 확인 2026-12-20:
-#  - 대장장이화덕피자 영업시간·휴무·대기 방식: 수진 블로그(11월 방문) 기준
+#  - 대장장이화덕피자 영업시간·휴무·대기 방식: 직접 방문(11월) 기준
 #  - 신세계스퀘어 크리스마스 영상: 2026-11-06 ~ 2027-01-31, 매일 17~24시 (서울신문 2026-11-06)
 # 미확인: 대장장이·뉴뉴 해외카드·영어메뉴, 뉴뉴 마감 시간, 대안 장소 영업시간, 도보 시간(추정)
-# 좌표: 대장장이는 수진 님 카카오맵 저장 좌표, 뉴뉴는 북촌로 5-1 근사값
+# 좌표: 대장장이는 카카오맵 좌표, 뉴뉴는 북촌로 5-1 근사값
 # 장소 정보(영업시간·지도·사진 등)는 src/content/places/ 에 있고, 여기엔 이 코스에서의 순서·시간·할 것만 적습니다.
 status: draft
 title:
@@ -31,8 +31,8 @@ checkedOn: 2026-12-20
 testedInPerson: true
 visitedOn: '2026-11'
 sources:
-  ko: 수진 님 블로그(2026년 11월 직접 방문), 서울신문 신세계스퀘어 기사(2026-11-06).
-  en: Sujin's blog (walked in person, Nov 2026) and a Seoul Shinmun article on Shinsegae Square (6 Nov 2026).
+  ko: 직접 방문(2026년 11월), 서울신문 신세계스퀘어 기사(2026-11-06).
+  en: Walked in person (Nov 2026) and a Seoul Shinmun article on Shinsegae Square (6 Nov 2026).
 cover:
   src: ./bukchon-myeongdong-night/pizza-11-exterior-night.jpg
   alt:

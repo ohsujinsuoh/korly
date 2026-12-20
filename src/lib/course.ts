@@ -47,7 +47,7 @@ export const photoCredit = (p: Photo, lang: Lang) => {
   return p.takenOn ? `${who} · ${UI[lang].photoTaken} ${fmtMonth(p.takenOn, lang)}` : who;
 };
 
-// 공개(영어)는 published만. 수진 님 검토용 미리보기(ko)는 초안(draft)도 보여 줌(예시 코스 제외). 로컬 개발은 전부.
+// 공개(영어)는 published만. 운영자 검토용 미리보기(ko)는 초안(draft)도 보여 줌(예시 코스 제외). 로컬 개발은 전부.
 export const isVisible = (lang: Lang) => (c: Course) =>
   c.data.status === 'published' ||
   (lang !== PUBLIC_LANG && !c.data.sample) ||

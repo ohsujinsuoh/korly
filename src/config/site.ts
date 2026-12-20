@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Korly', // 결정 12-20: Korly (콜리), "Korea locally"
   instagram: 'https://www.instagram.com/korly.trip/', // @korly.trip (2026-12-20 생성)
   tiktok: '',
-  contactEmail: 'korlytrip@gmail.com', // 협업 문의용 (2026-12-20 수진 님 생성)
+  contactEmail: 'korlytrip@gmail.com', // 협업 문의용
   themeColor: '#FAF7F0', // 브라우저 상단 색. styles/tokens.css 의 --paper 와 같게 유지
   // 코스 지도 바탕: OpenFreeMap 벡터 지도(무료·키 없음·상업 사용 가능, 출처 표기 필수 https://openfreemap.org/quick_start/)
   // 색은 lib/mapStyle.ts가 tokens.css의 --map-* 값으로 바꿔 칠합니다 (결정 12-20: B 잉크 선화).

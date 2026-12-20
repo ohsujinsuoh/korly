@@ -7,7 +7,7 @@ import { courseTotals } from './lib/minutes';
 // 코스 파일 규칙. 기준 문서(docs/project-brief.md) 4장 "제품"을 그대로 검사합니다.
 // 어기는 코스 파일이 있으면 빌드가 실패해 공개되지 않습니다.
 
-// 사람이 읽는 문장은 모두 한국어(ko, 수진 님 원본)와 영어(en, 공개용)를 함께 씁니다.
+// 사람이 읽는 문장은 모두 한국어(ko, 원본)와 영어(en, 공개용)를 함께 씁니다.
 // 한쪽이라도 비면 빌드 실패 → 번역 누락이 공개되지 않습니다.
 const text = z.object({ ko: z.string().min(1), en: z.string().min(1) });
 
@@ -78,7 +78,7 @@ const stopSchema = (photo: ReturnType<typeof photoSchema>) =>
     stayMin: z.number().int().positive(),
     whatToDo: text.optional(), // 이 코스에서만 하는 것 (장소 소개는 장소 파일의 about)
     whatToOrder: text.optional(),
-    // 말머리 3종(12-20 수진 결정): try = 할 것·주문할 것, seoul-girls = 후기로 확인된 2030 습관만, i-did = 수진이 직접 해본 것만
+    // 말머리 3종(12-20 결정): try = 할 것·주문할 것, seoul-girls = 후기로 확인된 2030 습관만, i-did = 운영자가 직접 해본 것만
     tips: z.array(z.object({ kind: z.enum(['try', 'seoul-girls', 'i-did']), text })).max(3).default([]),
     budgetKrw: z.number().int().min(0), // 이 코스에서 쓰는 돈 (budgetPeople 기준)
     walkToNextMin: z.number().int().min(0).default(0), // 마지막 장소는 0

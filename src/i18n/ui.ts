@@ -1,4 +1,4 @@
-// 화면 고정 문구. 공개 사이트는 en, 수진 님 검토용 미리보기는 ko.
+// 화면 고정 문구. 공개 사이트는 en, 운영자 검토용 미리보기는 ko.
 // 새 언어(예: ja)는 LANGS와 아래 사전에 추가하면 됩니다.
 export const LANGS = ['en', 'ko'] as const;
 export type Lang = (typeof LANGS)[number];
