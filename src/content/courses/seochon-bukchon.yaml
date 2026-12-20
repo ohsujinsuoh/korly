@@ -114,8 +114,8 @@ stops:
       ko: "18시에 닫으니 17시 전후 도착. 안이 좁고 바깥 테이블 위주라 겨울엔 포장 추천. 매년 크리스마스 시즌엔 크리스마스 컨셉 케이크를 팔아요."
       en: "It closes at 6pm, so aim to arrive around 5. Tiny inside with mostly outdoor tables: take it to go in winter. Every Christmas season they sell special Christmas cakes."
     whatToOrder:
-      ko: "무스 케이크 '백설'"
-      en: "'Baekseol', the white mousse cake"
+      ko: "무스 케이크 '백설' (사진 오른쪽 흰 정육면체)"
+      en: "'Baekseol', the white mousse cube (right in the photo)"
     budgetKrw: 12000
     reservation: not-needed
     foreignCard: unknown
@@ -126,7 +126,7 @@ stops:
     photos:
       - src: ./seochon-bukchon/stop3-christmas-cakes-2024.jpg
         takenOn: 2024-12-25
-        alt: { ko: "데시데 크리스마스 한정 케이크: 초록 트리 모양과 흰 정육면체 케이크 (2024년 크리스마스)", en: "Décidé's Christmas cakes: a green tree-shaped one and a white cube (Christmas 2024)" }
+        alt: { ko: "데시데 케이크: 오른쪽 흰 정육면체가 '백설', 왼쪽 초록 트리 모양은 크리스마스 한정 (2024년 크리스마스)", en: "Décidé cakes: the white cube on the right is 'Baekseol'; the green tree on the left is a Christmas special (Christmas 2024)" }
     location: [37.5800, 126.9808]
     routeToNext: [[37.5785, 126.9812]]
     koreanCardEn: "One Baekseol to go, please."
