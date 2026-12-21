@@ -4,6 +4,7 @@ export const EVENTS = {
   shareCourse: 'share-course',
   copyLink: 'copy-link',
   naverMap: 'naver-map',
+  nextMap: 'next-map',
   koreanCard: 'korean-card',
   koreanCardAudio: 'korean-card-audio',
   reserve: 'reserve',

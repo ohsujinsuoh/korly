@@ -1,0 +1,61 @@
+---
+// 상단바의 장소 줄: 장소 글을 읽는 동안 로고 자리에 지금 장소와 다음 장소를 보여 줌 (Base의 bar 자리에 넣음)
+import { UI, type Lang } from '../i18n/ui';
+import { type ResolvedCourse } from '../lib/course';
+import { EVENTS, track } from '../lib/analytics';
+interface Props { c: ResolvedCourse; lang: Lang; courseId: string }
+const { c, lang, courseId } = Astro.props;
+const t = UI[lang];
+const rows = c.stops.map((s, i) => ({ stop: s, next: c.stops[i + 1], n: i + 1 }));
+const short = (s: (typeof c.stops)[number]) => (s.mapLabel ?? s.name)[lang]; // 지도와 같은 짧은 이름
+---
+{rows.map(({ stop, next, n }) => (
+  <div class="row" data-stop-bar={`stop-${n}`}>
+    <div class="names">
+      <p class="now"><span class="n">{n}</span>{short(stop)}</p>
+      {next && <p class="next"><span class="place">{t.next} {short(next)}</span><span class="walk">&nbsp;· {stop.walkToNextMin} {t.minWalk}</span></p>}
+    </div>
+    {next && <a class="btn" href={next.naverMap} target="_blank" rel="noopener" aria-label={`${t.nextMap}: ${short(next)}`} {...track(EVENTS.nextMap, { course: courseId, stop: n + 1 })}>{t.nextMap}</a>}
+  </div>
+))}
+
+<script>
+  // 화면 위쪽에 걸린 장소의 줄만 보여 줌. 첫 장소 전과 마지막 장소 뒤에는 로고 줄이 그대로 보임
+  const bars = [...document.querySelectorAll<HTMLElement>('[data-stop-bar]')];
+  const header = bars[0]?.closest('header');
+  if (header) {
+    const stops = bars.map((bar) => ({ bar, section: document.getElementById(bar.dataset.stopBar!)! }));
+    let waiting = false;
+    const update = () => {
+      waiting = false;
+      const line = header.offsetHeight + 16; // 시간표에서 눌러 이동했을 때(scroll-margin)도 그 장소로 잡히는 높이
+      const current = stops.find(({ section }) => {
+        const { top, bottom } = section.getBoundingClientRect();
+        const isLast = section === stops.at(-1)!.section;
+        // 마지막 장소 뒤는 글이 짧아 위까지 안 올라오므로, 장소 글이 화면 위쪽 절반을 벗어나면 로고로 돌아감
+        const end = isLast ? innerHeight / 2 : line;
+        const next = section.nextElementSibling?.getBoundingClientRect().top ?? bottom;
+        return top <= line && next > end;
+      });
+      stops.forEach(({ bar }) => bar.toggleAttribute('data-on', bar === current?.bar));
+      header.toggleAttribute('data-in-stop', !!current);
+    };
+    const request = () => { if (!waiting) { waiting = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+</script>
+
+<style>
+  .row { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); min-width: 0; visibility: hidden; }
+  .row[data-on] { visibility: visible; }
+  .names { flex: 1; min-width: 0; }
+  p { margin: 0; white-space: nowrap; }
+  .now { overflow: hidden; text-overflow: ellipsis; font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .n { margin-right: 6px; font-style: italic; color: var(--accent); }
+  .next { display: flex; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .place { overflow: hidden; text-overflow: ellipsis; }
+  .walk { flex: none; }
+  .btn { flex: none; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+</style>

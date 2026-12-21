@@ -9,6 +9,7 @@ import CourseFacts from '../components/CourseFacts.astro';
 import ShareActions from '../components/ShareActions.astro';
 import Timeline from '../components/Timeline.astro';
 import RouteMap from '../components/RouteMap.astro';
+import StopBar from '../components/StopBar.astro';
 import StopCard from '../components/StopCard.astro';
 import KoreanCardOverlay from '../components/KoreanCardOverlay.astro';
 import { SITE } from '../config/site';
@@ -23,6 +24,7 @@ const times = schedule(c.startTime, c.stops);
 const ogImage = c.cover ? (await getImage({ src: c.cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src : undefined;
 ---
 <Base lang={lang} title={`${c.title[lang]} · ${SITE.name}`} description={c.hook[lang]} image={ogImage}>
+  <Fragment slot="bar"><StopBar c={c} lang={lang} courseId={course.id} /></Fragment>
   {c.sample && <p class="banner">{t.sampleBanner}</p>}
   {!c.sample && c.status === 'draft' && <p class="banner">{t.draftBanner}</p>}
   {c.cover && <PhotoFigure class:list={['cover', { plain: c.cover.source === 'own' && !c.cover.takenOn }]} photo={c.cover} lang={lang} widths={[480, 960, 1440]} sizes="(max-width: 560px) 100vw, 560px" priority />}
