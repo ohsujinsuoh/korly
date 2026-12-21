@@ -1,0 +1,37 @@
+---
+// 코스 첫 화면 요약 4줄: 내 빈 시간에 맞나 · 여는 날 · 예약 · 언제 확인했나 (결정 2026-12-22: 시안 C)
+// 여는 날은 모든 장소의 휴무 요일이 확인됐을 때만 보입니다.
+import { UI, type Lang } from '../i18n/ui';
+import { schedule, fmtDate, type ResolvedCourse } from '../lib/course';
+import { commonOpenDays, weekdaysLabel, mergedClosures, dateRangeLabel } from '../lib/openDays';
+interface Props { c: ResolvedCourse; lang: Lang }
+const { c, lang } = Astro.props;
+const t = UI[lang].fit;
+const startHour = Number(c.startTime.slice(0, 2));
+const partOfDay = startHour < 12 ? 'morning' : startHour < 17 ? 'afternoon' : 'evening';
+const end = schedule(c.startTime, c.stops).at(-1)!.end;
+const openDays = commonOpenDays(c.stops);
+const closures = mergedClosures(c.stops).map((r) => dateRangeLabel(r, lang));
+const countBooking = (kind: 'required' | 'recommended') => c.stops.filter((s) => s.reservation === kind).length;
+const required = countBooking('required');
+const recommended = countBooking('recommended');
+---
+<dl class="fit">
+  <div><dt>{t.fits}</dt><dd>{t.free[partOfDay]}, {c.startTime}–{end}</dd></div>
+  {openDays && openDays.length > 0 && (
+    <div>
+      <dt>{t.open}</dt>
+      <dd>{openDays.length === 7 ? t.everyDay : t.allStops(weekdaysLabel(openDays, lang))}
+        {closures.length > 0 && <span class="except">{t.except(closures.join(', '))}</span>}</dd>
+    </div>
+  )}
+  <div><dt>{t.booking}</dt><dd>{required ? t.bookingRequired(required) : recommended ? t.bookingRecommended(recommended) : t.bookingNone}</dd></div>
+  <div><dt>{t.checked}</dt><dd>{fmtDate(c.checkedOn, lang)}{c.testedInPerson && ` · ${UI[lang].walkedOn}`}</dd></div>
+</dl>
+<style>
+  .fit { margin: 0 0 16px; border-top: 1px solid var(--ink); }
+  .fit div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.35; }
+  dt { color: var(--muted); font-size: 13px; padding-top: 1px; }
+  dd { margin: 0; font-weight: 600; }
+  .except { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+</style>

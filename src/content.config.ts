@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { CATEGORIES, MOODS } from './i18n/taxonomy';
 import { courseTotals } from './lib/minutes';
+import { WEEKDAYS } from './lib/openDays';
 
 // 코스 파일 규칙. 기준 문서(docs/project-brief.md) 4장 "제품"을 그대로 검사합니다.
 // 어기는 코스 파일이 있으면 빌드가 실패해 공개되지 않습니다.
@@ -50,6 +51,17 @@ const places = defineCollection({
         about: text, // 어떤 곳인지, 왜 가는지
         hours: z.string(), // "11:00–21:00"
         closed: text, // "월요일 휴무" / "Mondays"
+        // 코스 첫 화면 "여는 날" 계산용. closed 문장과 같은 내용이어야 함.
+        // 매일 열면 [], 확인 못 했으면 적지 않음 → 그 장소가 든 코스는 "여는 날"을 보여 주지 않음
+        closedWeekdays: z.array(z.enum(WEEKDAYS)).optional(),
+        // 정기 휴무 말고 쉬는 날짜 (예: 연말). 하루면 from과 to를 같게
+        closedDates: z
+          .array(
+            z
+              .object({ from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
+              .refine((r) => r.from <= r.to, { message: 'closedDates는 from이 to보다 늦을 수 없습니다' }),
+          )
+          .default([]),
         reservation: z.enum(['not-needed', 'recommended', 'required']),
         reservationLink: z.string().url().optional(),
         foreignCard: z.enum(['yes', 'no', 'cash-only', 'unknown']), // unknown = 아직 확인 못 함(화면에 그대로 표시)

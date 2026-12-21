@@ -18,6 +18,7 @@ hours: —
 closed:
   ko: 연중 개방 (2026년 12월 방문 때 열려 있었음)
   en: Open year-round (open when we visited in Dec 2026)
+closedWeekdays: []
 reservation: not-needed
 foreignCard: 'yes'
 englishMenu: n/a
