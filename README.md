@@ -36,7 +36,7 @@
 
 ## 측정 (Umami)
 저장소 Settings → Variables에 `PUBLIC_UMAMI_ID`를 넣으면 켜집니다.
-측정 이벤트: open-course, share-course, copy-link, naver-map, korean-card, reserve, planb-map, follow-instagram, follow-tiktok, contact-collab
+측정 이벤트: open-course, share-course, copy-link, naver-map, next-map, korean-card, reserve, planb-map, follow-instagram, follow-tiktok, contact-collab
 
 ## 로컬 실행
 npm install && npm run dev
