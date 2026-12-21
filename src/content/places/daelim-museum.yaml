@@ -18,6 +18,7 @@ hours: 11:00–18:00
 closed:
   ko: 월요일 휴무
   en: Closed Mondays
+closedWeekdays: [mon]
 reservation: not-needed
 foreignCard: 'yes'
 englishMenu: n/a

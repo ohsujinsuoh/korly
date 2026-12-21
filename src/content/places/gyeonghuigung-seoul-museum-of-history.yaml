@@ -18,6 +18,9 @@ hours: 09:00–18:00
 closed:
   ko: 월요일(공휴일이면 개방)·1월 1일 휴무. 박물관은 금요일 21시까지
   en: Closed Mondays (open on public holidays) and Jan 1. Museum open until 9pm on Fridays
+closedWeekdays: [mon]
+closedDates:
+- { from: '2027-01-01', to: '2027-01-01' }
 reservation: not-needed
 foreignCard: 'yes'
 englishMenu: n/a

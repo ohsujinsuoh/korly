@@ -19,6 +19,9 @@ hours: 12:00–18:00
 closed:
   ko: 화·수 정기휴무, 12/29~1/1 휴무, 토요일은 19시까지. 임시휴무는 가게 인스타그램 확인
   en: Closed Tue & Wed and 29 Dec–1 Jan; open till 7pm on Sat. Check the shop's Instagram for one-off closures
+closedWeekdays: [tue, wed]
+closedDates:
+- { from: '2026-12-29', to: '2027-01-01' }
 reservation: not-needed
 foreignCard: unknown
 englishMenu: unknown

@@ -18,6 +18,7 @@ hours: —
 closed:
   ko: 밖에서 보는 곳. 2026년 11월 저녁에 둘러봄
   en: Seen from outside. We walked around it on a November evening in 2026
+closedWeekdays: []
 reservation: not-needed
 foreignCard: 'yes'
 englishMenu: n/a

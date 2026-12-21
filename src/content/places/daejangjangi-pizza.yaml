@@ -18,6 +18,7 @@ hours: 17:00–21:30
 closed:
   ko: 월·화 휴무. 저녁은 수~금 17:00, 토·일 16:30부터, 라스트오더 20:40. 점심 11:30~15:00
   en: Closed Mon & Tue. Dinner from 5pm Wed–Fri and 4:30pm Sat–Sun, last order 8:40pm. Lunch 11:30am–3pm
+closedWeekdays: [mon, tue]
 reservation: not-needed
 foreignCard: unknown
 englishMenu: unknown

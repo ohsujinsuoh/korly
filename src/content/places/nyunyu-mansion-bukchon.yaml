@@ -19,6 +19,7 @@ hours: —
 closed:
   ko: 매일 영업(입구 표시). 마감 시간은 확인 중
   en: Open every day (sign at the door). Closing time still being checked
+closedWeekdays: []
 reservation: not-needed
 foreignCard: unknown
 englishMenu: n/a
