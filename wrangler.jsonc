@@ -1,0 +1,10 @@
+// Cloudflare Workers 정적 사이트 설정 (정식 주소 korlytrip.com, 12-22).
+// Workers Builds: 빌드 명령 `npm run build` → 배포 명령 `npx wrangler deploy` 가 dist 폴더를 올립니다.
+{
+  "name": "korly",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  }
+}
