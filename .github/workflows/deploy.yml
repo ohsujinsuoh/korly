@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v5
       # 공개 운영 정책 8: 방문자에게 가는 부품에 심각한 취약점이 있으면 배포하지 않음
       - run: npm audit --omit=dev --audit-level=high
-      - uses: withastro/action@v5
+      - uses: withastro/action@v6
         env:
           PUBLIC_UMAMI_ID: ${{ vars.PUBLIC_UMAMI_ID }}
           # 예전 주소(github.io/korly)용 빌드. 정식 주소는 Cloudflare Pages가 기본값으로 빌드
