@@ -61,7 +61,7 @@
 | 10 | 사고 대응 | 개인정보가 올라간 걸 발견하면 바로 지우고 배포 → 과거 Git 기록 정리 여부는 운영자가 결정 | 절차 |
 
 ## 언어
-- 공개 사이트는 영어(`/korly/`). 한국어는 운영자 검토용 미리보기(`/korly/ko/`, 검색 제외·측정 제외·링크 없음).
+- 공개 사이트는 영어(https://korlytrip.com/). 한국어는 운영자 검토용 미리보기(`/ko/`, 검색 제외·측정 제외·링크 없음).
 - 운영자는 한국어를 보고 고친다 → Claude가 ko를 고치고 en을 같은 뜻으로 맞춘다. ko와 en은 항상 같은 내용.
 - 새 언어(예: 일본어)는 `i18n/ui.ts`의 LANGS·사전, 코스 `text`에 필드 추가, `pages/ja/` 얇은 파일 추가로 끝나야 한다.
 
@@ -72,5 +72,5 @@
 - 글꼴은 자체 호스팅(`public/fonts`, SIL OFL). 구글폰트 CDN 쓰지 않음
 
 ## 작업 절차
-1. 바꾸기 전에 위 규칙에 맞는 위치인지 확인 → 2. `npm run build` 통과 → 3. 390px 화면 캡처로 en·ko 둘 다 확인 → 4. 커밋 → main에 올리면 자동 배포
+1. 바꾸기 전에 위 규칙에 맞는 위치인지 확인 → 2. `npm run build` 통과 → 3. 390px 화면 캡처로 en·ko 둘 다 확인 → 4. 커밋 → main에 올리면 자동 배포 (정식 주소 korlytrip.com = Cloudflare Workers `wrangler.jsonc`, 예전 주소 github.io/korly = 새 주소로 보내는 페이지만 `scripts/redirect-site.mjs`)
 - 공개 사이트를 바꾸는 배포는 운영자 요청이나 승인이 있을 때만.
