@@ -17,6 +17,9 @@ jobs:
       - uses: withastro/action@v5
         env:
           PUBLIC_UMAMI_ID: ${{ vars.PUBLIC_UMAMI_ID }}
+          # 예전 주소(github.io/korly)용 빌드. 정식 주소는 Cloudflare Pages가 기본값으로 빌드
+          SITE_URL: https://ohsujinsuoh.github.io
+          BASE_PATH: /korly
   deploy:
     needs: build
     runs-on: ubuntu-latest

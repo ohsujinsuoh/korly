@@ -2,6 +2,7 @@
   "_설명": "공개 저장소·사이트 정책 검사 설정 (CLAUDE.md '공개 운영 정책'). 금지 단어는 원문 대신 해시로만 적습니다.",
   "privateWordHashes": ["66aed26d2edafd5c", "769796d0c0ae1928", "9fa1c7f096a1dfb2", "efbb34a59e1b5784", "ac199719722ee272", "e41e6ecd6656f8fa"],
   "allowedHosts": [
+    "korlytrip.com",
     "ohsujinsuoh.github.io",
     "cloud.umami.is",
     "tiles.openfreemap.org",

@@ -1,9 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages 주소가 정해지면 SITE_URL / BASE_PATH 로 넣습니다.
+// 기본 = 정식 주소 korlytrip.com (Cloudflare Pages). src/config/site.ts 의 primaryUrl 과 같게 유지.
+// 예전 GitHub Pages 주소는 배포 설정에서 SITE_URL / BASE_PATH 를 넣어 만듭니다.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://ohsujinsuoh.github.io',
-  base: process.env.BASE_PATH || '/korly',
+  site: process.env.SITE_URL || 'https://korlytrip.com',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
 });

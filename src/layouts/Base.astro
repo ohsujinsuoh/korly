@@ -3,7 +3,7 @@
 import '../styles/global.css';
 import { SITE } from '../config/site';
 import { UI, PUBLIC_LANG, type Lang } from '../i18n/ui';
-import { asset, home, aboutPath } from '../lib/paths';
+import { asset, home, aboutPath, canonicalUrl } from '../lib/paths';
 import { EVENTS, track } from '../lib/analytics';
 
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
 }
 const { lang, title, description, image } = Astro.props;
 const t = UI[lang];
+const canonical = canonicalUrl(Astro.url.pathname);
 const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검색 노출·측정 제외
 ---
 <!doctype html>
@@ -23,6 +24,7 @@ const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검�
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
