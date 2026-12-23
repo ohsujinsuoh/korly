@@ -4,10 +4,13 @@ import PhotoFigure from './PhotoFigure.astro';
 import { UI, type Lang } from '../i18n/ui';
 import { krw, type Stop } from '../lib/course';
 import { EVENTS, track } from '../lib/analytics';
+import { SITE } from '../config/site';
 interface Props { stop: Stop; index: number; time: { start: string; end: string }; lang: Lang; courseId: string }
 const { stop: s, index, time, lang, courseId } = Astro.props;
 const t = UI[lang];
 const n = index + 1;
+// 운영자가 직접 해 본 말(i-did)은 한 사람의 코멘트 하나로 묶어 보여 줌
+const notes = s.tips.filter((tip) => tip.kind === 'i-did');
 const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId, stop: n });
 ---
 <section class="stop" id={`stop-${n}`}>
@@ -24,7 +27,13 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   <p class="todo">{s.about[lang]}</p>
   {s.whatToDo && <p class="todo">{s.whatToDo[lang]}</p>}
   {s.whatToOrder && <p class="order"><b>{t.order}</b> {s.whatToOrder[lang]}</p>}
-  {s.tips.map((tip) => <p class:list={['tip', tip.kind]}><b>{t.tipLabel[tip.kind]}</b> {tip.text[lang]}</p>)}
+  {s.tips.filter((tip) => tip.kind !== 'i-did').map((tip) => <p class:list={['tip', tip.kind]}><b>{t.tipLabel[tip.kind]}</b> {tip.text[lang]}</p>)}
+  {notes.length > 0 && (
+    <figure class="note">
+      <figcaption><span class="avatar" aria-hidden="true">K</span><b>{SITE.name}</b> <span>{t.noteBy}</span></figcaption>
+      <blockquote>{notes.map((tip) => tip.text[lang]).join(' ')}</blockquote>
+    </figure>
+  )}
 
   <dl class="info">
     <div><dt class="label">{t.budget}</dt><dd>~{krw(s.budgetKrw)}</dd></div>
@@ -79,7 +88,12 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   .waytext { margin: 0 0 12px; }
   .tip { margin: 0 0 10px; }
   .tip b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
-  .tip.i-did b { color: var(--ink); }
+  /* 운영자 코멘트: 말풍선 */
+  .note { margin: 14px 0 4px; }
+  .note figcaption { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .note figcaption b { color: var(--ink); }
+  .avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--serif); font-style: italic; font-size: 13px; display: grid; place-items: center; }
+  .note blockquote { position: relative; margin: 0; padding: 10px 14px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 2px 12px 12px 12px; font-size: 15px; line-height: 1.55; }
   .alt + .alt { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .todo { margin: 14px 0 12px; }
   .order { margin: 0 0 16px; padding: 12px 14px; background: var(--accent-soft); }
