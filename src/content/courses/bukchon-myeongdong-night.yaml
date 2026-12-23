@@ -3,7 +3,8 @@
 # 확인 2026-12-20:
 #  - 대장장이화덕피자 영업시간·휴무·대기 방식: 직접 방문(11월) 기준
 #  - 신세계스퀘어 크리스마스 영상: 2026-11-06 ~ 2027-01-31, 매일 17~24시 (서울신문 2026-11-06)
-# 미확인: 대장장이·뉴뉴 해외카드·영어메뉴, 뉴뉴 마감 시간, 대안 장소 영업시간, 도보 시간(추정)
+# 미확인: 대장장이·뉴뉴 해외카드·영어메뉴, 뉴뉴 마감 시간, 대안 장소 영업시간
+# 도보 시간(12-23): OpenStreetMap 길 기준 시속 4km 추정(7분·2km 약 30~40분·13분), 네이버지도 대조 전
 # 좌표: 대장장이는 카카오맵 좌표, 뉴뉴는 북촌로 5-1 근사값
 # 장소 정보(영업시간·지도·사진 등)는 src/content/places/ 에 있고, 여기엔 이 코스에서의 순서·시간·할 것만 적습니다.
 status: draft
@@ -11,8 +12,8 @@ title:
   ko: '북촌에서 명동까지: 한옥 화덕피자, 편집숍, 그리고 밤 산책'
   en: 'Bukchon to Myeongdong: hanok pizza, a concept store & a night walk'
 hook:
-  ko: 퇴근 후 한옥에서 화덕피자를 먹고, 북촌 편집숍을 구경한 뒤 명동성당과 크리스마스 불빛까지 걸어가는 저녁.
-  en: Wood-fired pizza under hanok rafters, a cosy Bukchon concept store, then a night walk to Myeongdong Cathedral and the city lights.
+  ko: 해 질 무렵 한옥에서 화덕피자를 먹고, 북촌 편집숍을 구경한 뒤 명동성당과 크리스마스 불빛까지 걸어가는 저녁.
+  en: Wood-fired pizza under hanok rafters at dusk, a cosy Bukchon concept store, then a night walk to Myeongdong Cathedral and the city lights.
 neighborhood:
   ko: 북촌·명동
   en: Bukchon & Myeongdong
@@ -53,10 +54,17 @@ stops:
     text:
       ko: 두세 번째 방문. 북촌에서 피자 하면 항상 여기가 생각나요.
       en: came back for the second or third time. It's my go-to pizza in Bukchon.
+  - kind: i-did
+    text:
+      ko: 11월 저녁엔 대기 없이 바로 들어갔어요. 둘이서 이 두 개면 양이 딱 적당해요.
+      en: walked straight in with no wait on a November evening. These two dishes were just right for two.
   budgetKrw: 50500
-  walkToNextMin: 5
+  walkToNextMin: 7
 - place: nyunyu-mansion-bukchon
   stayMin: 40
+  whatToDo:
+    ko: 층마다 한 번씩 다 둘러보기. 맨 위층엔 편지지, 감도 있는 향초 같은 소품이 많아 선물 사기 좋아요.
+    en: 'Wander every floor. The top floor is full of small things like letter paper and nice Korean candles: great for gifts.'
   tips:
   - kind: try
     text:
@@ -64,13 +72,17 @@ stops:
       en: 'the fitting rooms: the signs are in English, Korean and Japanese.'
   - kind: try
     text:
-      ko: 곱창밴드·스카프 코너. 걷다가 목이나 손목이 허전하면 하나 사기 좋아요.
-      en: the scrunchie and scarf corner, perfect for a little add-on to your outfit.
+      ko: 스카프·곱창밴드·집게핀 코너. 작은 소품 하나씩 건져 가기 좋아요.
+      en: the scarf, scrunchie and claw-clip corner. Easy to pick up one small thing.
+  - kind: i-did
+    text:
+      ko: 작은 집게핀 하나 샀는데 아주 만족해요. 외국인 손님도 많았어요.
+      en: bought a small hair claw and love it. Lots of visitors from abroad were shopping too.
   budgetKrw: 0
   walkToNextMin: 40
   scenicWalk:
-    ko: 북촌로 → 안국역 → 종로 → 청계천 → 명동성당. 약 2.5km, 11월엔 은행나무 길. 밤 도심을 천천히 걸어요.
-    en: Bukchon-ro → Anguk → Jongno → Cheonggyecheon stream → Myeongdong Cathedral. About 2.5 km, with golden ginkgo trees in November. A slow walk through the city at night.
+    ko: 북촌로 → 안국역 → 종로 → 청계천 → 명동성당. 약 2km, 11월엔 은행나무 길. 현대식 빌딩 바로 옆으로 궁 돌담과 한옥이 이어지는 구간이 이 길의 매력이에요.
+    en: Bukchon-ro → Anguk → Jongno → Cheonggyecheon stream → Myeongdong Cathedral. About 2 km, with golden ginkgo trees in November. The best part is where old palace walls and hanok sit right next to modern towers.
   routeToNext: [[37.5776, 126.9858], [37.5768, 126.9862], [37.5703, 126.988], [37.5689, 126.9885], [37.566, 126.9887], [37.564, 126.9878]]
   walkPhotos:
   - src: ./bukchon-myeongdong-night/street-12-ginkgo-night.jpg
@@ -85,14 +97,14 @@ stops:
       ko: 낮에만 와 봤던 곳인데, 밤에 우연히 지나가다 반했어요.
       en: had only been here by day. Stumbled past at night and fell for it.
   budgetKrw: 0
-  walkToNextMin: 8
+  walkToNextMin: 13
   routeToNext: [[37.5636, 126.985], [37.5626, 126.983]]
 - place: myeongdong-street-shinsegae-square
   stayMin: 45
   tips:
   - kind: try
     text:
-      ko: 길거리 음식 하나씩 나눠 먹으며 걷기.
-      en: sharing a couple of street snacks as you walk.
-  budgetKrw: 10000
+      ko: 야시장처럼 먹을 게 많아요. 길거리 음식 2~3개 골라 나눠 먹으며 걷기.
+      en: it's like a night market. Pick two or three street snacks and share them as you walk.
+  budgetKrw: 15000
   walkToNextMin: 0

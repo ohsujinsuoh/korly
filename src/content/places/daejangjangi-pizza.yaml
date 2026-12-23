@@ -35,15 +35,15 @@ alternative:
     en: Gatit Anguk
   naverMap: https://map.naver.com/p/search/%EA%B0%93%EC%9E%87%20%EC%95%88%EA%B5%AD%EC%A0%90
   why:
-    ko: 대장장이에서 약 300m. 월·화 영업 여부는 확인 전.
-    en: About 300 m away. Mon–Tue opening still to be checked.
+    ko: 대장장이에서 약 300m. 여러 곳에 있는 체인이지만 맛있어요. 월·화 영업 여부는 확인 전.
+    en: About 300 m away. A small chain, but a tasty one. Mon–Tue opening still to be checked.
 - name:
-    ko: 일월카츠 안국점
-    en: Ilwol Katsu Anguk
-  naverMap: https://map.naver.com/p/search/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0%20%EC%95%88%EA%B5%AD%EC%A0%90
+    ko: 일월카츠 (안국점·계동점)
+    en: Ilwol Katsu (Anguk or Gyedong)
+  naverMap: https://map.naver.com/p/search/%EC%9D%BC%EC%9B%94%EC%B9%B4%EC%B8%A0
   why:
-    ko: 대장장이에서 약 370m, 돈카츠. 월·화 영업 여부는 확인 전.
-    en: About 370 m away, for tonkatsu. Mon–Tue opening still to be checked.
+    ko: 돈카츠 맛집, 안심카츠 추천. 근처에 안국점(북촌로1길)·계동점(계동길) 두 곳이라 덜 붐비는 쪽으로. 캐치테이블 예약이 된다고 안내돼 있음. 월·화 영업 여부는 확인 전.
+    en: Great tonkatsu; get the pork fillet (ansim). There are two branches nearby (Anguk and Gyedong), so pick the less busy one. Listed as bookable on CatchTable. Mon–Tue opening still to be checked.
 photos:
 - src: ./daejangjangi-pizza/pizza-09-pulcinella-whole.jpg
   alt:
