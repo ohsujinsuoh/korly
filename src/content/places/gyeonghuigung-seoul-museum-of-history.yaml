@@ -12,7 +12,7 @@ neighborhood:
   ko: 서촌
   en: Seochon
 about:
-  ko: 경복궁보다 훨씬 한적한 궁. 바로 옆 무료 박물관에서 서울이 어떻게 변해왔는지 본다.
+  ko: 경복궁보다 훨씬 한적한 궁이에요. 바로 옆 무료 박물관에서 서울이 어떻게 변해 왔는지 볼 수 있어요.
   en: The palace most tourists skip, so it's quiet. The free museum next door shows how Seoul grew.
 hours: 09:00–18:00
 closed:
@@ -22,7 +22,7 @@ closedWeekdays: [mon]
 closedDates:
 - { from: '2027-01-01', to: '2027-01-01' }
 reservation: not-needed
-foreignCard: 'yes'
+foreignCard: n/a
 englishMenu: n/a
 naverMap: https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EA%B6%81
 nearestExit:
@@ -37,6 +37,6 @@ alternative:
     en: Donuimun Museum Village
   naverMap: https://map.naver.com/p/search/%EB%8F%88%EC%9D%98%EB%AC%B8%EB%B0%95%EB%AC%BC%EA%B4%80%EB%A7%88%EC%9D%84
   why:
-    ko: 걸어서 몇 분 거리. 옛 골목을 재현한 무료 마을이라 궁궐 대신 사진 찍기 좋음.
+    ko: 걸어서 몇 분 거리예요. 옛 골목을 재현한 무료 마을이라 궁궐 대신 사진 찍기 좋아요.
     en: A few minutes' walk away. A free recreated old-Seoul alley, great for photos instead.
 checkedOn: 2026-12-20

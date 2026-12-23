@@ -43,12 +43,12 @@ stops:
   tips:
   - kind: try
     text:
-      ko: 해 있을 때 궁부터 걷고, 추우면 박물관에서 몸 녹이기.
+      ko: 해 있을 때 궁부터 걷고, 추우면 박물관에서 몸을 녹이세요.
       en: the palace first while the light is good, then warm up in the museum.
   budgetKrw: 0
   walkToNextMin: 20
   walkNote:
-    ko: 궁에서 미술관 가는 내수동 골목. 조용한 주택가라 "여기 살고 싶다"는 생각이 드는 길.
+    ko: 궁에서 미술관 가는 내수동 골목. 조용한 주택가라 "여기 살고 싶다"는 생각이 드는 길이에요.
     en: A quiet residential walk between the palace and the museum, the kind of street you'd want to live on.
   routeToNext: [[37.5722, 126.9705], [37.573, 126.9707], [37.575, 126.9718], [37.5768, 126.9728]]
   walkPhotos:
@@ -65,11 +65,11 @@ stops:
   tips:
   - kind: try
     text:
-      ko: 백남준 작품은 꼭 찾아보기.
+      ko: 백남준 작품은 꼭 찾아보세요.
       en: finding the Nam June Paik piece.
   - kind: i-did
     text:
-      ko: 다음 길에서 뜨개옷 입은 나무들 사진 찍기.
+      ko: 다음 길에서 뜨개옷 입은 나무들 사진을 찍어 보세요.
       en: I took photos of the knitted-sweater trees on the walk after.
   budgetKrw: 0
   walkToNextMin: 50
@@ -90,7 +90,7 @@ stops:
   tips:
   - kind: try
     text:
-      ko: 백설을 시키고, 너무 춥지 않으면 바깥 자리에.
+      ko: 백설을 시키고, 너무 춥지 않으면 바깥 자리에 앉아 보세요.
       en: the Baekseol, and sit outside if it's not too cold.
   budgetKrw: 31000
   walkToNextMin: 5

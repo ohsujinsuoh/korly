@@ -12,15 +12,15 @@ neighborhood:
   ko: 명동
   en: Myeongdong
 about:
-  ko: 어둑해질 때 불 켜진 성당이 가장 예쁘다. 언덕 위 마당에서 사진 찍고 명동으로 내려가기.
+  ko: 어둑해질 때 불 켜진 성당이 가장 예뻐요. 언덕 위 마당에서 사진을 찍고 명동으로 내려가요.
   en: Prettiest right after dark, when the cathedral is lit up. Take photos from the courtyard, then walk down into Myeongdong.
 hours: —
 closed:
-  ko: 밖에서 보는 곳. 2026년 11월 저녁에 둘러봄
-  en: Seen from outside. We walked around it on a November evening in 2026
+  ko: 밖에서 보는 곳이라 휴무 없음
+  en: Seen from outside, so no closing days
 closedWeekdays: []
 reservation: not-needed
-foreignCard: 'yes'
+foreignCard: n/a
 englishMenu: n/a
 naverMap: https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EC%84%B1%EB%8B%B9
 nearestExit:
@@ -35,7 +35,7 @@ alternative:
     en: Cheonggyecheon stream at night
   naverMap: https://map.naver.com/p/search/%EC%B2%AD%EA%B3%84%EC%B2%9C
   why:
-    ko: 걸어온 길에 있는 개천 산책로. 조명이 켜져 있어 성당 대신 쉬어 가기 좋음.
+    ko: 걸어온 길에 있는 개천 산책로예요. 조명이 켜져 있어 성당 대신 쉬어 가기 좋아요.
     en: 'On the way here: a lit-up stream path, a nice place to slow down instead.'
 photos:
 - src: ./myeongdong-cathedral/myeongdong-28-cathedral-night.jpg

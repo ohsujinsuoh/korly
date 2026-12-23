@@ -52,7 +52,7 @@ const config = data && JSON.stringify({ ...data, style: SITE.mapStyle });
     const style = inkStyle(base, { paper: css('--map-paper'), road: css('--map-road'), roadMajor: css('--map-road-major'), water: css('--map-water') });
     const all = d.legs.flatMap((l) => l.points.map(lngLat));
     const bounds = all.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(all[0], all[0]));
-    const map = new maplibregl.Map({ container: el, style, bounds, fitBoundsOptions: { padding: 36 }, interactive: false, attributionControl: false });
+    const map = new maplibregl.Map({ container: el, style, bounds, fitBoundsOptions: { padding: { top: 36, right: 36, left: 36, bottom: 56 } }, interactive: false, attributionControl: false });
     map.on('load', () => {
       const accent = css('--accent');
       d.legs.forEach((leg, i) => {

@@ -13,7 +13,7 @@ const short = (s: (typeof c.stops)[number]) => (s.mapLabel ?? s.name)[lang]; // 
   <div class="row" data-stop-bar={`stop-${n}`}>
     <div class="names">
       <p class="now"><span class="n">{n}</span>{short(stop)}</p>
-      {next && <p class="next"><span class="place">{t.next} {short(next)}</span><span class="walk">&nbsp;· {stop.walkToNextMin} {t.minWalk}</span></p>}
+      {next && <p class="next"><span class="place">{t.next} {short(next)}</span><span class="walk">&nbsp;· {t.minWalk(stop.walkToNextMin)}</span></p>}
     </div>
     {next && <a class="btn" href={next.naverMap} target="_blank" rel="noopener" aria-label={`${t.nextMap}: ${short(next)}`} {...track(EVENTS.nextMap, { course: courseId, stop: n + 1 })}>{t.nextMap}</a>}
   </div>

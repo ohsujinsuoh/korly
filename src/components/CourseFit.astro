@@ -2,7 +2,7 @@
 // 코스 첫 화면 요약 4줄: 내 빈 시간에 맞나 · 여는 날 · 예약 · 언제 확인했나 (결정 2026-12-22: 시안 C)
 // 여는 날은 모든 장소의 휴무 요일이 확인됐을 때만 보입니다.
 import { UI, type Lang } from '../i18n/ui';
-import { schedule, fmtDate, type ResolvedCourse } from '../lib/course';
+import { schedule, fmtDate, fmtVisit, type ResolvedCourse } from '../lib/course';
 import { commonOpenDays, weekdaysLabel, mergedClosures, dateRangeLabel } from '../lib/openDays';
 interface Props { c: ResolvedCourse; lang: Lang }
 const { c, lang } = Astro.props;
@@ -26,7 +26,7 @@ const recommended = countBooking('recommended');
     </div>
   )}
   <div><dt>{t.booking}</dt><dd>{required ? t.bookingRequired(required) : recommended ? t.bookingRecommended(recommended) : t.bookingNone}</dd></div>
-  <div><dt>{t.checked}</dt><dd>{fmtDate(c.checkedOn, lang)}{c.testedInPerson && ` · ${UI[lang].walkedOn}`}</dd></div>
+  <div><dt>{t.checked}</dt><dd>{fmtDate(c.checkedOn, lang)}{c.testedInPerson && c.visitedOn && ` · ${UI[lang].walkedOn} ${fmtVisit(c.visitedOn, lang)}`}</dd></div>
 </dl>
 <style>
   .fit { margin: 0 0 16px; border-top: 1px solid var(--ink); }

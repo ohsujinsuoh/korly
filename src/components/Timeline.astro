@@ -11,9 +11,9 @@ const end = addMin(c.startTime, courseTotals(c.stops).total);
 <ol class="timeline">
   {c.stops.map((s, i) => (
     <>
-      <li><a href={`#stop-${i + 1}`}><span class="tm">{times[i].start}</span><span><b>{s.name[lang]}</b> · {s.stayMin} {t.min}</span></a></li>
-      {s.walkToNextMin > 0 && !s.scenicWalk && <li class="walk"><span class="tm"></span><span>🚶 {s.walkToNextMin} {t.minWalk}</span></li>}
-      {s.scenicWalk && <li class="walk scenic"><span class="tm">{times[i].end}</span><span><b>{t.scenicWalk}</b> · {s.walkToNextMin} {t.min}<br />{s.scenicWalk[lang]}</span></li>}
+      <li><a href={`#stop-${i + 1}`}><span class="tm">{times[i].start}</span><span><b>{s.name[lang]}</b> · {t.min(s.stayMin)}</span></a></li>
+      {s.walkToNextMin > 0 && !s.scenicWalk && <li class="walk"><span class="tm"></span><span>🚶 {t.minWalk(s.walkToNextMin)}</span></li>}
+      {s.scenicWalk && <li class="walk scenic"><span class="tm">{times[i].end}</span><span><b>{t.scenicWalk}</b> · {t.min(s.walkToNextMin)}</span></li>}
     </>
   ))}
   <li class="end"><span class="tm">{end}</span><span>{t.done}</span></li>

@@ -12,7 +12,7 @@ neighborhood:
   ko: 북촌
   en: Bukchon
 about:
-  ko: 도심 한가운데 넓은 잔디 광장. 야외 전시를 보며 해 질 때 마무리하고 안국역(도보 약 6분)으로. 동쪽은 공사 중이라 일부 막혀 있을 수 있음.
+  ko: 도심 한가운데 있는 넓은 잔디 광장이에요. 야외 전시를 보며 해 질 때 마무리하고 안국역(도보 약 6분)으로 가요. 동쪽은 공사 중이라 일부 막혀 있을 수 있어요.
   en: A huge open lawn in the middle of downtown. End with the outdoor art at sunset, then Anguk Station is about 6 min away. The east side may be fenced off for construction.
 hours: —
 closed:
@@ -20,7 +20,7 @@ closed:
   en: Open year-round (open when we visited in Dec 2026)
 closedWeekdays: []
 reservation: not-needed
-foreignCard: 'yes'
+foreignCard: n/a
 englishMenu: n/a
 naverMap: https://map.naver.com/p/search/%EC%97%B4%EB%A6%B0%EC%86%A1%ED%98%84%20%EB%85%B9%EC%A7%80%EA%B4%91%EC%9E%A5
 nearestExit:
@@ -35,7 +35,7 @@ alternative:
     en: Gyedong-gil, Bukchon
   naverMap: https://map.naver.com/p/search/%EA%B3%84%EB%8F%99%EA%B8%B8
   why:
-    ko: 광장이 막혀 있으면 안국역 건너편 한옥 골목을 걷고 같은 역으로.
+    ko: 광장이 막혀 있으면 안국역 건너편 한옥 골목을 걷고 같은 역으로 가요.
     en: If the plaza is closed, stroll this hanok lane across from Anguk and finish at the same station.
 photos:
 - src: ./songhyeon-green-plaza/stop4-songhyeon.jpg

@@ -36,12 +36,12 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   )}
 
   <dl class="info">
-    <div><dt class="label">{t.budget}</dt><dd>~{krw(s.budgetKrw)}</dd></div>
+    <div><dt class="label">{t.budget}</dt><dd>{s.budgetKrw === 0 ? t.freeEntry : `~${krw(s.budgetKrw)}`}</dd></div>
     <div><dt class="label">{t.booking}</dt><dd>{s.reservationLink ? <a href={s.reservationLink} {...ev(EVENTS.reserve)}>{t.reservation[s.reservation]}</a> : t.reservation[s.reservation]}</dd></div>
-    <div><dt class="label">{t.foreignCard}</dt><dd>{t.foreignCardValue[s.foreignCard]}</dd></div>
-    <div><dt class="label">{t.englishMenu}</dt><dd>{t.englishMenuValue[s.englishMenu]}</dd></div>
-    <div><dt class="label">{t.hours}</dt><dd>{s.hours}</dd></div>
-    <div><dt class="label">{t.closed}</dt><dd>{s.closed[lang]}</dd></div>
+    {s.foreignCard !== 'n/a' && <div><dt class="label">{t.foreignCard}</dt><dd>{t.foreignCardValue[s.foreignCard]}</dd></div>}
+    {s.englishMenu !== 'n/a' && <div><dt class="label">{t.englishMenu}</dt><dd>{t.englishMenuValue[s.englishMenu]}</dd></div>}
+    {s.hours !== '—' && <div><dt class="label">{t.hours}</dt><dd>{s.hours}</dd></div>}
+    <div class="wide"><dt class="label">{t.closed}</dt><dd>{s.closed[lang]}</dd></div>
   </dl>
   <p class="exit">🚇 {s.nearestExit[lang]}</p>
 
@@ -63,7 +63,7 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
 
   {(s.scenicWalk || s.walkNote || s.walkPhotos.length > 0) && (
     <div class:list={['way', { scenic: s.scenicWalk }]}>
-      <p class="label">{s.scenicWalk ? t.scenicWalk : t.onTheWay} · {s.walkToNextMin} {t.min}</p>
+      <p class="label">{s.scenicWalk ? t.scenicWalk : t.onTheWay} · {t.min(s.walkToNextMin)}</p>
       {(s.scenicWalk || s.walkNote) && <p class="waytext">{(s.scenicWalk ?? s.walkNote)![lang]}</p>}
       {s.walkPhotos.length > 0 && (
         <div class:list={['photos', { multi: s.walkPhotos.length > 1 }]}>
@@ -100,7 +100,7 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   .order b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
   /* 실용 정보는 흰 박스로 묶어 본문(소개·팁)과 구분 */
   .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 18px 0 0; padding: 14px 14px 12px; background: var(--paper-2); border: 1px solid var(--line); border-bottom: 0; font-size: 14px; line-height: 1.4; }
-  .info > div:last-child { grid-column: 1 / -1; }
+  .info > .wide { grid-column: 1 / -1; }
   dd { margin: 2px 0 0; font-weight: 600; }
   .exit { margin: 0 0 14px; padding: 0 14px 12px; background: var(--paper-2); border: 1px solid var(--line); border-top: 0; font-size: 14px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; }

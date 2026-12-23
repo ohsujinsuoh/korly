@@ -64,7 +64,7 @@ const places = defineCollection({
           .default([]),
         reservation: z.enum(['not-needed', 'recommended', 'required']),
         reservationLink: z.string().url().optional(),
-        foreignCard: z.enum(['yes', 'no', 'cash-only', 'unknown']), // unknown = 아직 확인 못 함(화면에 그대로 표시)
+        foreignCard: z.enum(['yes', 'no', 'cash-only', 'unknown', 'n/a']), // n/a = 결제할 일이 없는 곳(성당 등), unknown = 아직 확인 못 함(화면에 그대로 표시)
         englishMenu: z.enum(['yes', 'partial', 'no', 'n/a', 'unknown']),
         naverMap,
         nearestExit: text,

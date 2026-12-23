@@ -63,7 +63,7 @@ stops:
 - place: nyunyu-mansion-bukchon
   stayMin: 40
   whatToDo:
-    ko: 층마다 한 번씩 다 둘러보기. 맨 위층엔 편지지, 감도 있는 향초 같은 소품이 많아 선물 사기 좋아요.
+    ko: 층마다 한 번씩 다 둘러보세요. 맨 위층엔 편지지, 감도 있는 향초 같은 소품이 많아 선물 사기 좋아요.
     en: 'Wander every floor. The top floor is full of small things like letter paper and nice Korean candles: great for gifts.'
   tips:
   - kind: try
@@ -104,7 +104,7 @@ stops:
   tips:
   - kind: try
     text:
-      ko: 야시장처럼 먹을 게 많아요. 길거리 음식 2~3개 골라 나눠 먹으며 걷기.
+      ko: 야시장처럼 먹을 게 많아요. 길거리 음식 2~3개 골라 나눠 먹으며 걸어 보세요.
       en: it's like a night market. Pick two or three street snacks and share them as you walk.
   budgetKrw: 15000
   walkToNextMin: 0

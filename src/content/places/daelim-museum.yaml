@@ -12,7 +12,7 @@ neighborhood:
   ko: 서촌
   en: Seochon
 about:
-  ko: 평소 유료인 미술관이 개관 30주년 소장품전 《DCF Collection》을 무료로 연다(2027년 5월 30일까지). 피카소부터 백남준까지. 매표소에서 현장 발권.
+  ko: 평소 유료인 미술관이 개관 30주년 소장품전 《DCF Collection》을 무료로 열어요(2027년 5월 30일까지). 피카소부터 백남준까지 볼 수 있고, 표는 매표소에서 현장 발권해요.
   en: 'Usually ticketed, now free until 30 May 2027: the ''DCF Collection'' show, Picasso to Nam June Paik in one compact museum. Get your ticket at the desk.'
 hours: 11:00–18:00
 closed:
@@ -20,7 +20,7 @@ closed:
   en: Closed Mondays
 closedWeekdays: [mon]
 reservation: not-needed
-foreignCard: 'yes'
+foreignCard: n/a
 englishMenu: n/a
 naverMap: https://map.naver.com/p/search/%EB%8C%80%EB%A6%BC%EB%AF%B8%EC%88%A0%EA%B4%80
 nearestExit:
@@ -35,6 +35,6 @@ alternative:
     en: MMCA Seoul
   naverMap: https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EC%84%9C%EC%9A%B8
   why:
-    ko: 산책 길 끝(삼청동 입구)에 있어서 동선이 그대로 이어짐.
+    ko: 산책 길 끝(삼청동 입구)에 있어서 동선이 그대로 이어져요.
     en: Sits right where the walk ends, so the route still works.
 checkedOn: 2026-12-20
