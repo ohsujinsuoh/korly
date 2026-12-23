@@ -28,7 +28,6 @@
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 
   /* 모양 */
-  --r-soft: 12px;       /* 정보 박스·코멘트 말풍선 (부드러운 묶음) */
   --r: 4px;              /* 모서리는 최소, 그림자 없음 */
   --gutter: 20px;
   --measure: 560px;      /* 본문 최대 폭 */
