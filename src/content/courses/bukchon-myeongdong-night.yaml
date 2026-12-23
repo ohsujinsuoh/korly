@@ -7,7 +7,7 @@
 # 도보 시간(12-23): OpenStreetMap 길 기준 시속 4km 추정(7분·2km 약 30~40분·13분), 네이버지도 대조 전
 # 좌표: 대장장이는 카카오맵 좌표, 뉴뉴는 북촌로 5-1 근사값
 # 장소 정보(영업시간·지도·사진 등)는 src/content/places/ 에 있고, 여기엔 이 코스에서의 순서·시간·할 것만 적습니다.
-status: draft
+status: published
 title:
   ko: '북촌에서 명동까지: 한옥 화덕피자, 편집숍, 그리고 밤 산책'
   en: 'Bukchon to Myeongdong: hanok pizza, a concept store & a night walk'
