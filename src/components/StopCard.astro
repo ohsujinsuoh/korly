@@ -84,9 +84,11 @@ const ev = (name: Parameters<typeof track>[0]) => track(name, { course: courseId
   .todo { margin: 14px 0 12px; }
   .order { margin: 0 0 16px; padding: 12px 14px; background: var(--accent-soft); }
   .order b { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent); }
-  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 0 0 14px; }
+  /* 실용 정보는 흰 박스로 묶어 본문(소개·팁)과 구분 */
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 18px 0 0; padding: 14px 14px 12px; background: var(--paper-2); border: 1px solid var(--line); border-bottom: 0; font-size: 14px; line-height: 1.4; }
+  .info > div:last-child { grid-column: 1 / -1; }
   dd { margin: 2px 0 0; font-weight: 600; }
-  .exit { margin: 0 0 14px; font-size: 14px; }
+  .exit { margin: 0 0 14px; padding: 0 14px 12px; background: var(--paper-2); border: 1px solid var(--line); border-top: 0; font-size: 14px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .planb { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 10px; }
   summary { cursor: pointer; font-weight: 600; color: var(--warn); min-height: 32px; }
