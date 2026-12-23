@@ -53,11 +53,11 @@ stops:
   - kind: i-did
     text:
       ko: 두세 번째 방문. 북촌에서 피자 하면 항상 여기가 생각나요.
-      en: came back for the second or third time. It's my go-to pizza in Bukchon.
+      en: I came back for the second or third time. It's my go-to pizza in Bukchon.
   - kind: i-did
     text:
       ko: 11월 저녁엔 대기 없이 바로 들어갔어요. 둘이서 이 두 개면 양이 딱 적당해요.
-      en: walked straight in with no wait on a November evening. These two dishes were just right for two.
+      en: I walked straight in with no wait on a November evening. These two dishes were just right for two.
   budgetKrw: 50500
   walkToNextMin: 7
 - place: nyunyu-mansion-bukchon
@@ -77,7 +77,7 @@ stops:
   - kind: i-did
     text:
       ko: 작은 집게핀 하나 샀는데 아주 만족해요. 외국인 손님도 많았어요.
-      en: bought a small hair claw and love it. Lots of visitors from abroad were shopping too.
+      en: I bought a small hair claw and love it. Lots of visitors from abroad were shopping too.
   budgetKrw: 0
   walkToNextMin: 40
   scenicWalk:
@@ -95,7 +95,7 @@ stops:
   - kind: i-did
     text:
       ko: 낮에만 와 봤던 곳인데, 밤에 우연히 지나가다 반했어요.
-      en: had only been here by day. Stumbled past at night and fell for it.
+      en: I had only been here by day. Stumbled past at night and fell for it.
   budgetKrw: 0
   walkToNextMin: 13
   routeToNext: [[37.5636, 126.985], [37.5626, 126.983]]

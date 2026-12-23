@@ -70,7 +70,7 @@ stops:
   - kind: i-did
     text:
       ko: 다음 길에서 뜨개옷 입은 나무들 사진 찍기.
-      en: took photos of the knitted-sweater trees on the walk after.
+      en: I took photos of the knitted-sweater trees on the walk after.
   budgetKrw: 0
   walkToNextMin: 50
   scenicWalk:
