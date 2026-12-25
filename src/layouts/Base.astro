@@ -10,9 +10,10 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
-  image?: string; // 공유 미리보기 이미지 경로
+  image?: string; // 공유 미리보기 이미지 경로 (1200×630)
+  jsonLd?: object; // 검색엔진·AI용 구조화 데이터 (lib/seo.ts)
 }
-const { lang, title, description, image } = Astro.props;
+const { lang, title, description, image, jsonLd } = Astro.props;
 const t = UI[lang];
 const canonical = canonicalUrl(Astro.url.pathname);
 const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검색 노출·측정 제외
@@ -29,10 +30,17 @@ const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검�
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
     {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    {!isPreview && <link rel="sitemap" href={asset('sitemap.xml')} />}
+    {jsonLd && !isPreview && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="preload" href={asset('fonts/fraunces.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={asset('fonts/inter.woff2')} as="font" type="font/woff2" crossorigin />
     {SITE.umamiWebsiteId && !isPreview && (

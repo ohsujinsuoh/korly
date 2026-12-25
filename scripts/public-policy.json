@@ -3,6 +3,8 @@
   "privateWordHashes": ["66aed26d2edafd5c", "769796d0c0ae1928", "9fa1c7f096a1dfb2", "efbb34a59e1b5784", "ac199719722ee272", "e41e6ecd6656f8fa"],
   "allowedHosts": [
     "korlytrip.com",
+    "schema.org",
+    "www.sitemaps.org",
     "ohsujinsuoh.github.io",
     "cloud.umami.is",
     "tiles.openfreemap.org",

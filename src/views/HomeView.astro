@@ -12,8 +12,9 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const courses = (await getCollection('courses', isVisible(lang))).sort(byNewest);
 const categories = CATEGORIES.filter((cat) => courses.some((c) => c.data.category === cat));
+import { siteJsonLd } from '../lib/seo';
 ---
-<Base lang={lang} title={`${SITE.name} — ${t.heroEyebrow}`} description={t.heroBody}>
+<Base lang={lang} title={`${SITE.name} — ${t.heroEyebrow}`} description={t.heroBody} jsonLd={siteJsonLd()}>
   <section class="hero">
     <p class="eyebrow">{t.heroEyebrow}</p>
     <h1>{t.heroTitle}</h1>
