@@ -1,0 +1,43 @@
+# 확인 2026-12-25: 카카오맵 표시 기준. 영어 상호 표기는 확인 전
+name:
+  ko: 퍼즈앤스틸
+  en: Fuzz and Still
+mapLabel:
+  ko: 퍼즈앤스틸
+  en: Fuzz and Still
+kind:
+  ko: 소품 가게
+  en: Homeware shop
+neighborhood:
+  ko: 용산
+  en: Yongsan
+about:
+  ko: 유리 화병과 잔 같은 생활 소품을 파는 가게예요. 용리단길 골목 건물 4층에 있어요.
+  en: Glass vases, cups and other homeware, on the 4th floor of a building in the Yongnidan-gil lanes.
+hours: 12:00–20:00
+closed:
+  ko: 월요일 휴무
+  en: Closed Mondays
+closedWeekdays:
+- mon
+reservation: not-needed
+foreignCard: unknown
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%ED%8D%BC%EC%A6%88%EC%95%A4%EC%8A%A4%ED%8B%B8
+nearestExit:
+  ko: 신용산역(4호선) 1번 출구, 도보 약 6분
+  en: Sinyongsan Stn. (Line 4) Exit 1, about 6 min walk
+location:
+- 37.5304
+- 126.9713
+koreanCard: 구경해도 돼요?
+koreanCardEn: May I look around?
+alternative:
+- name:
+    ko: 모노카의다락방
+    en: Monoka’s Attic
+  naverMap: https://map.naver.com/p/search/%EB%AA%A8%EB%85%B8%EC%B9%B4%EC%9D%98%EB%8B%A4%EB%9D%BD%EB%B0%A9%20%EC%9A%A9%EC%82%B0
+  why:
+    ko: 가까운 골목 건물 4층의 소품 가게예요.
+    en: Another small shop on a 4th floor nearby.
+checkedOn: 2026-12-25

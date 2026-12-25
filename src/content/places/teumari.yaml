@@ -1,0 +1,42 @@
+# 확인 2026-12-25: 카카오맵 표시 기준
+name:
+  ko: 트마리
+  en: Teumari
+mapLabel:
+  ko: 트마리
+  en: Teumari
+kind:
+  ko: 한옥 카페
+  en: Hanok café
+neighborhood:
+  ko: 종로3가·서순라길
+  en: Jongno 3-ga & Seosulla-gil
+about:
+  ko: 루프탑이 있는 한옥 카페예요. 돌담길을 보며 쉬어 가요. 추운 날엔 실내 자리가 좋아요.
+  en: A hanok café with a rooftop on the stone-wall street. Take an indoor seat when it is cold.
+hours: 11:00–23:00
+closed:
+  ko: 매일 영업. 일요일은 22:00까지
+  en: Open daily, until 10pm on Sundays
+closedWeekdays: []
+reservation: not-needed
+foreignCard: unknown
+englishMenu: unknown
+naverMap: https://map.naver.com/p/search/%ED%8A%B8%EB%A7%88%EB%A6%AC
+nearestExit:
+  ko: 종로3가역(1·3·5호선) 7번 출구, 도보 약 6분
+  en: Jongno 3-ga Stn. (Lines 1, 3, 5) Exit 7, about 6 min walk
+location:
+- 37.575
+- 126.9916
+koreanCard: 드립커피 한 잔 주세요.
+koreanCardEn: One drip coffee, please.
+alternative:
+- name:
+    ko: 파이키
+    en: Paiki
+  naverMap: https://map.naver.com/p/search/%ED%8C%8C%EC%9D%B4%ED%82%A4%20%EC%84%9C%EC%88%9C%EB%9D%BC%EA%B8%B8
+  why:
+    ko: 같은 길에 있는 북카페예요.
+    en: A book café on the same street.
+checkedOn: 2026-12-25

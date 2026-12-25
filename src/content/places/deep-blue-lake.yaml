@@ -1,0 +1,42 @@
+# 확인 2026-12-25: 카카오맵 표시 기준
+name:
+  ko: 딥블루레이크
+  en: Deep Blue Lake
+mapLabel:
+  ko: 딥블루레이크
+  en: Deep Blue Lake
+kind:
+  ko: 스페셜티 카페
+  en: Specialty coffee
+neighborhood:
+  ko: 망원
+  en: Mangwon
+about:
+  ko: 파란색으로 꾸민 스페셜티 커피 가게예요. 원두를 골라 마실 수 있어요.
+  en: A blue-themed specialty coffee shop where you can choose your beans.
+hours: 10:00–21:30
+closed:
+  ko: 매일 영업(마지막 주문 21:00)
+  en: Open daily (last order 9pm)
+closedWeekdays: []
+reservation: not-needed
+foreignCard: unknown
+englishMenu: unknown
+naverMap: https://map.naver.com/p/search/%EB%94%A5%EB%B8%94%EB%A3%A8%EB%A0%88%EC%9D%B4%ED%81%AC
+nearestExit:
+  ko: 망원역(6호선)에서 걸어서 (출구 확인 중)
+  en: Walkable from Mangwon Stn. (Line 6); best exit still being checked
+location:
+- 37.5558
+- 126.9057
+koreanCard: 플랫 화이트 한 잔 주세요.
+koreanCardEn: One flat white, please.
+alternative:
+- name:
+    ko: 올웨이즈어거스트
+    en: Always August
+  naverMap: https://map.naver.com/p/search/%EC%98%AC%EC%9B%A8%EC%9D%B4%EC%A6%88%EC%96%B4%EA%B1%B0%EC%8A%A4%ED%8A%B8%20%EB%A7%9D%EC%9B%90
+  why:
+    ko: 걸어서 몇 분 거리의 카페예요. 자리가 없을 때 좋아요.
+    en: A café a few minutes away, handy when this one is full.
+checkedOn: 2026-12-25

@@ -1,0 +1,43 @@
+# 확인 2026-12-25: 카카오맵 표시 기준
+name:
+  ko: 프레젠트모먼트 망원본점
+  en: Present Moment, Mangwon
+mapLabel:
+  ko: 프레젠트모먼트
+  en: Present Moment
+kind:
+  ko: 소품 가게
+  en: Gift & decor shop
+neighborhood:
+  ko: 망원
+  en: Mangwon
+about:
+  ko: 작은 장식 소품이 가득한 가게예요. 겨울엔 크리스마스 장식이 많아 구경만 해도 재미있어요.
+  en: A shop packed with decorative little things. In winter the shelves fill up with Christmas ornaments, fun even if you only browse.
+hours: 13:00–21:00
+closed:
+  ko: 월요일 휴무
+  en: Closed Mondays
+closedWeekdays:
+- mon
+reservation: not-needed
+foreignCard: unknown
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%ED%94%84%EB%A0%88%EC%A0%A0%ED%8A%B8%EB%AA%A8%EB%A8%BC%ED%8A%B8%20%EB%A7%9D%EC%9B%90%EB%B3%B8%EC%A0%90
+nearestExit:
+  ko: 망원역(6호선)에서 걸어서 (출구 확인 중)
+  en: Walkable from Mangwon Stn. (Line 6); best exit still being checked
+location:
+- 37.5531
+- 126.9077
+koreanCard: 구경해도 돼요?
+koreanCardEn: May I look around?
+alternative:
+- name:
+    ko: 무드
+    en: Mood
+  naverMap: https://map.naver.com/p/search/%EB%AC%B4%EB%93%9C%20%EB%A7%9D%EC%9B%90%20%ED%8F%AC%EC%9D%80%EB%A1%9C8%EA%B8%B8
+  why:
+    ko: 시장과 가까운 소품 가게예요.
+    en: Another small gift shop, close to the market.
+checkedOn: 2026-12-25

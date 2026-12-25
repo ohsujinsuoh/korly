@@ -1,0 +1,43 @@
+# 확인 2026-12-25: koreaexperience.com(2026-11 확인: 관람 방식·요금), Visit Seoul 겨울 시간. 2027년 요금 인상은 보류 상태라 1월에 다시 확인
+name:
+  ko: 종묘
+  en: Jongmyo Shrine
+mapLabel:
+  ko: 종묘
+  en: Jongmyo
+kind:
+  ko: 조선 왕실 사당 (세계유산)
+  en: Royal ancestral shrine (UNESCO)
+neighborhood:
+  ko: 종로3가·서순라길
+  en: Jongno 3-ga & Seosulla-gil
+about:
+  ko: 조선 왕과 왕비의 위패를 모신 사당이에요. 궁보다 장식이 적고 조용해서, 긴 지붕과 숲길을 천천히 보기 좋아요.
+  en: 'Where the spirit tablets of Joseon kings and queens are kept. Plainer and calmer than the palaces: one very long roofline and quiet wooded paths.'
+hours: 09:00–17:30
+closed:
+  ko: 화요일 휴무. 11~1월 기준이고 입장은 16:30까지. 월·목·금은 정해진 시간에만 입장해요(영어 10·12·14·16시)
+  en: Closed Tuesdays. Nov–Jan hours, last entry 4:30pm. Mon, Thu & Fri are timed entry only (English at 10, 12, 2 and 4)
+closedWeekdays:
+- tue
+reservation: not-needed
+foreignCard: unknown
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EC%A2%85%EB%AC%98
+nearestExit:
+  ko: 종로3가역(1·3·5호선) 11번 또는 8번 출구
+  en: Jongno 3-ga Stn. (Lines 1, 3, 5) Exit 11 or 8
+location:
+- 37.5722
+- 126.9948
+koreanCard: 종묘로 가 주세요.
+koreanCardEn: To Jongmyo Shrine, please. (for a taxi)
+alternative:
+- name:
+    ko: 창경궁
+    en: Changgyeonggung Palace
+  naverMap: https://map.naver.com/p/search/%EC%B0%BD%EA%B2%BD%EA%B6%81
+  why:
+    ko: 종묘가 쉬는 화요일에 열어요. 월요일은 쉬어요.
+    en: Open on Tuesdays, when Jongmyo is closed. Closed Mondays.
+checkedOn: 2026-12-25

@@ -1,0 +1,46 @@
+# 확인 2026-12-25: 아모레퍼시픽그룹 보도자료 2026-08-21(전시·시간·휴관·요금), Visit Seoul(출구)
+name:
+  ko: 아모레퍼시픽미술관
+  en: Amorepacific Museum of Art
+mapLabel:
+  ko: 미술관
+  en: APMA
+kind:
+  ko: 미술관
+  en: Art museum
+neighborhood:
+  ko: 용산
+  en: Yongsan
+about:
+  ko: 화장품 회사 아모레퍼시픽 본사에 있는 미술관이에요. 2027년 2월 28일까지 솔 르윗 전시 《Open Structure》를 해요.
+  en: 'The museum inside the headquarters of K-beauty giant Amorepacific. Sol LeWitt: Open Structure runs until 28 Feb 2027.'
+hours: 10:00–18:00
+closed:
+  ko: 월요일, 1월 1일, 설날·추석 휴관
+  en: Closed Mondays, 1 Jan, Seollal and Chuseok
+closedWeekdays:
+- mon
+closedDates:
+- from: '2027-01-01'
+  to: '2027-01-01'
+reservation: not-needed
+foreignCard: unknown
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%EB%AF%B8%EC%88%A0%EA%B4%80
+nearestExit:
+  ko: 신용산역(4호선) 1번 출구, 도보 2분
+  en: Sinyongsan Stn. (Line 4) Exit 1, 2 min walk
+location:
+- 37.5291
+- 126.9685
+koreanCard: 성인 한 장 주세요.
+koreanCardEn: One adult ticket, please.
+alternative:
+- name:
+    ko: 국립중앙박물관
+    en: National Museum of Korea
+  naverMap: https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80
+  why:
+    ko: 전시가 없는 기간엔 지하철로 한 정거장인 이곳이 좋아요.
+    en: One subway stop away, a good swap between exhibitions.
+checkedOn: 2026-12-25

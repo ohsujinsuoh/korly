@@ -1,0 +1,42 @@
+# 확인 2026-12-25: 서울관광재단 Visit Seoul(시간·출구), 뉴시스 2026-05-15(영어 메뉴판). 좌표는 시장 안쪽 근사값
+name:
+  ko: 망원시장
+  en: Mangwon Market
+mapLabel:
+  ko: 망원시장
+  en: Mangwon Market
+kind:
+  ko: 전통시장
+  en: Traditional market
+neighborhood:
+  ko: 망원
+  en: Mangwon
+about:
+  ko: 동네 사람들이 장 보러 오는 시장이에요. 떡볶이, 호떡, 전 같은 걸 조금씩 사서 점심으로 먹기 좋아요. 영어 메뉴판을 둔 가게가 많아요.
+  en: The market where locals do their real shopping. Build lunch from small bites like tteokbokki, hotteok and savoury pancakes. Many stalls have English menus.
+hours: 10:00–21:00
+closed:
+  ko: 매일 열어요. 쉬는 날은 가게마다 달라요
+  en: Open daily; individual stalls set their own days off
+closedWeekdays: []
+reservation: not-needed
+foreignCard: unknown
+englishMenu: partial
+naverMap: https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EC%8B%9C%EC%9E%A5
+nearestExit:
+  ko: 망원역(6호선) 2번 출구, 도보 약 5분
+  en: Mangwon Stn. (Line 6) Exit 2, about 5 min walk
+location:
+- 37.5562
+- 126.9063
+koreanCard: 이거 하나 주세요.
+koreanCardEn: One of these, please.
+alternative:
+- name:
+    ko: 키타미 야키소바클럽
+    en: Kitami Yakisoba Club
+  naverMap: https://map.naver.com/p/search/%ED%82%A4%ED%83%80%EB%AF%B8%20%EC%95%BC%ED%82%A4%EC%86%8C%EB%B0%94%ED%81%B4%EB%9F%BD
+  why:
+    ko: 시장이 너무 붐비면 앉아서 먹을 수 있는 야키소바집이에요. 화요일은 쉬어요.
+    en: A sit-down yakisoba spot nearby if the market is too packed. Closed Tuesdays.
+checkedOn: 2026-12-25

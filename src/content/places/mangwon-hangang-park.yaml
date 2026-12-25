@@ -1,0 +1,42 @@
+# 확인 2026-12-25: 카카오맵(위치). 공원 자체 운영시간은 확인 전
+name:
+  ko: 망원한강공원
+  en: Mangwon Hangang Park
+mapLabel:
+  ko: 망원한강공원
+  en: Hangang Park
+kind:
+  ko: 강변 공원
+  en: Riverside park
+neighborhood:
+  ko: 망원
+  en: Mangwon
+about:
+  ko: 동네에서 걸어서 닿는 한강이에요. 해 질 때 강을 보며 마무리하기 좋아요. 바람이 센 날엔 빼도 괜찮아요.
+  en: The Han River, a walk from the neighbourhood. Finish by the water at sunset, and feel free to skip it on a windy day.
+hours: —
+closed:
+  ko: 야외 공원
+  en: Open-air park
+closedWeekdays: []
+reservation: not-needed
+foreignCard: n/a
+englishMenu: n/a
+naverMap: https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90
+nearestExit:
+  ko: 망원역(6호선)에서 걸어서 (출구 확인 중)
+  en: Walkable from Mangwon Stn. (Line 6); best exit still being checked
+location:
+- 37.5517
+- 126.9
+koreanCard: 망원역으로 가 주세요.
+koreanCardEn: To Mangwon Station, please. (for a taxi)
+alternative:
+- name:
+    ko: 타이프 한강점
+    en: TYPE Hangang
+  naverMap: https://map.naver.com/p/search/%ED%83%80%EC%9D%B4%ED%94%84%20%ED%95%9C%EA%B0%95%EC%A0%90
+  why:
+    ko: 추운 날엔 한강이 보이는 카페로 바꿔요. 걷기엔 멀어 택시가 편해요.
+    en: On a cold day, swap in this river-view café. It is a taxi ride rather than a walk.
+checkedOn: 2026-12-25
