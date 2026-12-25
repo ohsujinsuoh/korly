@@ -36,6 +36,10 @@ const isPreview = lang !== PUBLIC_LANG; // 한국어 등 검토용 화면: 검�
     <link rel="preload" href={asset('fonts/fraunces.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={asset('fonts/inter.woff2')} as="font" type="font/woff2" crossorigin />
     {SITE.umamiWebsiteId && !isPreview && (
+      /* 운영자 기기 측정 제외: 주소 끝에 ?notrack 을 붙여 한 번 열면 그 브라우저는 계속 제외, ?track 으로 되돌림 (Umami가 umami.disabled를 확인) */
+      <script is:inline set:html={`try{var q=new URLSearchParams(location.search);if(q.has('notrack'))localStorage.setItem('umami.disabled','1');if(q.has('track'))localStorage.removeItem('umami.disabled')}catch(e){}`} />
+    )}
+    {SITE.umamiWebsiteId && !isPreview && (
       <script defer src="https://cloud.umami.is/script.js" data-website-id={SITE.umamiWebsiteId} data-domains={SITE.umamiDomains}></script>
     )}
   </head>
