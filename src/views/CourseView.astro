@@ -24,7 +24,7 @@ const t = UI[lang];
 const times = schedule(c.startTime, c.stops);
 const ogImage = c.cover ? (await getImage({ src: c.cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src : undefined;
 ---
-<Base lang={lang} title={`${c.title[lang]} · ${SITE.name}`} description={c.hook[lang]} image={ogImage} jsonLd={courseJsonLd(course, c, ogImage)}>
+<Base lang={lang} title={`${t.courseSearchTitle}: ${c.neighborhood[lang]} · ${SITE.name}`} shareTitle={`${c.title[lang]} · ${SITE.name}`} description={c.hook[lang]} image={ogImage} jsonLd={courseJsonLd(course, c, ogImage)}>
   <Fragment slot="bar"><StopBar c={c} lang={lang} courseId={course.id} /></Fragment>
   {c.sample && <p class="banner">{t.sampleBanner}</p>}
   {!c.sample && c.status === 'draft' && <p class="banner">{t.draftBanner}</p>}
