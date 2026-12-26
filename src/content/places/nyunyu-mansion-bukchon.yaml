@@ -15,10 +15,10 @@ about:
   ko: 3층짜리 단독 건물 편집숍이에요. 서촌·북촌 느낌의 일상복과 파우치·수건·실내화·곱창밴드 같은 소품이 많아 '누군가의 옷방'에 들어온 기분이에요. 계산대·택스리펀·피팅룸은 3층에 있어요.
   en: 'A three-floor house turned store: easy everyday clothes plus pouches, towels, slippers, scrunchies and scarves. It feels like walking into someone''s wardrobe. Checkout, tax refund and fitting rooms
     are on the 3rd floor.'
-hours: —
+hours: 10:00–22:00
 closed:
-  ko: 매일 영업(입구 표시). 마감 시간은 확인 중
-  en: Open every day (sign at the door). Closing time still being checked
+  ko: 매일 영업. 월~목 10:00~22:00, 금~일은 22:45까지
+  en: Open every day. Mon–Thu 10am–10pm, Fri–Sun until 10:45pm
 closedWeekdays: []
 reservation: not-needed
 foreignCard: unknown
@@ -36,8 +36,8 @@ alternative:
     en: Tonti Coffee (candidate)
   naverMap: https://map.naver.com/p/search/%ED%86%A4%ED%8B%B0%EC%BB%A4%ED%94%BC
   why:
-    ko: 같은 북촌로에 있는 카페예요. 걷기 전에 따뜻한 음료 한 잔 하기 좋아요.
-    en: 'A café on the same street: a warm drink before the walk.'
+    ko: 같은 북촌로에 있는 카페예요. 걷기 전에 따뜻한 음료 한 잔 하기 좋아요. 매일 19시에 닫아서(평일 10시·주말 11시 오픈) 18시 반이 넘으면 빠듯해요.
+    en: 'A café on the same street: a warm drink before the walk. Closes at 7pm daily (opens 10am weekdays, 11am weekends), so after 6:30pm it is tight.'
 photos:
 - src: ./nyunyu-mansion-bukchon/nyunyu-27-exterior-night.jpg
   alt:
@@ -51,4 +51,4 @@ photos:
   alt:
     ko: 영어·한국어·일본어 안내문이 있는 피팅룸
     en: Fitting rooms with signs in English, Korean and Japanese
-checkedOn: 2026-12-20
+checkedOn: 2026-12-26

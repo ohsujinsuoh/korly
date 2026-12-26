@@ -34,11 +34,11 @@ alternative:
     en: Lanzhou noodles (candidate)
   naverMap: https://map.naver.com/p/search/%EB%9E%80%EC%A3%BC%EC%B9%BC%EB%A9%B4
   why:
-    ko: 신세계 바로 앞 식당이에요. 길거리 음식 대신 따뜻한 국수를 먹기 좋아요.
-    en: 'Right by Shinsegae: hot noodles instead of street food.'
+    ko: 신세계 바로 앞 식당이에요. 길거리 음식 대신 따뜻한 국수를 먹기 좋아요. 매일 11:00~21:30, 라스트오더 20:30이라 20시 반 전에 주문하세요.
+    en: 'Right by Shinsegae: hot noodles instead of street food. Open daily 11am–9:30pm, last order 8:30pm.'
 photos:
 - src: ./myeongdong-street-shinsegae-square/myeongdong-30-shinsegae-facade.jpg
   alt:
     ko: 빨간 리본이 나오는 신세계스퀘어 크리스마스 영상
     en: Shinsegae Square's Christmas show with a giant red ribbon
-checkedOn: 2026-12-20
+checkedOn: 2026-12-26
